@@ -37,7 +37,7 @@ function closeMobileNav() {
       </Transition>
 
       <!-- Main content -->
-      <main class="docs-main flex-1 py-6 px-8 md:px-4">
+      <main class="docs-main flex-1 py-6 px-8 md:px-4 sm:px-0">
         <slot />
         <DocsFooter />
       </main>

@@ -98,7 +98,7 @@ const landingCodeTabs = [
           <Zap :size="13" /> v2.0 — Utility-First
         </div>
         <h1
-          class="hero-title text-5xl font-bold tracking-tight md:text-2xl m-0"
+          class="hero-title text-[clamp(2rem,6vw,3rem)] font-bold tracking-tight m-0"
         >
           Clean CSS.<br />Zero Bloat.
         </h1>

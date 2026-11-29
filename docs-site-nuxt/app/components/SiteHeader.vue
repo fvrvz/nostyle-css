@@ -118,8 +118,8 @@ defineExpose({ mobileNavOpen });
 }
 .mobile-menu-btn {
   display: none;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2.75rem;
+  height: 2.75rem;
   padding: 0;
 }
 @media (max-width: 900px) {
