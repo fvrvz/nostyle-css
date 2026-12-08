@@ -35,13 +35,8 @@ export default defineNuxtConfig({
   compatibilityDate: "2024-04-03",
   nitro: {
     preset: "github-pages",
-    hooks: {
-      "prerender:generate"(route) {
-        if (route.fileName?.endsWith(".html") && typeof route.contents === "string") {
-          // Separate Nuxt's trailing inline script from </body> for proxy HTML rewriters.
-          route.contents = route.contents.replace("</body>", "\n<!-- nostyle-docs -->\n</body>");
-        }
-      },
+    prerender: {
+      concurrency: 1,
     },
   },
 });
