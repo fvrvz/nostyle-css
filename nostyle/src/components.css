@@ -419,6 +419,23 @@
     }
   }
 
+  /* Anchored Popover (Progressive Enhancement) */
+  @supports (position-area: block-end) {
+    [popover].ns-popover.ns-anchored {
+      inset: auto;
+      margin: 0;
+      position-area: block-end span-inline-end;
+      position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+    }
+  }
+
+  /* Native Switch attribute progressive enhancement */
+  input[type="checkbox"][switch] {
+    accent-color: var(--ns-primary);
+    margin: 0;
+    cursor: pointer;
+  }
+
   /* Drawer */
   .drawer {
     position: fixed;
@@ -450,8 +467,10 @@
 
   /* Tabs */
   .tab-list {
-    display: inline-flex;
-    flex-wrap: wrap;
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
     gap: 0.25rem;
     padding: 0.25rem;
     background: var(--ns-surface-alt);
@@ -460,6 +479,8 @@
   }
 
   .tab {
+    position: relative;
+    flex: none;
     appearance: none;
     border: 0;
     background: transparent;
@@ -483,6 +504,14 @@
     background: var(--ns-surface);
     color: var(--ns-text);
     box-shadow: var(--ns-shadow-sm);
+  }
+
+  /* Forced-colors-safe indicator (border pseudo-element, not color/shadow alone) */
+  .tab:is([aria-selected="true"], [data-state="active"])::after {
+    content: "";
+    position: absolute;
+    inset: auto 0.5rem 0;
+    border-block-end: 2px solid var(--ns-primary);
   }
 
   .tab-panel[hidden] {
@@ -523,6 +552,50 @@
 
   .accordion-content[hidden] {
     display: none;
+  }
+
+  /* Native <details> Accordion progressive enhancement */
+  .accordion details + details {
+    border-top: 1px solid var(--ns-border);
+  }
+
+  .accordion details > summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.25rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .accordion details > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .accordion details::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+    padding-inline: 1.25rem;
+    color: var(--ns-muted);
+  }
+
+  .accordion details:not([open])::details-content {
+    block-size: 0;
+  }
+
+  .accordion details[open]::details-content {
+    padding-block-end: 1rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .accordion details::details-content {
+      transition: block-size, content-visibility, display;
+      transition-duration: var(--ns-duration-normal);
+      transition-timing-function: var(--ns-ease);
+      transition-behavior: allow-discrete;
+    }
   }
 
   /* Toast */

@@ -106,6 +106,49 @@ export async function closeTopLayerDialog(
 }
 
 /**
+ * Progressive-enhancement light-dismiss fallback for <dialog closedby="any">
+ * when HTMLDialogElement.prototype.closedBy is unsupported.
+ * Requires both pointerdown and pointerup outside the dialog box so text-selection
+ * drags ending on the backdrop do not accidentally dismiss the dialog.
+ */
+export function bindDialogLightDismiss(
+  dialog: HTMLDialogElement,
+  onClose?: () => void
+): () => void {
+  if (typeof HTMLDialogElement === "undefined" || "closedBy" in HTMLDialogElement.prototype) {
+    return () => {};
+  }
+
+  const isOutside = (e: PointerEvent): boolean => {
+    const r = dialog.getBoundingClientRect();
+    return (
+      e.clientX < r.left ||
+      e.clientX > r.right ||
+      e.clientY < r.top ||
+      e.clientY > r.bottom
+    );
+  };
+
+  let pressedOutside = false;
+  const onDown = (e: PointerEvent) => {
+    pressedOutside = isOutside(e);
+  };
+  const onUp = (e: PointerEvent) => {
+    if (pressedOutside && isOutside(e)) {
+      if (onClose) onClose();
+      else void closeTopLayerDialog(dialog);
+    }
+  };
+
+  dialog.addEventListener("pointerdown", onDown);
+  dialog.addEventListener("pointerup", onUp);
+  return () => {
+    dialog.removeEventListener("pointerdown", onDown);
+    dialog.removeEventListener("pointerup", onUp);
+  };
+}
+
+/**
  * Creates a headless dialog controller aligned with native <dialog> top-layer semantics.
  */
 export function createDialogController(
