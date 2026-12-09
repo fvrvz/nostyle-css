@@ -1,5 +1,5 @@
 {
-  "name": "@fayso/ui-angular",
+  "name": "@nostyle/angular",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "packages/ui-angular/src",
   "projectType": "library",

@@ -10,7 +10,7 @@ import {
   type ThemeMode,
   type ThemeService,
   type ThemeState
-} from "@fayso/ui-core/theme";
+} from "@nostyle/core/theme";
 
 const ThemeContext = createContext<ThemeService | null>(null);
 

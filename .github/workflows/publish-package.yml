@@ -109,13 +109,13 @@ jobs:
           | Package | npm Registry |
           | --- | --- |
           | `@fayso/nostyle-css` | https://www.npmjs.com/package/@fayso/nostyle-css |
-          | `@fayso/ui-core` | https://www.npmjs.com/package/@fayso/ui-core |
-          | `@fayso/ui-react` | https://www.npmjs.com/package/@fayso/ui-react |
-          | `@fayso/ui-vue` | https://www.npmjs.com/package/@fayso/ui-vue |
-          | `@fayso/ui-svelte` | https://www.npmjs.com/package/@fayso/ui-svelte |
-          | `@fayso/ui-solid` | https://www.npmjs.com/package/@fayso/ui-solid |
-          | `@fayso/ui-angular` | https://www.npmjs.com/package/@fayso/ui-angular |
-          | `@fayso/ui-elements` | https://www.npmjs.com/package/@fayso/ui-elements |
+          | `@nostyle/core` | https://www.npmjs.com/package/@nostyle/core |
+          | `@nostyle/react` | https://www.npmjs.com/package/@nostyle/react |
+          | `@nostyle/vue` | https://www.npmjs.com/package/@nostyle/vue |
+          | `@nostyle/svelte` | https://www.npmjs.com/package/@nostyle/svelte |
+          | `@nostyle/solid` | https://www.npmjs.com/package/@nostyle/solid |
+          | `@nostyle/angular` | https://www.npmjs.com/package/@nostyle/angular |
+          | `@nostyle/elements` | https://www.npmjs.com/package/@nostyle/elements |
           EOF
           )
           gh release create "${GITHUB_REF_NAME}" \

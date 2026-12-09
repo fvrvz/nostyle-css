@@ -10,7 +10,7 @@ import {
   createToastStore,
   type ToastInput,
   type ToastStore
-} from "@fayso/ui-core/machines/toast";
+} from "@nostyle/core/machines/toast";
 import { Button } from "./Button.js";
 import { Icon } from "./Icon.js";
 

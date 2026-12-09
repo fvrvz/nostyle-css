@@ -7,11 +7,11 @@ description: Accessible, Modern Web Guidance compliant components across Dialog,
 
 Every component in NoStyle UIKit follows **Modern Web Guidance** platform standards: native `<dialog>` top-layer modals, native `[popover]` + `popover="hint"` tooltips, `<details>`/`<summary>` accordions, explicit `for`/`id` labels, `aria-describedby` error wiring, and `44px` coarse-pointer touch targets.
 
-## React Example (`@fayso/ui-react`)
+## React Example (`@nostyle/react`)
 
 ```tsx
 import { useState } from "react";
-import { Button, Dialog, Input, Select, Switch, Tabs } from "@fayso/ui-react";
+import { Button, Dialog, Input, Select, Switch, Tabs } from "@nostyle/react";
 
 export function Example() {
   const [open, setOpen] = useState(false);
@@ -42,10 +42,10 @@ export function Example() {
 ## Subpath Imports for Zero Unused Code
 
 ```ts
-import { Button } from "@fayso/ui-react/button";
-import { Dialog } from "@fayso/ui-react/dialog";
-import { Select } from "@fayso/ui-react/select";
-import { createTabsController } from "@fayso/ui-core/machines/tabs";
+import { Button } from "@nostyle/react/button";
+import { Dialog } from "@nostyle/react/dialog";
+import { Select } from "@nostyle/react/select";
+import { createTabsController } from "@nostyle/core/machines/tabs";
 ```
 
 ## Built-in Accessibility Guarantees

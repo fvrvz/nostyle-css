@@ -11,7 +11,7 @@ import {
   NsTabs
 } from "../src/index.js";
 
-describe("@fayso/ui-vue", () => {
+describe("@nostyle/vue", () => {
   it("renders NsButton with type='button' and aria-disabled", async () => {
     const onClick = vi.fn();
     const wrapper = mount(NsButton, {

@@ -3,7 +3,7 @@ import {
   defaultIconRegistry,
   type IconRegistry,
   type LucideIconNode
-} from "@fayso/ui-core/icons";
+} from "@nostyle/core/icons";
 
 export type ReactIconInput = LucideIconNode | ReactNode;
 

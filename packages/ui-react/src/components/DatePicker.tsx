@@ -1,6 +1,6 @@
 import { useId, useMemo, useSyncExternalStore } from "react";
 import { Calendar, ChevronLeft, ChevronRight } from "lucide";
-import { createDatePickerController } from "@fayso/ui-core/machines/datepicker";
+import { createDatePickerController } from "@nostyle/core/machines/datepicker";
 import { Button } from "./Button.js";
 import { Icon, type ReactIconInput } from "./Icon.js";
 
@@ -18,7 +18,7 @@ export interface DatePickerProps {
 }
 
 /**
- * Accessible locale-aware DatePicker component backed by @fayso/ui-core.
+ * Accessible locale-aware DatePicker component backed by @nostyle/core.
  */
 export function DatePicker({
   label,

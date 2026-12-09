@@ -1,6 +1,6 @@
 import { useId, useMemo, useSyncExternalStore, type ReactNode } from "react";
 import { ChevronDown } from "lucide";
-import { createAccordionController } from "@fayso/ui-core/machines/accordion";
+import { createAccordionController } from "@nostyle/core/machines/accordion";
 import { Icon, type ReactIconInput } from "./Icon.js";
 
 export interface AccordionItemDef {

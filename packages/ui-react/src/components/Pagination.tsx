@@ -1,5 +1,5 @@
 import { ChevronLeft, ChevronRight } from "lucide";
-import { getPaginationRange } from "@fayso/ui-core/machines/pagination";
+import { getPaginationRange } from "@nostyle/core/machines/pagination";
 import { Icon, type ReactIconInput } from "./Icon.js";
 
 export interface PaginationProps {

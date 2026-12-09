@@ -13,7 +13,7 @@ import {
   Tabs
 } from "../src/index.js";
 
-describe("@fayso/ui-react data, navigation & feedback", () => {
+describe("@nostyle/react data, navigation & feedback", () => {
   afterEach(() => {
     cleanup();
   });

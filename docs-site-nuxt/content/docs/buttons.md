@@ -19,6 +19,9 @@ previews:
 
 # Buttons
 
+::component-showcase{kind="button" title="NsButton Interactive Studio" description="Switch between Preview, Code, and Playground."}
+::
+
 NoStyle ships button variants with consistent sizing and subtle hover animation.
 
 Apply `.btn` as the base, then add a modifier like `.btn-primary`, `.btn-secondary`, `.btn-success`, `.btn-warning`, or `.btn-danger`.

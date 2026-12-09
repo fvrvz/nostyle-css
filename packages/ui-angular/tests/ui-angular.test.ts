@@ -8,7 +8,7 @@ import {
   NsToastService
 } from "../src/index.js";
 
-describe("@fayso/ui-angular", () => {
+describe("@nostyle/angular", () => {
   it("registers icons and renders accessible SVG via NsIconService", () => {
     const icons = new NsIconService({ check: Check });
     const svg = icons.toSvg("check", { size: 16, ariaLabel: "Saved" });

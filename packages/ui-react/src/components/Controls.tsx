@@ -4,7 +4,7 @@ import {
   createCheckboxController,
   createRadioGroupController,
   createSwitchController
-} from "@fayso/ui-core/machines/controls";
+} from "@nostyle/core/machines/controls";
 import { Icon, type ReactIconInput } from "./Icon.js";
 
 export interface SwitchProps {
@@ -18,7 +18,7 @@ export interface SwitchProps {
 }
 
 /**
- * Accessible binary Switch control powered by @fayso/ui-core.
+ * Accessible binary Switch control powered by @nostyle/core.
  */
 export function Switch({
   id,

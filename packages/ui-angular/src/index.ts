@@ -4,39 +4,39 @@ import {
   createDialogController,
   type DialogCloseBehavior,
   type DialogController
-} from "@fayso/ui-core/machines/dialog";
+} from "@nostyle/core/machines/dialog";
 import {
   createTabsController,
   type TabItem,
   type TabsController
-} from "@fayso/ui-core/machines/tabs";
+} from "@nostyle/core/machines/tabs";
 import {
   createSelectController,
   type SelectController,
   type SelectOption
-} from "@fayso/ui-core/machines/select";
+} from "@nostyle/core/machines/select";
 import {
   createToastStore,
   type ToastStore
-} from "@fayso/ui-core/machines/toast";
+} from "@nostyle/core/machines/toast";
 import {
   createIconRegistry,
   iconNodeToSvg,
   type IconInput,
   type IconRegistry,
   type LucideIconNode
-} from "@fayso/ui-core/icons";
+} from "@nostyle/core/icons";
 import {
   createThemeService,
   THEME_PRESETS,
   type ThemeService,
   type ThemeServiceOptions
-} from "@fayso/ui-core/theme";
+} from "@nostyle/core/theme";
 
 export { THEME_PRESETS };
 
 /**
- * Angular-compatible injectable ThemeService wrapping @fayso/ui-core's ThemeService.
+ * Angular-compatible injectable ThemeService wrapping @nostyle/core's ThemeService.
  */
 export class NsThemeService {
   readonly service: ThemeService;
@@ -46,7 +46,7 @@ export class NsThemeService {
 }
 
 /**
- * Angular-compatible injectable IconService wrapping @fayso/ui-core's IconRegistry.
+ * Angular-compatible injectable IconService wrapping @nostyle/core's IconRegistry.
  */
 export class NsIconService {
   readonly registry: IconRegistry;
@@ -75,7 +75,7 @@ export class NsIconService {
 }
 
 /**
- * Angular-compatible ToastService wrapping @fayso/ui-core's ToastStore.
+ * Angular-compatible ToastService wrapping @nostyle/core's ToastStore.
  */
 export class NsToastService {
   readonly store: ToastStore;

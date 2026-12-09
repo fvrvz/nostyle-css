@@ -6,6 +6,9 @@ slug: /docs/theming
 
 # Theming
 
+::component-showcase{kind="theme" title="ThemeService & Accent Studio" description="Test dynamic --ns-primary color-mix() tokens in real time."}
+::
+
 NoStyle is built entirely on CSS custom properties. Override any variable in your own stylesheet to rebrand the framework instantly — no build step required.
 
 ## CSS Variables

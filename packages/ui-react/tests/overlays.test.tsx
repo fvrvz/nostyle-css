@@ -17,7 +17,7 @@ function ToastTester() {
   );
 }
 
-describe("@fayso/ui-react overlays & toasts", () => {
+describe("@nostyle/react overlays & toasts", () => {
   afterEach(() => {
     cleanup();
   });

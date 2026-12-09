@@ -6,7 +6,7 @@ import {
   createPopoverController
 } from "../src/index.js";
 
-describe("@fayso/ui-core overlays", () => {
+describe("@nostyle/core overlays", () => {
   it("manages Dialog and Popover controllers", async () => {
     const dialog = createDialogController({ closedBy: "any" });
     expect(dialog.getDialogProps()["data-state"]).toBe("closed");

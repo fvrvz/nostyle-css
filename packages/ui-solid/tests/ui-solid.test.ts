@@ -1,14 +1,14 @@
 import { describe, expect, it, vi } from "vitest";
 import { createRoot, flush } from "solid-js";
 import { Check } from "lucide";
-import { createSwitchController } from "@fayso/ui-core/machines/controls";
+import { createSwitchController } from "@nostyle/core/machines/controls";
 import {
   NsButton,
   renderSolidIconSvg,
   useCoreSignal
 } from "../src/index.js";
 
-describe("@fayso/ui-solid", () => {
+describe("@nostyle/solid", () => {
   it("subscribes ui-core store to SolidJS signal", () => {
     const sw = createSwitchController({ defaultChecked: false });
     const { sig, dispose } = createRoot((d) => ({
