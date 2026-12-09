@@ -8,7 +8,6 @@ on:
 
 permissions:
   contents: read
-  packages: write
 
 env:
   CI: true
@@ -55,9 +54,12 @@ jobs:
         run: pnpm exec nx run-many -t build,typecheck,test,check-size --parallel=6
 
   publish:
-    name: Publish to npm & GitHub Packages
+    name: Publish to npm & Create GitHub Release
     needs: verify
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
     steps:
       - uses: actions/checkout@v7
 
@@ -68,7 +70,6 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: 24
-          registry-url: https://registry.npmjs.org
 
       - name: Get pnpm store directory
         id: pnpm-cache
@@ -94,14 +95,30 @@ jobs:
       - name: Build all packages
         run: pnpm exec nx run-many -t build --parallel=6
 
-      - name: Publish all @fayso/* packages to npmjs.org
-        run: pnpm -r --filter "!docs-site-nuxt" publish --access public --no-git-checks
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Publish all @fayso/* packages to npmjs.org (OIDC)
+        run: pnpm -r --filter "!docs-site-nuxt" publish --access public --no-git-checks --provenance
 
-      - name: Publish all @fayso/* packages to GitHub Packages
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          echo "@fayso:registry=https://npm.pkg.github.com" > .npmrc
-          echo "//npm.pkg.github.com/:_authToken=${{ secrets.GITHUB_TOKEN }}" >> .npmrc
-          pnpm -r --filter "!docs-site-nuxt" publish --registry https://npm.pkg.github.com --no-git-checks
-          rm -f .npmrc
+          NOTES=$(cat <<'EOF'
+          ### Published npm Packages
+
+          | Package | npm Registry |
+          | --- | --- |
+          | `@fayso/nostyle-css` | https://www.npmjs.com/package/@fayso/nostyle-css |
+          | `@fayso/ui-core` | https://www.npmjs.com/package/@fayso/ui-core |
+          | `@fayso/ui-react` | https://www.npmjs.com/package/@fayso/ui-react |
+          | `@fayso/ui-vue` | https://www.npmjs.com/package/@fayso/ui-vue |
+          | `@fayso/ui-svelte` | https://www.npmjs.com/package/@fayso/ui-svelte |
+          | `@fayso/ui-solid` | https://www.npmjs.com/package/@fayso/ui-solid |
+          | `@fayso/ui-angular` | https://www.npmjs.com/package/@fayso/ui-angular |
+          | `@fayso/ui-elements` | https://www.npmjs.com/package/@fayso/ui-elements |
+          EOF
+          )
+          gh release create "${GITHUB_REF_NAME}" \
+            --title "${GITHUB_REF_NAME}" \
+            --notes "${NOTES}" \
+            --generate-notes
