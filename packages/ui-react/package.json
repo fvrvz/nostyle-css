@@ -1,0 +1,104 @@
+{
+  "name": "@fayso/ui-react",
+  "version": "0.1.0",
+  "description": "Tree-shakeable, accessible React UIKit powered by @fayso/ui-core and @fayso/nostyle-css.",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./icon": {
+      "types": "./dist/components/Icon.d.ts",
+      "import": "./dist/components/Icon.js"
+    },
+    "./button": {
+      "types": "./dist/components/Button.d.ts",
+      "import": "./dist/components/Button.js"
+    },
+    "./input": {
+      "types": "./dist/components/Input.d.ts",
+      "import": "./dist/components/Input.js"
+    },
+    "./controls": {
+      "types": "./dist/components/Controls.d.ts",
+      "import": "./dist/components/Controls.js"
+    },
+    "./select": {
+      "types": "./dist/components/Select.d.ts",
+      "import": "./dist/components/Select.js"
+    },
+    "./dialog": {
+      "types": "./dist/components/Dialog.d.ts",
+      "import": "./dist/components/Dialog.js"
+    },
+    "./popover": {
+      "types": "./dist/components/Popover.d.ts",
+      "import": "./dist/components/Popover.js"
+    },
+    "./tabs": {
+      "types": "./dist/components/Tabs.d.ts",
+      "import": "./dist/components/Tabs.js"
+    },
+    "./accordion": {
+      "types": "./dist/components/Accordion.d.ts",
+      "import": "./dist/components/Accordion.js"
+    },
+    "./toast": {
+      "types": "./dist/components/Toast.d.ts",
+      "import": "./dist/components/Toast.js"
+    },
+    "./command": {
+      "types": "./dist/components/Command.d.ts",
+      "import": "./dist/components/Command.js"
+    },
+    "./table": {
+      "types": "./dist/components/Table.d.ts",
+      "import": "./dist/components/Table.js"
+    },
+    "./pagination": {
+      "types": "./dist/components/Pagination.d.ts",
+      "import": "./dist/components/Pagination.js"
+    },
+    "./feedback": {
+      "types": "./dist/components/Feedback.d.ts",
+      "import": "./dist/components/Feedback.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup && tsc --emitDeclarationOnly",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fayso/ui-core": "workspace:*",
+    "lucide": "^1.89.0"
+  },
+  "peerDependencies": {
+    "@fayso/nostyle-css": ">=2.0.0",
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "happy-dom": "^21.0.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsup": "^9.0.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

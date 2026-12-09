@@ -1,0 +1,29 @@
+import { defineConfig } from "tsup";
+
+export default defineConfig({
+  entry: {
+    index: "src/index.ts",
+    "components/Icon": "src/components/Icon.tsx",
+    "components/Button": "src/components/Button.tsx",
+    "components/Input": "src/components/Input.tsx",
+    "components/Controls": "src/components/Controls.tsx",
+    "components/Select": "src/components/Select.tsx",
+    "components/Dialog": "src/components/Dialog.tsx",
+    "components/Popover": "src/components/Popover.tsx",
+    "components/Tabs": "src/components/Tabs.tsx",
+    "components/Accordion": "src/components/Accordion.tsx",
+    "components/Toast": "src/components/Toast.tsx",
+    "components/Command": "src/components/Command.tsx",
+    "components/Table": "src/components/Table.tsx",
+    "components/Pagination": "src/components/Pagination.tsx",
+    "components/Feedback": "src/components/Feedback.tsx"
+  },
+  format: ["esm"],
+  dts: false,
+  clean: true,
+  treeshake: true,
+  splitting: true,
+  sourcemap: true,
+  external: ["react", "react-dom", "react/jsx-runtime"],
+  target: "es2022"
+});
