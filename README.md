@@ -30,16 +30,16 @@ Use it like Tailwind — ship it lean. Built on modern web standards (`@layer`, 
 
 ## Packages
 
-| Package | Description |
-| --- | --- |
-| `@fayso/nostyle-css` | Core `@layer` CSS tokens (`light-dark()`, `color-mix()`), fluid utilities, and component styles |
-| `@fayso/ui-core` | Framework-agnostic headless state machines (`Dialog`, `Popover`, `Drawer`, `DropdownMenu`, `Select`, `Tabs`, `Accordion`, `DatePicker`, `DataTable`, `Toast`, `Command`), `ThemeService`, `IconRegistry`, and a11y helpers |
-| `@fayso/ui-react` | Tree-shakeable React 18/19+ UIKit with subpath exports and `<ThemeProvider>` / `useTheme()` |
-| `@fayso/ui-vue` | Tree-shakeable Vue 3.4+ UIKit & `useCoreStore` |
-| `@fayso/ui-svelte` | Svelte 4/5 actions (`dialogAction`) & `toSvelteStore` |
-| `@fayso/ui-solid` | SolidJS fine-grained signals (`useCoreSignal`) & components |
-| `@fayso/ui-angular` | Angular `NsIconService`, `NsToastService`, `attachNsDialog`, `createNsTabs` |
-| `@fayso/ui-elements` | Lit 3 Web Components (`<ns-switch>`, `<ns-button>`, `<ns-dialog>`, `<ns-tabs>`, `<ns-icon>`) using `ElementInternals` |
+| Package | Version | Downloads | Description |
+| --- | --- | --- | --- |
+| [`@fayso/nostyle-css`](https://www.npmjs.com/package/@fayso/nostyle-css) | [![npm](https://img.shields.io/npm/v/@fayso/nostyle-css)](https://www.npmjs.com/package/@fayso/nostyle-css) | [![downloads](https://img.shields.io/npm/dm/@fayso/nostyle-css)](https://www.npmjs.com/package/@fayso/nostyle-css) | Core `@layer` CSS tokens (`light-dark()`, `color-mix()`), fluid utilities, and component styles |
+| [`@fayso/ui-core`](https://www.npmjs.com/package/@fayso/ui-core) | [![npm](https://img.shields.io/npm/v/@fayso/ui-core)](https://www.npmjs.com/package/@fayso/ui-core) | [![downloads](https://img.shields.io/npm/dm/@fayso/ui-core)](https://www.npmjs.com/package/@fayso/ui-core) | Framework-agnostic headless state machines (`Dialog`, `Popover`, `Drawer`, `DropdownMenu`, `Select`, `Tabs`, `Accordion`, `DatePicker`, `DataTable`, `Toast`, `Command`), `ThemeService`, `IconRegistry`, and a11y helpers |
+| [`@fayso/ui-react`](https://www.npmjs.com/package/@fayso/ui-react) | [![npm](https://img.shields.io/npm/v/@fayso/ui-react)](https://www.npmjs.com/package/@fayso/ui-react) | [![downloads](https://img.shields.io/npm/dm/@fayso/ui-react)](https://www.npmjs.com/package/@fayso/ui-react) | Tree-shakeable React 18/19+ UIKit with subpath exports and `<ThemeProvider>` / `useTheme()` |
+| [`@fayso/ui-vue`](https://www.npmjs.com/package/@fayso/ui-vue) | [![npm](https://img.shields.io/npm/v/@fayso/ui-vue)](https://www.npmjs.com/package/@fayso/ui-vue) | [![downloads](https://img.shields.io/npm/dm/@fayso/ui-vue)](https://www.npmjs.com/package/@fayso/ui-vue) | Tree-shakeable Vue 3.4+ UIKit & `useCoreStore` |
+| [`@fayso/ui-svelte`](https://www.npmjs.com/package/@fayso/ui-svelte) | [![npm](https://img.shields.io/npm/v/@fayso/ui-svelte)](https://www.npmjs.com/package/@fayso/ui-svelte) | [![downloads](https://img.shields.io/npm/dm/@fayso/ui-svelte)](https://www.npmjs.com/package/@fayso/ui-svelte) | Svelte 4/5 actions (`dialogAction`) & `toSvelteStore` |
+| [`@fayso/ui-solid`](https://www.npmjs.com/package/@fayso/ui-solid) | [![npm](https://img.shields.io/npm/v/@fayso/ui-solid)](https://www.npmjs.com/package/@fayso/ui-solid) | [![downloads](https://img.shields.io/npm/dm/@fayso/ui-solid)](https://www.npmjs.com/package/@fayso/ui-solid) | SolidJS fine-grained signals (`useCoreSignal`) & components |
+| [`@fayso/ui-angular`](https://www.npmjs.com/package/@fayso/ui-angular) | [![npm](https://img.shields.io/npm/v/@fayso/ui-angular)](https://www.npmjs.com/package/@fayso/ui-angular) | [![downloads](https://img.shields.io/npm/dm/@fayso/ui-angular)](https://www.npmjs.com/package/@fayso/ui-angular) | Angular `NsIconService`, `NsToastService`, `attachNsDialog`, `createNsTabs` |
+| [`@fayso/ui-elements`](https://www.npmjs.com/package/@fayso/ui-elements) | [![npm](https://img.shields.io/npm/v/@fayso/ui-elements)](https://www.npmjs.com/package/@fayso/ui-elements) | [![downloads](https://img.shields.io/npm/dm/@fayso/ui-elements)](https://www.npmjs.com/package/@fayso/ui-elements) | Lit 3 Web Components (`<ns-switch>`, `<ns-button>`, `<ns-dialog>`, `<ns-tabs>`, `<ns-icon>`) using `ElementInternals` |
 
 ## Quick Start
 
