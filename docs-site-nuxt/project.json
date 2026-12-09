@@ -1,0 +1,26 @@
+{
+  "name": "docs-site-nuxt",
+  "$schema": "../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "docs-site-nuxt",
+  "projectType": "application",
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["^build"],
+      "outputs": ["{projectRoot}/.output"],
+      "options": {
+        "command": "pnpm run build",
+        "cwd": "docs-site-nuxt"
+      }
+    },
+    "generate": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["^build"],
+      "outputs": ["{projectRoot}/.output"],
+      "options": {
+        "command": "NUXT_TELEMETRY_DISABLED=1 pnpm run generate",
+        "cwd": "docs-site-nuxt"
+      }
+    }
+  }
+}
