@@ -82,7 +82,7 @@
     "lucide": "^1.89.0"
   },
   "peerDependencies": {
-    "@fayso/nostyle-css": ">=2.1.0",
+    "@fayso/nostyle-css": ">=2.0.0",
     "react": ">=18.0.0",
     "react-dom": ">=18.0.0"
   },
