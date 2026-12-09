@@ -13,6 +13,7 @@
     "@nuxt/content": "^3.12.0",
     "better-sqlite3": "^12.8.0",
     "@fayso/nostyle-css": "workspace:*",
+    "@fayso/ui-vue": "workspace:*",
     "nuxt": "^4.4.2"
   },
   "devDependencies": {

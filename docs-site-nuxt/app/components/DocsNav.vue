@@ -2,7 +2,9 @@
 import {
   AppWindow,
   BookOpenText,
+  Boxes,
   CircleDashed,
+  Component,
   Droplets,
   Fence,
   FormInput,
@@ -24,6 +26,13 @@ const sections = [
     title: "Getting Started",
     links: [
       { title: "Installation", to: "/docs/installation", icon: BookOpenText },
+    ],
+  },
+  {
+    title: "UIKit",
+    links: [
+      { title: "UIKit Overview", to: "/docs/uikit-overview", icon: Boxes },
+      { title: "UIKit Components", to: "/docs/uikit-components", icon: Component },
     ],
   },
   {
