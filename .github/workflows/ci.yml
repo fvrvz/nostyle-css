@@ -98,9 +98,34 @@ jobs:
       - name: Run typecheck, build & tests in parallel
         run: pnpm exec nx run-many -p @fayso/ui-react -t typecheck,build,test --parallel=3
 
+  ui-adapters:
+    name: UI Adapters (Vue, Svelte, Solid, Angular)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Install dependencies
+        run: |
+          if [ -f pnpm-lock.yaml ]; then
+            pnpm install --frozen-lockfile
+          else
+            pnpm install --no-frozen-lockfile
+          fi
+
+      - name: Run typecheck, build & tests in parallel
+        run: pnpm exec nx run-many -p @fayso/ui-vue,@fayso/ui-svelte,@fayso/ui-solid,@fayso/ui-angular -t typecheck,build,test --parallel=6
+
   build-docs:
     name: Generate Docs Site
-    needs: [css-and-size, ui-core, ui-react]
+    needs: [css-and-size, ui-core, ui-react, ui-adapters]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
