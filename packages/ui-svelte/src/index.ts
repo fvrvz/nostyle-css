@@ -10,6 +10,32 @@ import {
   type IconRegistry,
   type LucideIconNode
 } from "@fayso/ui-core/icons";
+import {
+  createThemeService,
+  THEME_PRESETS,
+  type ThemeServiceOptions,
+  type ThemeState
+} from "@fayso/ui-core/theme";
+
+export { THEME_PRESETS };
+
+/**
+ * Creates a Svelte-compatible reactive theme store wrapping @fayso/ui-core's ThemeService.
+ */
+export function createSvelteTheme(options?: ThemeServiceOptions) {
+  const service = createThemeService(options);
+  const store = toSvelteStore<ThemeState>(service);
+  return {
+    subscribe: store.subscribe,
+    setMode: service.setMode,
+    toggleMode: service.toggleMode,
+    setPrimaryColor: service.setPrimaryColor,
+    setTokens: service.setTokens,
+    applyPreset: service.applyPreset,
+    resetTokens: service.resetTokens,
+    destroy: service.destroy
+  };
+}
 
 export interface SvelteReadable<T> {
   subscribe: (run: (value: T) => void) => () => void;

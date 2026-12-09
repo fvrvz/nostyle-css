@@ -26,6 +26,24 @@ import {
   type IconRegistry,
   type LucideIconNode
 } from "@fayso/ui-core/icons";
+import {
+  createThemeService,
+  THEME_PRESETS,
+  type ThemeService,
+  type ThemeServiceOptions
+} from "@fayso/ui-core/theme";
+
+export { THEME_PRESETS };
+
+/**
+ * Angular-compatible injectable ThemeService wrapping @fayso/ui-core's ThemeService.
+ */
+export class NsThemeService {
+  readonly service: ThemeService;
+  constructor(options?: ThemeServiceOptions) {
+    this.service = createThemeService(options);
+  }
+}
 
 /**
  * Angular-compatible injectable IconService wrapping @fayso/ui-core's IconRegistry.
