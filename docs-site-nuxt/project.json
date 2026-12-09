@@ -21,6 +21,14 @@
         "command": "NUXT_TELEMETRY_DISABLED=1 pnpm run generate",
         "cwd": "docs-site-nuxt"
       }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["^build"],
+      "options": {
+        "command": "pnpm run typecheck",
+        "cwd": "docs-site-nuxt"
+      }
     }
   }
 }

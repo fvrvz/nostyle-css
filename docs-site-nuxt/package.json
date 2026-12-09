@@ -6,16 +6,20 @@
     "build": "nuxt build",
     "dev": "nuxt dev",
     "generate": "nuxt generate",
-    "preview": "nuxt preview"
+    "preview": "nuxt preview",
+    "typecheck": "NUXT_TELEMETRY_DISABLED=1 nuxt typecheck --checker=golar"
   },
   "dependencies": {
+    "@fayso/nostyle-css": "workspace:*",
+    "@fayso/ui-vue": "workspace:*",
     "@lucide/vue": "^1.8.0",
     "@nuxt/content": "^3.12.0",
     "better-sqlite3": "^12.8.0",
-    "@fayso/nostyle-css": "workspace:*",
     "nuxt": "^4.4.2"
   },
   "devDependencies": {
+    "@golar/vue": "^0.1.11",
+    "golar": "^0.1.11",
     "shiki": "^4.0.2"
   }
 }

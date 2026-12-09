@@ -15,13 +15,13 @@ const assetPath = useAssetPath();
 
 definePageMeta({ layout: false });
 
-useHead({ title: "NoStyle CSS — Lightweight Utility-First CSS Framework" });
+useHead({ title: "NoStyle CSS & UIKit — Lightweight Utility CSS & Multi-Framework Components" });
 
 const features = [
   {
     icon: Feather,
     title: "Lightweight",
-    desc: "Full build ~8 KB gzip. No JavaScript runtime.",
+    desc: "Full CSS ~6.5 KB gzip with @layer isolation and zero runtime.",
   },
   {
     icon: TreePine,
@@ -88,14 +88,14 @@ const landingCodeTabs = [
 <template>
   <div>
     <SiteHeader />
-
+    <main>
     <!-- Hero -->
     <section class="hero-section py-20 md:p-4">
       <div class="container text-center flex flex-col items-center gap-6">
         <div
           class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-surface-alt border text-xs font-semibold text-primary uppercase tracking-wide"
         >
-          <Zap :size="13" /> v2.0 — Utility-First
+          <Zap :size="13" /> v2.1 — CSS + Multi-Framework UIKit
         </div>
         <h1
           class="hero-title text-[clamp(2rem,6vw,3rem)] font-bold tracking-tight m-0"
@@ -170,6 +170,19 @@ const landingCodeTabs = [
             <p class="text-sm text-muted m-0 leading-tight">{{ f.desc }}</p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Interactive UIKit Playground -->
+    <section class="py-16 md:p-4">
+      <div class="container max-w-4xl">
+        <h2 class="text-2xl font-bold text-center mb-3 tracking-tight">
+          Multi-Framework UIKit
+        </h2>
+        <p class="text-center text-muted mb-8 text-sm">
+          Strict TypeScript, tree-shakeable adapters for React, Vue, Svelte, Solid, and Angular.
+        </p>
+        <UiKitPlayground />
       </div>
     </section>
 
@@ -257,6 +270,7 @@ const landingCodeTabs = [
       </div>
     </section>
 
+    </main>
     <!-- Footer -->
     <footer class="py-12 border-t md:p-4">
       <div class="container">
