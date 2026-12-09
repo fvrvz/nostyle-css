@@ -4,7 +4,11 @@ import {
   createAccordionController,
   createCheckboxController,
   createCommandController,
+  createDataTableController,
+  createDatePickerController,
   createDialogController,
+  createDrawerController,
+  createDropdownMenuController,
   createIconRegistry,
   createPopoverController,
   createRadioGroupController,
@@ -169,5 +173,48 @@ describe("@fayso/ui-core", () => {
     expect(svg).toContain('width="20"');
     expect(svg).toContain('aria-label="Done"');
     expect(svg).toContain("<path");
+  });
+
+  it("manages Drawer, DropdownMenu, DatePicker, and DataTable controllers", () => {
+    const drawer = createDrawerController({ side: "left" });
+    drawer.open();
+    expect(drawer.getDrawerProps()["data-state"]).toBe("open");
+    expect(drawer.getDrawerProps()["data-side"]).toBe("left");
+
+    const onMenu = vi.fn();
+    const menu = createDropdownMenuController({
+      items: [
+        { id: "edit", label: "Edit", onSelect: onMenu },
+        { id: "del", label: "Delete", disabled: true }
+      ]
+    });
+    menu.handleKeyDown("ArrowDown");
+    menu.handleKeyDown("Enter");
+    expect(onMenu).toHaveBeenCalledTimes(1);
+    expect(menu.getState().open).toBe(false);
+
+    const dp = createDatePickerController({
+      defaultValue: "2026-12-09",
+      minIso: "2026-12-05"
+    });
+    expect(dp.getMonthCells().length % 7).toBe(0);
+    dp.selectDate("2026-12-01");
+    expect(dp.getState().selectedIso).toBe("2026-12-09");
+    dp.selectDate("2026-12-10");
+    expect(dp.getState().selectedIso).toBe("2026-12-10");
+
+    const dt = createDataTableController({
+      rows: [
+        { id: "1", name: "Beta", score: 10 },
+        { id: "2", name: "Alpha", score: 20 }
+      ],
+      pageSize: 1,
+      getSearchText: (r) => r.name,
+      getSortValue: (r, k) => (k === "name" ? r.name : r.score)
+    });
+    dt.toggleSort("name");
+    expect(dt.getProcessedRows().pageRows[0]?.name).toBe("Alpha");
+    dt.setQuery("bet");
+    expect(dt.getProcessedRows().totalRows).toBe(1);
   });
 });

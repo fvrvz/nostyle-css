@@ -10,3 +10,7 @@ export * from "./machines/controls.js";
 export * from "./machines/toast.js";
 export * from "./machines/command.js";
 export * from "./machines/pagination.js";
+export * from "./machines/drawer.js";
+export * from "./machines/menu.js";
+export * from "./machines/datepicker.js";
+export * from "./machines/datatable.js";

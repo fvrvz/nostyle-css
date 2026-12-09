@@ -1,5 +1,5 @@
-import { describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { Check } from "lucide";
 import { createIconRegistry } from "@fayso/ui-core/icons";
 import {
@@ -9,6 +9,10 @@ import {
   Button,
   Checkbox,
   CommandPalette,
+  DataTable,
+  DatePicker,
+  Drawer,
+  DropdownMenu,
   Icon,
   IconProvider,
   Input,
@@ -34,6 +38,10 @@ function ToastTester() {
 }
 
 describe("@fayso/ui-react", () => {
+  afterEach(() => {
+    cleanup();
+  });
+
   it("renders Button with default type='button' and aria-disabled support", () => {
     const onClick = vi.fn();
     render(
@@ -174,5 +182,61 @@ describe("@fayso/ui-react", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Page 3" }));
     expect(onPage).toHaveBeenCalledWith(3);
+  });
+
+  it("renders Drawer, DropdownMenu, DatePicker, and DataTable", () => {
+    const onMenu = vi.fn();
+    const onDrawerChange = vi.fn();
+    const onDateChange = vi.fn();
+    render(
+      <>
+        <Drawer open onOpenChange={onDrawerChange} title="Settings">
+          <p>Drawer body</p>
+        </Drawer>
+        <DropdownMenu
+          label="Actions"
+          items={[{ id: "copy", label: "Copy", onSelect: onMenu }]}
+        />
+        <DatePicker
+          label="Start Date"
+          defaultValue="2026-12-09"
+          onValueChange={onDateChange}
+        />
+        <DataTable
+          caption="Projects"
+          columns={[
+            {
+              key: "name",
+              header: "Name",
+              sortable: true,
+              sortValue: (r) => r.name,
+              render: (r) => r.name
+            }
+          ]}
+          rows={[
+            { id: "1", name: "Zeta" },
+            { id: "2", name: "Alpha" }
+          ]}
+          getRowKey={(r) => r.id}
+          getSearchText={(r) => r.name}
+        />
+      </>
+    );
+
+    expect(screen.getByText("Drawer body")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Close drawer" }));
+    expect(onDrawerChange).toHaveBeenCalledWith(false);
+
+    fireEvent.click(screen.getByRole("button", { name: "Actions" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: "Copy" }));
+    expect(onMenu).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(screen.getByLabelText("Start Date"));
+    fireEvent.click(screen.getByRole("button", { name: "2026-12-10" }));
+    expect(onDateChange).toHaveBeenCalledWith("2026-12-10");
+
+    fireEvent.click(screen.getByRole("button", { name: "Name" }));
+    const cells = screen.getAllByRole("cell");
+    expect(cells[0]?.textContent).toBe("Alpha");
   });
 });
