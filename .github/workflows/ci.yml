@@ -6,8 +6,18 @@ on:
   pull_request:
     branches: [develop, master]
 
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CI: true
+  NX_NO_CLOUD: true
+  NUXT_TELEMETRY_DISABLED: 1
+
 jobs:
-  build-css:
+  css-and-size:
+    name: Build CSS & Size Check
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -28,7 +38,7 @@ jobs:
             pnpm install --no-frozen-lockfile
           fi
 
-      - name: Build NoStyle CSS & verify size budgets
+      - name: Build NoStyle CSS & check size budgets
         run: |
           pnpm exec nx run @fayso/nostyle-css:build
           pnpm exec nx run @fayso/nostyle-css:check-size
@@ -38,8 +48,8 @@ jobs:
           test -f nostyle/dist/nostyle.css
           test -f nostyle/dist/nostyle.treeshake.css
 
-  build-docs:
-    needs: build-css
+  ui-core:
+    name: UI Core (Typecheck, Build, Test)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -60,7 +70,33 @@ jobs:
             pnpm install --no-frozen-lockfile
           fi
 
-      - name: Build NoStyle CSS & generate Nuxt docs
+      - name: Run typecheck, build & tests in parallel
+        run: pnpm exec nx run-many -p @fayso/ui-core -t typecheck,build,test --parallel=3
+
+  build-docs:
+    name: Generate Docs Site
+    needs: [css-and-size, ui-core]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Install dependencies
+        run: |
+          if [ -f pnpm-lock.yaml ]; then
+            pnpm install --frozen-lockfile
+          else
+            pnpm install --no-frozen-lockfile
+          fi
+
+      - name: Build CSS & generate Nuxt docs
         run: pnpm exec nx run docs-site-nuxt:generate
 
       - name: Upload docs artifact

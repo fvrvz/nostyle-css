@@ -1,4 +1,4 @@
-name: Publish NoStyle CSS Package
+name: Publish NoStyle Packages
 
 on:
   push:
@@ -9,8 +9,12 @@ on:
 permissions:
   contents: read
 
+env:
+  CI: true
+  NX_NO_CLOUD: true
+
 jobs:
-  publish:
+  verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -18,7 +22,32 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Install dependencies
+        run: |
+          if [ -f pnpm-lock.yaml ]; then
+            pnpm install --frozen-lockfile
+          else
+            pnpm install --no-frozen-lockfile
+          fi
+
+      - name: Build, typecheck & test all packages
+        run: pnpm exec nx run-many -t build,typecheck,test --parallel=4
+
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
           registry-url: https://registry.npmjs.org
 
       - name: Setup pnpm
@@ -32,10 +61,10 @@ jobs:
             pnpm install --no-frozen-lockfile
           fi
 
-      - name: Build NoStyle CSS
-        run: pnpm --filter @fayso/nostyle-css run build
+      - name: Build packages
+        run: pnpm exec nx run-many -t build --parallel=4
 
-      - name: Publish to npm
+      - name: Publish @fayso/nostyle-css to npm
         working-directory: nostyle
         run: npm publish --access public
         env:
