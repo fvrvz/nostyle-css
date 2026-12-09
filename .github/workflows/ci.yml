@@ -15,6 +15,10 @@ env:
   NX_NO_CLOUD: true
   NUXT_TELEMETRY_DISABLED: 1
 
+permissions:
+  contents: read
+  pull-requests: write
+
 jobs:
   affected-checks:
     name: Affected Typecheck, Build, Unit Tests & CSS Budget
@@ -146,3 +150,26 @@ jobs:
 
       - name: Run Playwright headless E2E & WCAG AA tests
         run: pnpm exec playwright test
+
+  pr-summary:
+    name: Post PR Check Summary
+    needs: [affected-checks, e2e-playwright]
+    if: always() && github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Post or update PR summary comment
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          BODY=$(cat <<'EOF'
+          ### CI / CD Check Summary
+          | Stage | Result |
+          | --- | --- |
+          | Affected Typecheck, Build, Unit Tests & CSS Budget | `${{ needs.affected-checks.result }}` |
+          | Playwright Headless E2E & Axe WCAG AA | `${{ needs.e2e-playwright.result }}` |
+
+          [View Workflow Run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})
+          EOF
+          )
+          gh pr comment "${{ github.event.pull_request.number }}" --repo "${{ github.repository }}" --body "$BODY" --edit-last || \
+          gh pr comment "${{ github.event.pull_request.number }}" --repo "${{ github.repository }}" --body "$BODY"
