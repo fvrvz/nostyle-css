@@ -16,7 +16,11 @@ export default defineConfig({
     "components/Command": "src/components/Command.tsx",
     "components/Table": "src/components/Table.tsx",
     "components/Pagination": "src/components/Pagination.tsx",
-    "components/Feedback": "src/components/Feedback.tsx"
+    "components/Feedback": "src/components/Feedback.tsx",
+    "components/Drawer": "src/components/Drawer.tsx",
+    "components/DropdownMenu": "src/components/DropdownMenu.tsx",
+    "components/DatePicker": "src/components/DatePicker.tsx",
+    "components/DataTable": "src/components/DataTable.tsx"
   },
   format: ["esm"],
   dts: false,

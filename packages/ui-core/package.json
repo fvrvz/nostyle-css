@@ -54,6 +54,22 @@
     "./machines/pagination": {
       "types": "./dist/machines/pagination.d.ts",
       "import": "./dist/machines/pagination.js"
+    },
+    "./machines/drawer": {
+      "types": "./dist/machines/drawer.d.ts",
+      "import": "./dist/machines/drawer.js"
+    },
+    "./machines/menu": {
+      "types": "./dist/machines/menu.d.ts",
+      "import": "./dist/machines/menu.js"
+    },
+    "./machines/datepicker": {
+      "types": "./dist/machines/datepicker.d.ts",
+      "import": "./dist/machines/datepicker.js"
+    },
+    "./machines/datatable": {
+      "types": "./dist/machines/datatable.d.ts",
+      "import": "./dist/machines/datatable.js"
     }
   },
   "files": [

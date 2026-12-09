@@ -66,6 +66,22 @@
     "./feedback": {
       "types": "./dist/components/Feedback.d.ts",
       "import": "./dist/components/Feedback.js"
+    },
+    "./drawer": {
+      "types": "./dist/components/Drawer.d.ts",
+      "import": "./dist/components/Drawer.js"
+    },
+    "./dropdown-menu": {
+      "types": "./dist/components/DropdownMenu.d.ts",
+      "import": "./dist/components/DropdownMenu.js"
+    },
+    "./datepicker": {
+      "types": "./dist/components/DatePicker.d.ts",
+      "import": "./dist/components/DatePicker.js"
+    },
+    "./datatable": {
+      "types": "./dist/components/DataTable.d.ts",
+      "import": "./dist/components/DataTable.js"
     }
   },
   "files": [

@@ -13,7 +13,11 @@ export default defineConfig({
     "machines/controls": "src/machines/controls.ts",
     "machines/toast": "src/machines/toast.ts",
     "machines/command": "src/machines/command.ts",
-    "machines/pagination": "src/machines/pagination.ts"
+    "machines/pagination": "src/machines/pagination.ts",
+    "machines/drawer": "src/machines/drawer.ts",
+    "machines/menu": "src/machines/menu.ts",
+    "machines/datepicker": "src/machines/datepicker.ts",
+    "machines/datatable": "src/machines/datatable.ts"
   },
   format: ["esm"],
   dts: false,

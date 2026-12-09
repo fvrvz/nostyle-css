@@ -12,3 +12,7 @@ export * from "./components/Command.js";
 export * from "./components/Table.js";
 export * from "./components/Pagination.js";
 export * from "./components/Feedback.js";
+export * from "./components/Drawer.js";
+export * from "./components/DropdownMenu.js";
+export * from "./components/DatePicker.js";
+export * from "./components/DataTable.js";
