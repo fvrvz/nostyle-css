@@ -1,6 +1,6 @@
 import { useEffect, useId, type ReactNode } from "react";
 import { X } from "lucide";
-import type { DrawerSide } from "@fayso/ui-core/machines/drawer";
+import type { DrawerSide } from "@nostyle/core/machines/drawer";
 import { Button } from "./Button.js";
 import { Icon, type ReactIconInput } from "./Icon.js";
 

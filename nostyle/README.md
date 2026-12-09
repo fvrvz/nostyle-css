@@ -7,10 +7,10 @@
 Use it like Tailwind — ship it lean. Built for developers who want clean defaults without the bloat.
 
 [![CI](https://github.com/fvrvz/nostyle-css/actions/workflows/ci.yml/badge.svg)](https://github.com/fvrvz/nostyle-css/actions/workflows/ci.yml)
-[![Deploy](https://github.com/fvrvz/nostyle-css/actions/workflows/deploy-pages.yml/badge.svg)](https://fvrvz.github.io/nostyle-css)
+[![Deploy](https://github.com/fvrvz/nostyle-css/actions/workflows/deploy-pages.yml/badge.svg)](https://nostylecss.byfaraaz.com)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-[Documentation](https://fvrvz.github.io/nostyle-css) · [Report Bug](https://github.com/fvrvz/nostyle-css/issues) · [Request Feature](https://github.com/fvrvz/nostyle-css/issues)
+[Documentation](https://nostylecss.byfaraaz.com) · [Report Bug](https://github.com/fvrvz/nostyle-css/issues) · [Request Feature](https://github.com/fvrvz/nostyle-css/issues)
 
 </div>
 
@@ -53,7 +53,7 @@ import "@fayso/nostyle-css/components"; // btn, card, badge, input, etc.
 ```html
 <link
   rel="stylesheet"
-  href="https://fvrvz.github.io/nostyle-css/static/css/nostyle.css"
+  href="https://nostylecss.byfaraaz.com/static/css/nostyle.css"
 />
 ```
 
@@ -149,7 +149,7 @@ pnpm run build:css
 
 ## Author
 
-**Faraaz Khan** — [@FaraazKhhan](https://github.com/FaraazKhhan)
+**Faraaz Khan** — [@fvrvz](https://github.com/fvrvz)
 
 - LinkedIn: [FaraazKhhan](https://linkedin.com/in/FaraazKhhan)
 - Ko-fi: [FaySo](https://ko-fi.com/FaySo)

@@ -1,5 +1,5 @@
 {
-  "name": "@fayso/ui-svelte",
+  "name": "@nostyle/svelte",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "packages/ui-svelte/src",
   "projectType": "library",

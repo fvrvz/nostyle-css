@@ -15,25 +15,25 @@ import {
   defaultIconRegistry,
   type IconRegistry,
   type LucideIconNode
-} from "@fayso/ui-core/icons";
-import { createId } from "@fayso/ui-core/a11y";
+} from "@nostyle/core/icons";
+import { createId } from "@nostyle/core/a11y";
 import {
   bindDialogLightDismiss,
   closeTopLayerDialog,
   type DialogCloseBehavior
-} from "@fayso/ui-core/machines/dialog";
-import { createSwitchController } from "@fayso/ui-core/machines/controls";
-import { createTabsController, type TabItem } from "@fayso/ui-core/machines/tabs";
+} from "@nostyle/core/machines/dialog";
+import { createSwitchController } from "@nostyle/core/machines/controls";
+import { createTabsController, type TabItem } from "@nostyle/core/machines/tabs";
 import {
   createSelectController,
   type SelectOption
-} from "@fayso/ui-core/machines/select";
-import { getPaginationRange } from "@fayso/ui-core/machines/pagination";
+} from "@nostyle/core/machines/select";
+import { getPaginationRange } from "@nostyle/core/machines/pagination";
 import {
   createThemeService,
   THEME_PRESETS,
   type ThemeServiceOptions
-} from "@fayso/ui-core/theme";
+} from "@nostyle/core/theme";
 
 export { THEME_PRESETS };
 

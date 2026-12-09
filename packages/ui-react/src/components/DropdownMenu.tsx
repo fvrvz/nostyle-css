@@ -3,7 +3,7 @@ import { ChevronDown } from "lucide";
 import {
   createDropdownMenuController,
   type MenuItem
-} from "@fayso/ui-core/machines/menu";
+} from "@nostyle/core/machines/menu";
 import { Button } from "./Button.js";
 import { Icon, type ReactIconInput } from "./Icon.js";
 

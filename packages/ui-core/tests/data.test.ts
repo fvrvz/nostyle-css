@@ -7,7 +7,7 @@ import {
   getPaginationRange
 } from "../src/index.js";
 
-describe("@fayso/ui-core data, toast, command & datepicker", () => {
+describe("@nostyle/core data, toast, command & datepicker", () => {
   it("manages Toast store queue and CommandPalette filtering", () => {
     const toasts = createToastStore(0);
     const id = toasts.push({ title: "Saved", variant: "success" });

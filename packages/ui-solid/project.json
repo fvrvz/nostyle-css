@@ -1,5 +1,5 @@
 {
-  "name": "@fayso/ui-solid",
+  "name": "@nostyle/solid",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "packages/ui-solid/src",
   "projectType": "library",

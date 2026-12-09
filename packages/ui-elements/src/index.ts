@@ -4,15 +4,15 @@ import {
   defaultIconRegistry,
   iconNodeToSvg,
   type LucideIconNode
-} from "@fayso/ui-core/icons";
+} from "@nostyle/core/icons";
 import {
   bindDialogLightDismiss,
   closeTopLayerDialog
-} from "@fayso/ui-core/machines/dialog";
+} from "@nostyle/core/machines/dialog";
 import {
   createTabsController,
   type TabItem
-} from "@fayso/ui-core/machines/tabs";
+} from "@nostyle/core/machines/tabs";
 export {
   createThemeService,
   THEME_PRESETS,
@@ -20,7 +20,7 @@ export {
   type ThemePreset,
   type ThemeService,
   type ThemeState
-} from "@fayso/ui-core/theme";
+} from "@nostyle/core/theme";
 
 /**
  * <ns-switch> — Accessible Form-Associated Switch using ElementInternals (MWG accessible-web-components).
@@ -363,7 +363,7 @@ export class NsTabsElement extends LitElement {
 }
 
 /**
- * <ns-icon> — Renders a Lucide IconNode or registered SVG from @fayso/ui-core/icons.
+ * <ns-icon> — Renders a Lucide IconNode or registered SVG from @nostyle/core/icons.
  */
 export class NsIconElement extends LitElement {
   static override properties = {

@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { createThemeService } from "../src/theme/index.js";
 
-describe("@fayso/ui-core ThemeService", () => {
+describe("@nostyle/core ThemeService", () => {
   beforeEach(() => {
     localStorage.clear();
     document.documentElement.removeAttribute("data-theme");

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { Check } from "lucide";
-import { createIconRegistry } from "@fayso/ui-core/icons";
+import { createIconRegistry } from "@nostyle/core/icons";
 import {
   Button,
   Checkbox,
@@ -14,7 +14,7 @@ import {
   Switch
 } from "../src/index.js";
 
-describe("@fayso/ui-react forms & controls", () => {
+describe("@nostyle/react forms & controls", () => {
   afterEach(() => {
     cleanup();
   });

@@ -1,5 +1,5 @@
 import { useId, type ReactNode } from "react";
-import type { PopoverMode } from "@fayso/ui-core/machines/popover";
+import type { PopoverMode } from "@nostyle/core/machines/popover";
 
 export interface PopoverProps {
   id?: string;

@@ -8,7 +8,7 @@ import {
   createTabsController
 } from "../src/index.js";
 
-describe("@fayso/ui-core controls & navigation", () => {
+describe("@nostyle/core controls & navigation", () => {
   it("manages Tabs state and keyboard navigation", () => {
     const onChange = vi.fn();
     const tabs = createTabsController({

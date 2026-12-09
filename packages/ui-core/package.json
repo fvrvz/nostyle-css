@@ -1,5 +1,5 @@
 {
-  "name": "@fayso/ui-core",
+  "name": "@nostyle/core",
   "version": "0.1.0",
   "description": "Framework-agnostic headless UI state machines, accessibility helpers, and Lucide/custom icon registry for NoStyle UIKit.",
   "type": "module",
@@ -94,7 +94,8 @@
     "headless",
     "a11y",
     "lucide",
-    "typescript"
+    "typescript",
+    "nostyle-ui"
   ],
   "license": "MIT",
   "dependencies": {
@@ -110,5 +111,6 @@
     "type": "git",
     "url": "https://github.com/fvrvz/nostyle-css.git",
     "directory": "packages/ui-core"
-  }
+  },
+  "homepage": "https://nostylecss.byfaraaz.com"
 }

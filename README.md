@@ -7,10 +7,10 @@
 Use it like Tailwind — ship it lean. Built on modern web standards (`@layer`, `light-dark()`, `color-mix()`, `@container`, native `<dialog>`, `[popover]`, `ElementInternals`).
 
 [![CI](https://github.com/fvrvz/nostyle-css/actions/workflows/ci.yml/badge.svg)](https://github.com/fvrvz/nostyle-css/actions/workflows/ci.yml)
-[![Deploy](https://github.com/fvrvz/nostyle-css/actions/workflows/deploy-pages.yml/badge.svg)](https://fvrvz.github.io/nostyle-css)
+[![Deploy](https://github.com/fvrvz/nostyle-css/actions/workflows/deploy-pages.yml/badge.svg)](https://nostylecss.byfaraaz.com)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-[Documentation](https://fvrvz.github.io/nostyle-css) · [Report Bug](https://github.com/fvrvz/nostyle-css/issues) · [Request Feature](https://github.com/fvrvz/nostyle-css/issues)
+[Documentation](https://nostylecss.byfaraaz.com) · [Report Bug](https://github.com/fvrvz/nostyle-css/issues) · [Request Feature](https://github.com/fvrvz/nostyle-css/issues)
 
 </div>
 
@@ -25,7 +25,7 @@ Use it like Tailwind — ship it lean. Built on modern web standards (`@layer`, 
 - **CSS variables** — easy theming with `--ns-*` tokens (light + dark mode)
 - **Tiny footprint** — full CSS ~7.1 KB gzip, treeshaken ~5 KB gzip
 - **PostCSS pipeline** — autoprefixer + cssnano included
-- **Multi-framework UIKit** — headless `@fayso/ui-core` + tree-shakeable adapters for **React**, **Vue 3**, **Svelte**, **SolidJS**, **Angular**, and **Lit Web Components**
+- **Multi-framework UIKit** — headless `@nostyle/core` + tree-shakeable adapters for **React**, **Vue 3**, **Svelte**, **SolidJS**, **Angular**, and **Lit Web Components**
 - **ThemeService & IconRegistry** — runtime light/dark/system mode (`<meta name="color-scheme">`), `color-mix()` presets, and Lucide + custom SVG icon overrides
 
 ## Packages
@@ -33,13 +33,13 @@ Use it like Tailwind — ship it lean. Built on modern web standards (`@layer`, 
 | Package | Version | Downloads | Description |
 | --- | --- | --- | --- |
 | [`@fayso/nostyle-css`](https://www.npmjs.com/package/@fayso/nostyle-css) | [![npm](https://img.shields.io/npm/v/@fayso/nostyle-css)](https://www.npmjs.com/package/@fayso/nostyle-css) | [![downloads](https://img.shields.io/npm/dm/@fayso/nostyle-css)](https://www.npmjs.com/package/@fayso/nostyle-css) | Core `@layer` CSS tokens (`light-dark()`, `color-mix()`), fluid utilities, and component styles |
-| [`@fayso/ui-core`](https://www.npmjs.com/package/@fayso/ui-core) | [![npm](https://img.shields.io/npm/v/@fayso/ui-core)](https://www.npmjs.com/package/@fayso/ui-core) | [![downloads](https://img.shields.io/npm/dm/@fayso/ui-core)](https://www.npmjs.com/package/@fayso/ui-core) | Framework-agnostic headless state machines (`Dialog`, `Popover`, `Drawer`, `DropdownMenu`, `Select`, `Tabs`, `Accordion`, `DatePicker`, `DataTable`, `Toast`, `Command`), `ThemeService`, `IconRegistry`, and a11y helpers |
-| [`@fayso/ui-react`](https://www.npmjs.com/package/@fayso/ui-react) | [![npm](https://img.shields.io/npm/v/@fayso/ui-react)](https://www.npmjs.com/package/@fayso/ui-react) | [![downloads](https://img.shields.io/npm/dm/@fayso/ui-react)](https://www.npmjs.com/package/@fayso/ui-react) | Tree-shakeable React 18/19+ UIKit with subpath exports and `<ThemeProvider>` / `useTheme()` |
-| [`@fayso/ui-vue`](https://www.npmjs.com/package/@fayso/ui-vue) | [![npm](https://img.shields.io/npm/v/@fayso/ui-vue)](https://www.npmjs.com/package/@fayso/ui-vue) | [![downloads](https://img.shields.io/npm/dm/@fayso/ui-vue)](https://www.npmjs.com/package/@fayso/ui-vue) | Tree-shakeable Vue 3.4+ UIKit & `useCoreStore` |
-| [`@fayso/ui-svelte`](https://www.npmjs.com/package/@fayso/ui-svelte) | [![npm](https://img.shields.io/npm/v/@fayso/ui-svelte)](https://www.npmjs.com/package/@fayso/ui-svelte) | [![downloads](https://img.shields.io/npm/dm/@fayso/ui-svelte)](https://www.npmjs.com/package/@fayso/ui-svelte) | Svelte 4/5 actions (`dialogAction`) & `toSvelteStore` |
-| [`@fayso/ui-solid`](https://www.npmjs.com/package/@fayso/ui-solid) | [![npm](https://img.shields.io/npm/v/@fayso/ui-solid)](https://www.npmjs.com/package/@fayso/ui-solid) | [![downloads](https://img.shields.io/npm/dm/@fayso/ui-solid)](https://www.npmjs.com/package/@fayso/ui-solid) | SolidJS fine-grained signals (`useCoreSignal`) & components |
-| [`@fayso/ui-angular`](https://www.npmjs.com/package/@fayso/ui-angular) | [![npm](https://img.shields.io/npm/v/@fayso/ui-angular)](https://www.npmjs.com/package/@fayso/ui-angular) | [![downloads](https://img.shields.io/npm/dm/@fayso/ui-angular)](https://www.npmjs.com/package/@fayso/ui-angular) | Angular `NsIconService`, `NsToastService`, `attachNsDialog`, `createNsTabs` |
-| [`@fayso/ui-elements`](https://www.npmjs.com/package/@fayso/ui-elements) | [![npm](https://img.shields.io/npm/v/@fayso/ui-elements)](https://www.npmjs.com/package/@fayso/ui-elements) | [![downloads](https://img.shields.io/npm/dm/@fayso/ui-elements)](https://www.npmjs.com/package/@fayso/ui-elements) | Lit 3 Web Components (`<ns-switch>`, `<ns-button>`, `<ns-dialog>`, `<ns-tabs>`, `<ns-icon>`) using `ElementInternals` |
+| [`@nostyle/core`](https://www.npmjs.com/package/@nostyle/core) | [![npm](https://img.shields.io/npm/v/@nostyle/core)](https://www.npmjs.com/package/@nostyle/core) | [![downloads](https://img.shields.io/npm/dm/@nostyle/core)](https://www.npmjs.com/package/@nostyle/core) | Framework-agnostic headless state machines (`Dialog`, `Popover`, `Drawer`, `DropdownMenu`, `Select`, `Tabs`, `Accordion`, `DatePicker`, `DataTable`, `Toast`, `Command`), `ThemeService`, `IconRegistry`, and a11y helpers |
+| [`@nostyle/react`](https://www.npmjs.com/package/@nostyle/react) | [![npm](https://img.shields.io/npm/v/@nostyle/react)](https://www.npmjs.com/package/@nostyle/react) | [![downloads](https://img.shields.io/npm/dm/@nostyle/react)](https://www.npmjs.com/package/@nostyle/react) | Tree-shakeable React 18/19+ UIKit with subpath exports and `<ThemeProvider>` / `useTheme()` |
+| [`@nostyle/vue`](https://www.npmjs.com/package/@nostyle/vue) | [![npm](https://img.shields.io/npm/v/@nostyle/vue)](https://www.npmjs.com/package/@nostyle/vue) | [![downloads](https://img.shields.io/npm/dm/@nostyle/vue)](https://www.npmjs.com/package/@nostyle/vue) | Tree-shakeable Vue 3.4+ UIKit & `useCoreStore` |
+| [`@nostyle/svelte`](https://www.npmjs.com/package/@nostyle/svelte) | [![npm](https://img.shields.io/npm/v/@nostyle/svelte)](https://www.npmjs.com/package/@nostyle/svelte) | [![downloads](https://img.shields.io/npm/dm/@nostyle/svelte)](https://www.npmjs.com/package/@nostyle/svelte) | Svelte 4/5 actions (`dialogAction`) & `toSvelteStore` |
+| [`@nostyle/solid`](https://www.npmjs.com/package/@nostyle/solid) | [![npm](https://img.shields.io/npm/v/@nostyle/solid)](https://www.npmjs.com/package/@nostyle/solid) | [![downloads](https://img.shields.io/npm/dm/@nostyle/solid)](https://www.npmjs.com/package/@nostyle/solid) | SolidJS fine-grained signals (`useCoreSignal`) & components |
+| [`@nostyle/angular`](https://www.npmjs.com/package/@nostyle/angular) | [![npm](https://img.shields.io/npm/v/@nostyle/angular)](https://www.npmjs.com/package/@nostyle/angular) | [![downloads](https://img.shields.io/npm/dm/@nostyle/angular)](https://www.npmjs.com/package/@nostyle/angular) | Angular `NsIconService`, `NsToastService`, `attachNsDialog`, `createNsTabs` |
+| [`@nostyle/elements`](https://www.npmjs.com/package/@nostyle/elements) | [![npm](https://img.shields.io/npm/v/@nostyle/elements)](https://www.npmjs.com/package/@nostyle/elements) | [![downloads](https://img.shields.io/npm/dm/@nostyle/elements)](https://www.npmjs.com/package/@nostyle/elements) | Lit 3 Web Components (`<ns-switch>`, `<ns-button>`, `<ns-dialog>`, `<ns-tabs>`, `<ns-icon>`) using `ElementInternals` |
 
 ## Quick Start
 
@@ -68,7 +68,7 @@ import "@fayso/nostyle-css/components"; // btn, card, badge, input, etc.
 ```html
 <link
   rel="stylesheet"
-  href="https://fvrvz.github.io/nostyle-css/static/css/nostyle.css"
+  href="https://nostylecss.byfaraaz.com/static/css/nostyle.css"
 />
 ```
 
@@ -164,7 +164,7 @@ pnpm run build:css
 
 ## Author
 
-**Faraaz Khan** — [@FaraazKhhan](https://github.com/FaraazKhhan)
+**Faraaz Khan** — [@fvrvz](https://github.com/fvrvz)
 
 - LinkedIn: [FaraazKhhan](https://linkedin.com/in/FaraazKhhan)
 - Ko-fi: [FaySo](https://ko-fi.com/FaySo)

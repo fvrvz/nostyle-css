@@ -1,26 +1,26 @@
-import type { SubscribableStore } from "@fayso/ui-core";
+import type { SubscribableStore } from "@nostyle/core";
 import {
   bindDialogLightDismiss,
   closeTopLayerDialog,
   type DialogCloseBehavior
-} from "@fayso/ui-core/machines/dialog";
+} from "@nostyle/core/machines/dialog";
 import {
   defaultIconRegistry,
   iconNodeToSvg,
   type IconRegistry,
   type LucideIconNode
-} from "@fayso/ui-core/icons";
+} from "@nostyle/core/icons";
 import {
   createThemeService,
   THEME_PRESETS,
   type ThemeServiceOptions,
   type ThemeState
-} from "@fayso/ui-core/theme";
+} from "@nostyle/core/theme";
 
 export { THEME_PRESETS };
 
 /**
- * Creates a Svelte-compatible reactive theme store wrapping @fayso/ui-core's ThemeService.
+ * Creates a Svelte-compatible reactive theme store wrapping @nostyle/core's ThemeService.
  */
 export function createSvelteTheme(options?: ThemeServiceOptions) {
   const service = createThemeService(options);
@@ -42,7 +42,7 @@ export interface SvelteReadable<T> {
 }
 
 /**
- * Adapts any @fayso/ui-core SubscribableStore into a Svelte-compatible readable store ($store).
+ * Adapts any @nostyle/core SubscribableStore into a Svelte-compatible readable store ($store).
  */
 export function toSvelteStore<T>(store: SubscribableStore<T>): SvelteReadable<T> {
   return {

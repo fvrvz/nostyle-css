@@ -1,6 +1,6 @@
 import { useMemo, useSyncExternalStore, type ReactNode } from "react";
 import { ArrowUpDown } from "lucide";
-import { createDataTableController } from "@fayso/ui-core/machines/datatable";
+import { createDataTableController } from "@nostyle/core/machines/datatable";
 import { Icon } from "./Icon.js";
 import { Pagination } from "./Pagination.js";
 

@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { Check } from "lucide";
-import { registerIcon } from "@fayso/ui-core/icons";
+import { registerIcon } from "@nostyle/core/icons";
 import {
   defineNoStyleElements,
   NsButtonElement,
@@ -10,7 +10,7 @@ import {
   NsTabsElement
 } from "../src/index.js";
 
-describe("@fayso/ui-elements", () => {
+describe("@nostyle/elements", () => {
   beforeAll(() => {
     defineNoStyleElements();
     registerIcon("check", Check);

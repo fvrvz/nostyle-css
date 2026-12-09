@@ -8,7 +8,7 @@ import {
   NsSelect,
   NsSwitch,
   NsTabs
-} from "@fayso/ui-vue";
+} from "@nostyle/vue";
 
 const workspaceName = ref("fayso-app");
 const notifications = ref(true);
@@ -26,18 +26,18 @@ const accentPresets = [
 ];
 
 const frameworkOptions = [
-  { value: "react", label: "React (@fayso/ui-react)" },
-  { value: "vue", label: "Vue 3 (@fayso/ui-vue)" },
-  { value: "svelte", label: "Svelte (@fayso/ui-svelte)" },
-  { value: "solid", label: "SolidJS (@fayso/ui-solid)" },
-  { value: "angular", label: "Angular (@fayso/ui-angular)" }
+  { value: "react", label: "React (@nostyle/react)" },
+  { value: "vue", label: "Vue 3 (@nostyle/vue)" },
+  { value: "svelte", label: "Svelte (@nostyle/svelte)" },
+  { value: "solid", label: "SolidJS (@nostyle/solid)" },
+  { value: "angular", label: "Angular (@nostyle/angular)" }
 ];
 
 const tabItems = [
   {
     value: "preview",
     label: "Live UIKit",
-    content: "All controls below are rendered with @fayso/ui-vue + @fayso/nostyle-css."
+    content: "All controls below are rendered with @nostyle/vue + @fayso/nostyle-css."
   },
   {
     value: "tokens",
@@ -64,7 +64,7 @@ watch(accentHex, (hex) => {
       <div>
         <h3 class="text-lg font-bold m-0">Interactive UIKit &amp; Theme Studio</h3>
         <p class="text-sm text-muted m-0">
-          Powered live by <code>@fayso/ui-vue</code> and <code>@fayso/ui-core</code>
+          Powered live by <code>@nostyle/vue</code> and <code>@nostyle/core</code>
         </p>
       </div>
       <div class="cluster" role="group" aria-label="Accent color presets">
@@ -92,7 +92,7 @@ watch(accentHex, (hex) => {
         <NsInput
           v-model="workspaceName"
           label="Workspace Slug"
-          hint="Live bound via @fayso/ui-vue"
+          hint="Live bound via @nostyle/vue"
           required
         />
         <NsSelect

@@ -3,7 +3,7 @@ import { Check, ChevronDown } from "lucide";
 import {
   createSelectController,
   type SelectOption
-} from "@fayso/ui-core/machines/select";
+} from "@nostyle/core/machines/select";
 import { Icon, type ReactIconInput } from "./Icon.js";
 
 export type { SelectOption };
@@ -21,7 +21,7 @@ export interface SelectProps<TValue extends string = string> {
 }
 
 /**
- * Accessible Select / Combobox component backed by @fayso/ui-core.
+ * Accessible Select / Combobox component backed by @nostyle/core.
  */
 export function Select<TValue extends string = string>({
   label,

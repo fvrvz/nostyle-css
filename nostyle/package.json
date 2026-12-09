@@ -30,9 +30,11 @@
     "postcss",
     "purgecss",
     "treeshake",
-    "no-javascript"
+    "no-javascript",
+    "nostyle",
+    "nostyle-ui"
   ],
-  "homepage": "https://fvrvz.github.io/nostyle-css",
+  "homepage": "https://nostylecss.byfaraaz.com",
   "repository": {
     "type": "git",
     "url": "https://github.com/fvrvz/nostyle-css.git",

@@ -4,25 +4,25 @@ import {
   onCleanup,
   type Accessor
 } from "solid-js";
-import type { SubscribableStore } from "@fayso/ui-core";
+import type { SubscribableStore } from "@nostyle/core";
 import {
   defaultIconRegistry,
   iconNodeToSvg,
   type IconRegistry,
   type LucideIconNode
-} from "@fayso/ui-core/icons";
-import { createSwitchController } from "@fayso/ui-core/machines/controls";
-import { createTabsController, type TabItem } from "@fayso/ui-core/machines/tabs";
+} from "@nostyle/core/icons";
+import { createSwitchController } from "@nostyle/core/machines/controls";
+import { createTabsController, type TabItem } from "@nostyle/core/machines/tabs";
 import {
   createThemeService,
   THEME_PRESETS,
   type ThemeServiceOptions
-} from "@fayso/ui-core/theme";
+} from "@nostyle/core/theme";
 
 export { THEME_PRESETS };
 
 /**
- * Creates a SolidJS reactive theme accessor wrapping @fayso/ui-core's ThemeService.
+ * Creates a SolidJS reactive theme accessor wrapping @nostyle/core's ThemeService.
  */
 export function useNsTheme(options?: ThemeServiceOptions) {
   const service = createThemeService(options);
@@ -40,7 +40,7 @@ export function useNsTheme(options?: ThemeServiceOptions) {
 }
 
 /**
- * Subscribes a @fayso/ui-core store to a SolidJS fine-grained Accessor signal.
+ * Subscribes a @nostyle/core store to a SolidJS fine-grained Accessor signal.
  */
 export function useCoreSignal<T>(store: SubscribableStore<T>): Accessor<T> {
   const [box, setBox] = createSignal({ value: store.getState() });
@@ -89,7 +89,7 @@ export function NsButton(props: SolidButtonProps): HTMLButtonElement {
 }
 
 /**
- * Accessible SolidJS Switch powered by @fayso/ui-core and reactive Solid signals.
+ * Accessible SolidJS Switch powered by @nostyle/core and reactive Solid signals.
  */
 export function NsSwitch(props: {
   label?: string;
@@ -142,7 +142,7 @@ export function NsSwitch(props: {
 }
 
 /**
- * Accessible SolidJS Tabs powered by @fayso/ui-core and reactive Solid signals.
+ * Accessible SolidJS Tabs powered by @nostyle/core and reactive Solid signals.
  */
 export function NsTabs(props: {
   ariaLabel: string;

@@ -1,7 +1,7 @@
 {
-  "name": "@fayso/ui-solid",
+  "name": "@nostyle/solid",
   "version": "0.1.0",
-  "description": "Tree-shakeable, accessible SolidJS UIKit powered by @fayso/ui-core and @fayso/nostyle-css.",
+  "description": "Tree-shakeable, accessible SolidJS UIKit powered by @nostyle/core and @fayso/nostyle-css.",
   "type": "module",
   "sideEffects": false,
   "main": "./dist/index.js",
@@ -21,7 +21,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@fayso/ui-core": "workspace:*",
+    "@nostyle/core": "workspace:*",
     "lucide": "^0.511.0"
   },
   "peerDependencies": {
@@ -43,5 +43,6 @@
     "type": "git",
     "url": "https://github.com/fvrvz/nostyle-css.git",
     "directory": "packages/ui-solid"
-  }
+  },
+  "homepage": "https://nostylecss.byfaraaz.com"
 }

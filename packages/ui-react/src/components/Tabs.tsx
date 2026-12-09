@@ -1,5 +1,5 @@
 import { useId, useMemo, useSyncExternalStore, type ReactNode } from "react";
-import { createTabsController, type TabItem } from "@fayso/ui-core/machines/tabs";
+import { createTabsController, type TabItem } from "@nostyle/core/machines/tabs";
 
 export interface TabDefinition extends TabItem {
   label: string;

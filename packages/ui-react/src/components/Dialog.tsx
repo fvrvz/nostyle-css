@@ -4,7 +4,7 @@ import {
   bindDialogLightDismiss,
   closeTopLayerDialog,
   type DialogCloseBehavior
-} from "@fayso/ui-core/machines/dialog";
+} from "@nostyle/core/machines/dialog";
 import { Button } from "./Button.js";
 import { Icon, type ReactIconInput } from "./Icon.js";
 

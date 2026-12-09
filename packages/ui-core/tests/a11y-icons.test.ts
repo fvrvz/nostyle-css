@@ -7,7 +7,7 @@ import {
   resetIdCounter
 } from "../src/index.js";
 
-describe("@fayso/ui-core a11y & icons", () => {
+describe("@nostyle/core a11y & icons", () => {
   beforeEach(() => {
     resetIdCounter();
   });

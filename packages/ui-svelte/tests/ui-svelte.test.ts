@@ -1,13 +1,13 @@
 import { describe, expect, it, vi } from "vitest";
 import { Check } from "lucide";
-import { createSwitchController } from "@fayso/ui-core/machines/controls";
+import { createSwitchController } from "@nostyle/core/machines/controls";
 import {
   dialogAction,
   renderSvelteIcon,
   toSvelteStore
 } from "../src/index.js";
 
-describe("@fayso/ui-svelte", () => {
+describe("@nostyle/svelte", () => {
   it("adapts ui-core store to Svelte readable store contract", () => {
     const sw = createSwitchController({ defaultChecked: false });
     const svelteStore = toSvelteStore(sw);

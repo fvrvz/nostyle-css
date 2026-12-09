@@ -3,7 +3,7 @@ import { Search } from "lucide";
 import {
   createCommandController,
   type CommandItem
-} from "@fayso/ui-core/machines/command";
+} from "@nostyle/core/machines/command";
 import { Icon, type ReactIconInput } from "./Icon.js";
 
 export type { CommandItem };
@@ -17,7 +17,7 @@ export interface CommandPaletteProps {
 }
 
 /**
- * Accessible keyboard-driven CommandPalette component backed by @fayso/ui-core.
+ * Accessible keyboard-driven CommandPalette component backed by @nostyle/core.
  */
 export function CommandPalette({
   items,

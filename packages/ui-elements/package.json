@@ -1,7 +1,7 @@
 {
-  "name": "@fayso/ui-elements",
+  "name": "@nostyle/elements",
   "version": "0.1.0",
-  "description": "Tree-shakeable, accessible Lit Web Components powered by @fayso/ui-core and ElementInternals.",
+  "description": "Tree-shakeable, accessible Lit Web Components powered by @nostyle/core and ElementInternals.",
   "type": "module",
   "sideEffects": false,
   "main": "./dist/index.js",
@@ -21,7 +21,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@fayso/ui-core": "workspace:*",
+    "@nostyle/core": "workspace:*",
     "lit": "^3.3.3",
     "lucide": "^0.511.0"
   },
@@ -42,5 +42,6 @@
     "type": "git",
     "url": "https://github.com/fvrvz/nostyle-css.git",
     "directory": "packages/ui-elements"
-  }
+  },
+  "homepage": "https://nostylecss.byfaraaz.com"
 }
