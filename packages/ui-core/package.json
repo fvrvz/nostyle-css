@@ -19,6 +19,10 @@
       "types": "./dist/icons/index.d.ts",
       "import": "./dist/icons/index.js"
     },
+    "./theme": {
+      "types": "./dist/theme/index.d.ts",
+      "import": "./dist/theme/index.js"
+    },
     "./machines/dialog": {
       "types": "./dist/machines/dialog.d.ts",
       "import": "./dist/machines/dialog.js"
@@ -101,5 +105,10 @@
     "tsup": "^9.0.0",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fvrvz/nostyle-css.git",
+    "directory": "packages/ui-core"
   }
 }

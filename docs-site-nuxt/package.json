@@ -7,7 +7,7 @@
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "typecheck": "NUXT_TELEMETRY_DISABLED=1 nuxt typecheck --checker=golar"
+    "typecheck": "NUXT_TELEMETRY_DISABLED=1 nuxt prepare && NUXT_TELEMETRY_DISABLED=1 nuxt typecheck --checker=golar"
   },
   "dependencies": {
     "@fayso/nostyle-css": "workspace:*",

@@ -13,6 +13,31 @@ import {
 } from "@fayso/ui-core/icons";
 import { createSwitchController } from "@fayso/ui-core/machines/controls";
 import { createTabsController, type TabItem } from "@fayso/ui-core/machines/tabs";
+import {
+  createThemeService,
+  THEME_PRESETS,
+  type ThemeServiceOptions
+} from "@fayso/ui-core/theme";
+
+export { THEME_PRESETS };
+
+/**
+ * Creates a SolidJS reactive theme accessor wrapping @fayso/ui-core's ThemeService.
+ */
+export function useNsTheme(options?: ThemeServiceOptions) {
+  const service = createThemeService(options);
+  const state = useCoreSignal(service);
+  onCleanup(() => service.destroy());
+  return {
+    state,
+    setMode: service.setMode,
+    toggleMode: service.toggleMode,
+    setPrimaryColor: service.setPrimaryColor,
+    setTokens: service.setTokens,
+    applyPreset: service.applyPreset,
+    resetTokens: service.resetTokens
+  };
+}
 
 /**
  * Subscribes a @fayso/ui-core store to a SolidJS fine-grained Accessor signal.

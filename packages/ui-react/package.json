@@ -82,6 +82,10 @@
     "./datatable": {
       "types": "./dist/components/DataTable.d.ts",
       "import": "./dist/components/DataTable.js"
+    },
+    "./theme": {
+      "types": "./dist/components/Theme.d.ts",
+      "import": "./dist/components/Theme.js"
     }
   },
   "files": [
@@ -116,5 +120,10 @@
     "tsup": "^9.0.0",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fvrvz/nostyle-css.git",
+    "directory": "packages/ui-react"
   }
 }

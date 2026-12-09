@@ -15,20 +15,41 @@ env:
   NX_NO_CLOUD: true
   NUXT_TELEMETRY_DISABLED: 1
 
+permissions:
+  contents: read
+  pull-requests: write
+
 jobs:
-  css-and-size:
-    name: Build CSS & Size Check
+  affected-checks:
+    name: Affected Typecheck, Build, Unit Tests & CSS Budget
     runs-on: ubuntu-latest
+    outputs:
+      docs_affected: ${{ steps.docs_check.outputs.affected }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 24
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+      - name: Get pnpm store directory
+        id: pnpm-cache
+        shell: bash
+        run: echo "STORE_PATH=$(pnpm store path)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache pnpm store
+        uses: actions/cache@v6
+        with:
+          path: ${{ steps.pnpm-cache.outputs.STORE_PATH }}
+          key: ${{ runner.os }}-pnpm-${{ hashFiles('**/package.json') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-
 
       - name: Install dependencies
         run: |
@@ -38,120 +59,117 @@ jobs:
             pnpm install --no-frozen-lockfile
           fi
 
-      - name: Build NoStyle CSS & check size budgets
+      - name: Run affected typecheck, build & unit tests
         run: |
-          pnpm exec nx run @fayso/nostyle-css:build
-          pnpm exec nx run @fayso/nostyle-css:check-size
-
-      - name: Verify dist outputs exist
-        run: |
-          test -f nostyle/dist/nostyle.css
-          test -f nostyle/dist/nostyle.treeshake.css
-
-  ui-core:
-    name: UI Core (Typecheck, Build, Test)
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 24
-
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-
-      - name: Install dependencies
-        run: |
-          if [ -f pnpm-lock.yaml ]; then
-            pnpm install --frozen-lockfile
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            pnpm exec nx affected --base=origin/${{ github.base_ref }} --head=HEAD -t typecheck,build,test,check-size --parallel=6
           else
-            pnpm install --no-frozen-lockfile
+            pnpm exec nx run-many -t typecheck,build,test,check-size --parallel=6
           fi
 
-      - name: Run typecheck, build & tests in parallel
-        run: pnpm exec nx run-many -p @fayso/ui-core -t typecheck,build,test --parallel=3
-
-  ui-react:
-    name: UI React (Typecheck, Build, Test)
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 24
-
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-
-      - name: Install dependencies
+      - name: Check if docs-site-nuxt or e2e is affected
+        id: docs_check
         run: |
-          if [ -f pnpm-lock.yaml ]; then
-            pnpm install --frozen-lockfile
+          if [ "${{ github.event_name }}" != "pull_request" ]; then
+            echo "affected=true" >> "$GITHUB_OUTPUT"
+          elif git diff --name-only origin/${{ github.base_ref }}...HEAD | grep -qE '^(e2e/|playwright\.config\.ts|docs-site-nuxt/|nostyle/|packages/ui-core/|packages/ui-vue/)'; then
+            echo "affected=true" >> "$GITHUB_OUTPUT"
           else
-            pnpm install --no-frozen-lockfile
+            echo "affected=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Run typecheck, build & tests in parallel
-        run: pnpm exec nx run-many -p @fayso/ui-react -t typecheck,build,test --parallel=3
+      - name: Generate Nuxt docs for E2E
+        if: steps.docs_check.outputs.affected == 'true'
+        run: pnpm exec nx run docs-site-nuxt:generate
 
-  ui-adapters:
-    name: UI Adapters (Vue, Svelte, Solid, Angular, Lit)
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - name: Upload static docs for Playwright E2E
+        if: steps.docs_check.outputs.affected == 'true'
+        uses: actions/upload-artifact@v7
         with:
-          node-version: 24
-
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-
-      - name: Install dependencies
-        run: |
-          if [ -f pnpm-lock.yaml ]; then
-            pnpm install --frozen-lockfile
-          else
-            pnpm install --no-frozen-lockfile
-          fi
-
-      - name: Run typecheck, build & tests in parallel
-        run: pnpm exec nx run-many -p @fayso/ui-vue,@fayso/ui-svelte,@fayso/ui-solid,@fayso/ui-angular,@fayso/ui-elements -t typecheck,build,test --parallel=6
-
-  build-docs:
-    name: Generate Docs Site
-    needs: [css-and-size, ui-core, ui-react, ui-adapters]
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 24
-
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-
-      - name: Install dependencies
-        run: |
-          if [ -f pnpm-lock.yaml ]; then
-            pnpm install --frozen-lockfile
-          else
-            pnpm install --no-frozen-lockfile
-          fi
-
-      - name: Typecheck & generate Nuxt docs
-        run: |
-          pnpm exec nx run docs-site-nuxt:typecheck
-          pnpm exec nx run docs-site-nuxt:generate
-
-      - name: Upload docs artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
+          name: docs-dist
           path: docs-site-nuxt/.output/public
+          retention-days: 1
+
+  e2e-playwright:
+    name: Playwright Headless E2E & Axe Accessibility
+    needs: affected-checks
+    if: needs.affected-checks.outputs.docs_affected == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Get pnpm store directory
+        id: pnpm-cache
+        shell: bash
+        run: echo "STORE_PATH=$(pnpm store path)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache pnpm store
+        uses: actions/cache@v6
+        with:
+          path: ${{ steps.pnpm-cache.outputs.STORE_PATH }}
+          key: ${{ runner.os }}-pnpm-${{ hashFiles('**/package.json') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-
+
+      - name: Install dependencies
+        run: |
+          if [ -f pnpm-lock.yaml ]; then
+            pnpm install --frozen-lockfile
+          else
+            pnpm install --no-frozen-lockfile
+          fi
+
+      - name: Download built docs artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: docs-dist
+          path: docs-site-nuxt/.output/public
+
+      - name: Cache Playwright browsers
+        id: pw-cache
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-pw-${{ hashFiles('package.json') }}
+
+      - name: Install Playwright Chromium
+        run: |
+          if [ "${{ steps.pw-cache.outputs.cache-hit }}" != "true" ]; then
+            pnpm exec playwright install --with-deps chromium
+          else
+            pnpm exec playwright install-deps chromium
+          fi
+
+      - name: Run Playwright headless E2E & WCAG AA tests
+        run: pnpm exec playwright test
+
+  pr-summary:
+    name: Post PR Check Summary
+    needs: [affected-checks, e2e-playwright]
+    if: always() && github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Post or update PR summary comment
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          BODY=$(cat <<'EOF'
+          ### CI / CD Check Summary
+          | Stage | Result |
+          | --- | --- |
+          | Affected Typecheck, Build, Unit Tests & CSS Budget | `${{ needs.affected-checks.result }}` |
+          | Playwright Headless E2E & Axe WCAG AA | `${{ needs.e2e-playwright.result }}` |
+
+          [View Workflow Run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})
+          EOF
+          )
+          gh pr comment "${{ github.event.pull_request.number }}" --repo "${{ github.repository }}" --body "$BODY" --edit-last || \
+          gh pr comment "${{ github.event.pull_request.number }}" --repo "${{ github.repository }}" --body "$BODY"

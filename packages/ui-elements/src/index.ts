@@ -13,6 +13,14 @@ import {
   createTabsController,
   type TabItem
 } from "@fayso/ui-core/machines/tabs";
+export {
+  createThemeService,
+  THEME_PRESETS,
+  type ThemeMode,
+  type ThemePreset,
+  type ThemeService,
+  type ThemeState
+} from "@fayso/ui-core/theme";
 
 /**
  * <ns-switch> — Accessible Form-Associated Switch using ElementInternals (MWG accessible-web-components).

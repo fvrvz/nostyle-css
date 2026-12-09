@@ -29,6 +29,28 @@ import {
   type SelectOption
 } from "@fayso/ui-core/machines/select";
 import { getPaginationRange } from "@fayso/ui-core/machines/pagination";
+import {
+  createThemeService,
+  THEME_PRESETS,
+  type ThemeServiceOptions
+} from "@fayso/ui-core/theme";
+
+export { THEME_PRESETS };
+
+export function useNsTheme(options?: ThemeServiceOptions) {
+  const service = createThemeService(options);
+  const state = useCoreStore(service);
+  onUnmounted(() => service.destroy());
+  return {
+    state,
+    setMode: service.setMode,
+    toggleMode: service.toggleMode,
+    setPrimaryColor: service.setPrimaryColor,
+    setTokens: service.setTokens,
+    applyPreset: service.applyPreset,
+    resetTokens: service.resetTokens
+  };
+}
 
 export type { SelectOption, TabItem };
 

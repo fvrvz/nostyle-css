@@ -9,7 +9,7 @@
     --ns-surface-alt-dark: #1a253b;
     --ns-text-light: #0f172a;
     --ns-text-dark: #e2e8f0;
-    --ns-muted-light: #64748b;
+    --ns-muted-light: #475569;
     --ns-muted-dark: #94a3b8;
     --ns-border-light: #e2e8f0;
     --ns-border-dark: #233049;
@@ -20,7 +20,7 @@
     --ns-text: var(--ns-text-light);
     --ns-muted: var(--ns-muted-light);
     --ns-border: var(--ns-border-light);
-    --ns-primary: #2563eb;
+    --ns-primary: #1d4ed8;
     --ns-primary-text: #ffffff;
     --ns-accent: #0ea5e9;
     --ns-success: #16a34a;

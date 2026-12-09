@@ -1,5 +1,6 @@
 export * from "./a11y/index.js";
 export * from "./icons/index.js";
+export * from "./theme/index.js";
 export * from "./machines/store.js";
 export * from "./machines/dialog.js";
 export * from "./machines/popover.js";

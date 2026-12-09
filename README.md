@@ -1,10 +1,10 @@
 <div align="center">
 
-# NoStyle CSS
+# NoStyle CSS & UIKit
 
-**A lightweight, utility-first CSS framework with zero JavaScript.**
+**A lightweight, `@layer`-isolated CSS framework + strict TypeScript, tree-shakeable multi-framework UIKit.**
 
-Use it like Tailwind — ship it lean. Built for developers who want clean defaults without the bloat.
+Use it like Tailwind — ship it lean. Built on modern web standards (`@layer`, `light-dark()`, `color-mix()`, `@container`, native `<dialog>`, `[popover]`, `ElementInternals`).
 
 [![CI](https://github.com/fvrvz/nostyle-css/actions/workflows/ci.yml/badge.svg)](https://github.com/fvrvz/nostyle-css/actions/workflows/ci.yml)
 [![Deploy](https://github.com/fvrvz/nostyle-css/actions/workflows/deploy-pages.yml/badge.svg)](https://fvrvz.github.io/nostyle-css)
@@ -23,8 +23,23 @@ Use it like Tailwind — ship it lean. Built for developers who want clean defau
 - **Tree-shakeable** — PurgeCSS integration strips unused classes in production
 - **Modular imports** — import only base, utilities, or components
 - **CSS variables** — easy theming with `--ns-*` tokens (light + dark mode)
-- **Tiny footprint** — full build ~8 KB gzip, treeshaken even smaller
+- **Tiny footprint** — full CSS ~7.1 KB gzip, treeshaken ~5 KB gzip
 - **PostCSS pipeline** — autoprefixer + cssnano included
+- **Multi-framework UIKit** — headless `@fayso/ui-core` + tree-shakeable adapters for **React**, **Vue 3**, **Svelte**, **SolidJS**, **Angular**, and **Lit Web Components**
+- **ThemeService & IconRegistry** — runtime light/dark/system mode (`<meta name="color-scheme">`), `color-mix()` presets, and Lucide + custom SVG icon overrides
+
+## Packages
+
+| Package | Description |
+| --- | --- |
+| `@fayso/nostyle-css` | Core `@layer` CSS tokens (`light-dark()`, `color-mix()`), fluid utilities, and component styles |
+| `@fayso/ui-core` | Framework-agnostic headless state machines (`Dialog`, `Popover`, `Drawer`, `DropdownMenu`, `Select`, `Tabs`, `Accordion`, `DatePicker`, `DataTable`, `Toast`, `Command`), `ThemeService`, `IconRegistry`, and a11y helpers |
+| `@fayso/ui-react` | Tree-shakeable React 18/19+ UIKit with subpath exports and `<ThemeProvider>` / `useTheme()` |
+| `@fayso/ui-vue` | Tree-shakeable Vue 3.4+ UIKit & `useCoreStore` |
+| `@fayso/ui-svelte` | Svelte 4/5 actions (`dialogAction`) & `toSvelteStore` |
+| `@fayso/ui-solid` | SolidJS fine-grained signals (`useCoreSignal`) & components |
+| `@fayso/ui-angular` | Angular `NsIconService`, `NsToastService`, `attachNsDialog`, `createNsTabs` |
+| `@fayso/ui-elements` | Lit 3 Web Components (`<ns-switch>`, `<ns-button>`, `<ns-dialog>`, `<ns-tabs>`, `<ns-icon>`) using `ElementInternals` |
 
 ## Quick Start
 
