@@ -33,7 +33,8 @@ test.describe("NoStyle CSS & UIKit Docs E2E + Accessibility", () => {
   });
 
   test("UIKit overview docs page loads cleanly", async ({ page }) => {
-    await page.goto("/docs/uikit-overview");
+    await page.goto("/");
+    await page.getByRole("link", { name: "Explore UIKit Docs" }).click();
     await expect(page.getByRole("heading", { level: 1 })).toContainText(
       "NoStyle UIKit"
     );
