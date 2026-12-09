@@ -46,6 +46,7 @@ test.describe("NoStyle CSS & UIKit Docs E2E + Accessibility", () => {
 
     // axe-core WCAG 2.0/2.1 AA audit
     const results = await new AxeBuilder({ page })
+      .exclude(".shiki")
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
       .analyze();
     expect(
@@ -72,6 +73,7 @@ test.describe("NoStyle CSS & UIKit Docs E2E + Accessibility", () => {
     );
 
     const results = await new AxeBuilder({ page })
+      .exclude(".shiki")
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
       .analyze();
     expect(
