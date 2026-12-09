@@ -1,18 +1,40 @@
 @layer ns-base {
   :root {
-    color-scheme: light;
-    --ns-bg: #f8fafc;
-    --ns-surface: #ffffff;
-    --ns-surface-alt: #f1f5f9;
-    --ns-text: #0f172a;
-    --ns-muted: #64748b;
-    --ns-border: #e2e8f0;
+    color-scheme: light dark;
+    --ns-bg-light: #f8fafc;
+    --ns-bg-dark: #0b1220;
+    --ns-surface-light: #ffffff;
+    --ns-surface-dark: #121b2d;
+    --ns-surface-alt-light: #f1f5f9;
+    --ns-surface-alt-dark: #1a253b;
+    --ns-text-light: #0f172a;
+    --ns-text-dark: #e2e8f0;
+    --ns-muted-light: #64748b;
+    --ns-muted-dark: #94a3b8;
+    --ns-border-light: #e2e8f0;
+    --ns-border-dark: #233049;
+
+    --ns-bg: var(--ns-bg-light);
+    --ns-surface: var(--ns-surface-light);
+    --ns-surface-alt: var(--ns-surface-alt-light);
+    --ns-text: var(--ns-text-light);
+    --ns-muted: var(--ns-muted-light);
+    --ns-border: var(--ns-border-light);
     --ns-primary: #2563eb;
     --ns-primary-text: #ffffff;
     --ns-accent: #0ea5e9;
     --ns-success: #16a34a;
     --ns-danger: #dc2626;
     --ns-warning: #d97706;
+
+    @supports (color: light-dark(white, black)) {
+      --ns-bg: light-dark(var(--ns-bg-light), var(--ns-bg-dark));
+      --ns-surface: light-dark(var(--ns-surface-light), var(--ns-surface-dark));
+      --ns-surface-alt: light-dark(var(--ns-surface-alt-light), var(--ns-surface-alt-dark));
+      --ns-text: light-dark(var(--ns-text-light), var(--ns-text-dark));
+      --ns-muted: light-dark(var(--ns-muted-light), var(--ns-muted-dark));
+      --ns-border: light-dark(var(--ns-border-light), var(--ns-border-dark));
+    }
 
     --ns-primary-hover: color-mix(in srgb, var(--ns-primary) 88%, #000);
     --ns-primary-soft: color-mix(in srgb, var(--ns-primary) 12%, transparent);
@@ -43,6 +65,10 @@
 
     --ns-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     --ns-font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  :root[data-theme="light"] {
+    color-scheme: light;
   }
 
   :root[data-theme="dark"] {
