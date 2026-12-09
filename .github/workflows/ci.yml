@@ -146,8 +146,10 @@ jobs:
             pnpm install --no-frozen-lockfile
           fi
 
-      - name: Build CSS & generate Nuxt docs
-        run: pnpm exec nx run docs-site-nuxt:generate
+      - name: Typecheck & generate Nuxt docs
+        run: |
+          pnpm exec nx run docs-site-nuxt:typecheck
+          pnpm exec nx run docs-site-nuxt:generate
 
       - name: Upload docs artifact
         uses: actions/upload-pages-artifact@v3

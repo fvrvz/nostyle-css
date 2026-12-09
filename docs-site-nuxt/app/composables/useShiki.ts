@@ -105,7 +105,7 @@ export function getFileIcon(label: string): string {
   };
 
   const key = icons[ext] ? ext : labelMap[ext] || "";
-  return icons[key] || icons.bash;
+  return icons[key] ?? icons.bash ?? "";
 }
 
 /** Highlight code with Shiki dual-theme (github-light / github-dark) */

@@ -83,7 +83,7 @@ watch(accentHex, (hex) => {
 
     <NsTabs
       v-model="activeTab"
-      aria-label="UIKit showcase tabs"
+      ariaLabel="UIKit showcase tabs"
       :items="tabItems"
     />
 
