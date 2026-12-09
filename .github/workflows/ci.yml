@@ -99,7 +99,7 @@ jobs:
         run: pnpm exec nx run-many -p @fayso/ui-react -t typecheck,build,test --parallel=3
 
   ui-adapters:
-    name: UI Adapters (Vue, Svelte, Solid, Angular)
+    name: UI Adapters (Vue, Svelte, Solid, Angular, Lit)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -121,7 +121,7 @@ jobs:
           fi
 
       - name: Run typecheck, build & tests in parallel
-        run: pnpm exec nx run-many -p @fayso/ui-vue,@fayso/ui-svelte,@fayso/ui-solid,@fayso/ui-angular -t typecheck,build,test --parallel=6
+        run: pnpm exec nx run-many -p @fayso/ui-vue,@fayso/ui-svelte,@fayso/ui-solid,@fayso/ui-angular,@fayso/ui-elements -t typecheck,build,test --parallel=6
 
   build-docs:
     name: Generate Docs Site
