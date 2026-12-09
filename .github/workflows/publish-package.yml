@@ -8,24 +8,40 @@ on:
 
 permissions:
   contents: read
+  packages: write
 
 env:
   CI: true
   NX_NO_CLOUD: true
+  NUXT_TELEMETRY_DISABLED: 1
 
 jobs:
   verify:
+    name: Full Verification (Typecheck, Build, Tests, Docs)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
 
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 24
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+      - name: Get pnpm store directory
+        id: pnpm-cache
+        shell: bash
+        run: echo "STORE_PATH=$(pnpm store path)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache pnpm store
+        uses: actions/cache@v4
+        with:
+          path: ${{ steps.pnpm-cache.outputs.STORE_PATH }}
+          key: ${{ runner.os }}-pnpm-${{ hashFiles('**/package.json') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-
 
       - name: Install dependencies
         run: |
@@ -35,14 +51,18 @@ jobs:
             pnpm install --no-frozen-lockfile
           fi
 
-      - name: Build, typecheck & test all packages
-        run: pnpm exec nx run-many -t build,typecheck,test --parallel=4
+      - name: Build, typecheck, test & size-check all packages
+        run: pnpm exec nx run-many -t build,typecheck,test,check-size --parallel=6
 
   publish:
+    name: Publish to npm & GitHub Packages
     needs: verify
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -50,8 +70,18 @@ jobs:
           node-version: 24
           registry-url: https://registry.npmjs.org
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+      - name: Get pnpm store directory
+        id: pnpm-cache
+        shell: bash
+        run: echo "STORE_PATH=$(pnpm store path)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache pnpm store
+        uses: actions/cache@v4
+        with:
+          path: ${{ steps.pnpm-cache.outputs.STORE_PATH }}
+          key: ${{ runner.os }}-pnpm-${{ hashFiles('**/package.json') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-
 
       - name: Install dependencies
         run: |
@@ -61,11 +91,17 @@ jobs:
             pnpm install --no-frozen-lockfile
           fi
 
-      - name: Build packages
-        run: pnpm exec nx run-many -t build --parallel=4
+      - name: Build all packages
+        run: pnpm exec nx run-many -t build --parallel=6
 
-      - name: Publish @fayso/nostyle-css to npm
-        working-directory: nostyle
-        run: npm publish --access public
+      - name: Publish all @fayso/* packages to npmjs.org
+        run: pnpm -r --filter "!docs-site-nuxt" publish --access public --no-git-checks
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Publish all @fayso/* packages to GitHub Packages
+        run: |
+          echo "@fayso:registry=https://npm.pkg.github.com" > .npmrc
+          echo "//npm.pkg.github.com/:_authToken=${{ secrets.GITHUB_TOKEN }}" >> .npmrc
+          pnpm -r --filter "!docs-site-nuxt" publish --registry https://npm.pkg.github.com --no-git-checks
+          rm -f .npmrc

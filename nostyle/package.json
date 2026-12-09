@@ -35,7 +35,8 @@
   "homepage": "https://fvrvz.github.io/nostyle-css",
   "repository": {
     "type": "git",
-    "url": "https://github.com/fvrvz/nostyle-css"
+    "url": "https://github.com/fvrvz/nostyle-css.git",
+    "directory": "nostyle"
   },
   "bugs": "https://github.com/fvrvz/nostyle-css/issues",
   "author": "Faraaz Khan <faraaz@fayso.dev>",
