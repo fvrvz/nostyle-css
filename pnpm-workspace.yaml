@@ -1,3 +1,4 @@
 packages:
   - nostyle
   - docs-site-nuxt
+  - packages/*

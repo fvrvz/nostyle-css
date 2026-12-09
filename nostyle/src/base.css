@@ -1,112 +1,139 @@
-/*! NoStyle CSS | MIT License | https://fvrvz.github.io/nostyle-css */
-:root {
-  --ns-framework: "nostyle-css";
-  --ns-bg: #f8fafc;
-  --ns-surface: #ffffff;
-  --ns-surface-alt: #f1f5f9;
-  --ns-text: #162031;
-  --ns-muted: #5a667a;
-  --ns-border: #dbe2ea;
-  --ns-primary: #0c6cf2;
-  --ns-primary-ink: #ffffff;
-  --ns-primary-hover: #0a5ad4;
-  --ns-success: #0f9f6e;
-  --ns-warning: #d38a15;
-  --ns-danger: #d84057;
-  --ns-radius-sm: 0.375rem;
-  --ns-radius-md: 0.625rem;
-  --ns-radius-lg: 0.875rem;
-  --ns-radius-xl: 1.25rem;
-  --ns-shadow-sm: 0 1px 2px rgb(11 20 38 / 0.08);
-  --ns-shadow-md: 0 4px 16px rgb(17 27 47 / 0.1);
-  --ns-shadow-lg: 0 14px 32px rgb(17 27 47 / 0.12);
-  --ns-font-sans: "Inter", "Instrument Sans", "Segoe UI", sans-serif;
-  --ns-font-mono: "JetBrains Mono", "Fira Code", Consolas, monospace;
-  color-scheme: light;
-}
+@layer ns-base {
+  :root {
+    color-scheme: light;
+    --ns-bg: #f8fafc;
+    --ns-surface: #ffffff;
+    --ns-surface-alt: #f1f5f9;
+    --ns-text: #0f172a;
+    --ns-muted: #64748b;
+    --ns-border: #e2e8f0;
+    --ns-primary: #2563eb;
+    --ns-primary-text: #ffffff;
+    --ns-accent: #0ea5e9;
+    --ns-success: #16a34a;
+    --ns-danger: #dc2626;
+    --ns-warning: #d97706;
 
-:root[data-theme="dark"] {
-  --ns-bg: #0b1121;
-  --ns-surface: #111827;
-  --ns-surface-alt: #1a2332;
-  --ns-text: #e2e8f0;
-  --ns-muted: #94a3b8;
-  --ns-border: #1e293b;
-  --ns-primary: #60a5fa;
-  --ns-primary-ink: #0d1b33;
-  --ns-primary-hover: #93c5fd;
-  --ns-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
-  --ns-shadow-md: 0 4px 16px rgb(0 0 0 / 0.3);
-  --ns-shadow-lg: 0 14px 32px rgb(0 0 0 / 0.4);
-  color-scheme: dark;
-}
+    --ns-primary-hover: color-mix(in srgb, var(--ns-primary) 88%, #000);
+    --ns-primary-soft: color-mix(in srgb, var(--ns-primary) 12%, transparent);
+    --ns-primary-border: color-mix(in srgb, var(--ns-primary) 35%, var(--ns-border));
+    --ns-ring: color-mix(in srgb, var(--ns-primary) 24%, transparent);
+    --ns-surface-elevated: color-mix(in srgb, var(--ns-surface) 94%, var(--ns-bg));
+    --ns-success-soft: color-mix(in srgb, var(--ns-success) 14%, transparent);
+    --ns-danger-soft: color-mix(in srgb, var(--ns-danger) 14%, transparent);
+    --ns-warning-soft: color-mix(in srgb, var(--ns-warning) 14%, transparent);
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --ns-bg: #0b1121;
-    --ns-surface: #111827;
-    --ns-surface-alt: #1a2332;
+    --ns-radius-sm: 6px;
+    --ns-radius-md: 10px;
+    --ns-radius-lg: 16px;
+    --ns-radius-pill: 9999px;
+
+    --ns-shadow-sm: 0 1px 2px rgb(2 6 23 / 0.06);
+    --ns-shadow-md: 0 10px 30px rgb(2 6 23 / 0.1);
+    --ns-shadow-lg: 0 20px 50px rgb(2 6 23 / 0.16);
+
+    --ns-duration-fast: 140ms;
+    --ns-duration-normal: 220ms;
+    --ns-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    --ns-z-dropdown: 40;
+    --ns-z-sticky: 50;
+    --ns-z-overlay: 100;
+    --ns-z-toast: 200;
+
+    --ns-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --ns-font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --ns-bg: #0b1220;
+    --ns-surface: #121b2d;
+    --ns-surface-alt: #1a253b;
     --ns-text: #e2e8f0;
     --ns-muted: #94a3b8;
-    --ns-border: #1e293b;
-    --ns-primary: #60a5fa;
-    --ns-primary-ink: #0d1b33;
-    --ns-primary-hover: #93c5fd;
-    --ns-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
-    --ns-shadow-md: 0 4px 16px rgb(0 0 0 / 0.3);
-    --ns-shadow-lg: 0 14px 32px rgb(0 0 0 / 0.4);
-    color-scheme: dark;
+    --ns-border: #233049;
+    --ns-primary: #3b82f6;
+    --ns-primary-text: #ffffff;
+    --ns-accent: #38bdf8;
+    --ns-success: #22c55e;
+    --ns-danger: #ef4444;
+    --ns-warning: #f59e0b;
+    --ns-primary-hover: color-mix(in srgb, var(--ns-primary) 86%, #fff);
+    --ns-shadow-sm: 0 1px 2px rgb(2 6 23 / 0.25);
+    --ns-shadow-md: 0 12px 32px rgb(2 6 23 / 0.38);
+    --ns-shadow-lg: 0 24px 56px rgb(2 6 23 / 0.5);
   }
-}
 
-* {
-  box-sizing: border-box;
-  scrollbar-width: thin;
-  scrollbar-color: var(--ns-border) transparent;
-}
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --ns-bg: #0b1220;
+      --ns-surface: #121b2d;
+      --ns-surface-alt: #1a253b;
+      --ns-text: #e2e8f0;
+      --ns-muted: #94a3b8;
+      --ns-border: #233049;
+      --ns-primary: #3b82f6;
+      --ns-primary-text: #ffffff;
+      --ns-accent: #38bdf8;
+      --ns-success: #22c55e;
+      --ns-danger: #ef4444;
+      --ns-warning: #f59e0b;
+      --ns-primary-hover: color-mix(in srgb, var(--ns-primary) 86%, #fff);
+      --ns-shadow-sm: 0 1px 2px rgb(2 6 23 / 0.25);
+      --ns-shadow-md: 0 12px 32px rgb(2 6 23 / 0.38);
+      --ns-shadow-lg: 0 24px 56px rgb(2 6 23 / 0.5);
+    }
+  }
 
-*::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-*::-webkit-scrollbar-track {
-  background: transparent;
-}
-*::-webkit-scrollbar-thumb {
-  background: var(--ns-border);
-  border-radius: 999px;
-}
-*::-webkit-scrollbar-thumb:hover {
-  background: var(--ns-muted);
-}
+  :where(*, *::before, *::after) {
+    box-sizing: border-box;
+  }
 
-html,
-body {
-  margin: 0;
-  padding: 0;
-  overflow-x: clip;
-}
+  :where(html) {
+    scrollbar-width: thin;
+    scrollbar-color: var(--ns-border) transparent;
+    -webkit-text-size-adjust: 100%;
+  }
 
-body {
-  font-family: var(--ns-font-sans);
-  color: var(--ns-text);
-  background: var(--ns-bg);
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+  :where(html, body) {
+    margin: 0;
+    padding: 0;
+    overflow-x: clip;
+  }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
+  :where(body) {
+    font-family: var(--ns-font-sans);
+    color: var(--ns-text);
+    background: var(--ns-bg);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 
-img {
-  max-width: 100%;
-  display: block;
-}
+  :where(a) {
+    color: inherit;
+    text-decoration: none;
+  }
 
-code,
-pre {
-  font-family: var(--ns-font-mono);
+  :where(img, svg, video, canvas) {
+    max-inline-size: 100%;
+    display: block;
+  }
+
+  :where(code, pre) {
+    font-family: var(--ns-font-mono);
+  }
+
+  :where(:focus-visible) {
+    outline: 2px solid var(--ns-primary);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where(*, *::before, *::after) {
+      scroll-behavior: auto;
+    }
+  }
 }

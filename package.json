@@ -3,14 +3,15 @@
   "private": true,
   "packageManager": "pnpm@10.12.4",
   "scripts": {
-    "build": "pnpm run build:css && pnpm run build:docs",
-    "build:css": "pnpm --filter @fayso/nostyle-css run build",
-    "build:docs": "pnpm --filter docs-site-nuxt run build",
+    "build": "pnpm exec nx run-many -t build --parallel=4",
+    "build:css": "pnpm exec nx run @fayso/nostyle-css:build",
+    "build:docs": "pnpm exec nx run docs-site-nuxt:build",
+    "check:size": "pnpm exec nx run @fayso/nostyle-css:check-size",
     "dev": "pnpm --filter docs-site-nuxt run dev",
     "preview": "pnpm --filter docs-site-nuxt run preview",
-    "generate": "pnpm --filter docs-site-nuxt run generate",
+    "generate": "pnpm exec nx run docs-site-nuxt:generate",
     "lint": "echo 'No linter configured yet'",
-    "clean": "rm -rf nostyle/dist docs-site-nuxt/.output docs-site-nuxt/.nuxt"
+    "clean": "rm -rf nostyle/dist docs-site-nuxt/.output docs-site-nuxt/.nuxt .nx"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
@@ -18,5 +19,8 @@
       "better-sqlite3",
       "esbuild"
     ]
+  },
+  "devDependencies": {
+    "nx": "^24.1.1"
   }
 }

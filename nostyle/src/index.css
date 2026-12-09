@@ -1,3 +1,5 @@
+@layer ns-base, ns-components, ns-utilities;
+
 @import "./base.css";
-@import "./utilities.css";
 @import "./components.css";
+@import "./utilities.css";

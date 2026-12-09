@@ -7,7 +7,7 @@ on:
     branches: [develop, master]
 
 jobs:
-  build:
+  build-css:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -15,7 +15,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
@@ -28,17 +28,40 @@ jobs:
             pnpm install --no-frozen-lockfile
           fi
 
-      - name: Build NoStyle CSS
-        run: pnpm --filter nostyle-css run build
+      - name: Build NoStyle CSS & verify size budgets
+        run: |
+          pnpm exec nx run @fayso/nostyle-css:build
+          pnpm exec nx run @fayso/nostyle-css:check-size
 
       - name: Verify dist outputs exist
         run: |
           test -f nostyle/dist/nostyle.css
           test -f nostyle/dist/nostyle.treeshake.css
-          echo "✅ NoStyle CSS dist files generated"
 
-      - name: Build Nuxt docs
-        run: pnpm --filter docs-site-nuxt run generate
+  build-docs:
+    needs: build-css
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Install dependencies
+        run: |
+          if [ -f pnpm-lock.yaml ]; then
+            pnpm install --frozen-lockfile
+          else
+            pnpm install --no-frozen-lockfile
+          fi
+
+      - name: Build NoStyle CSS & generate Nuxt docs
+        run: pnpm exec nx run docs-site-nuxt:generate
 
       - name: Upload docs artifact
         uses: actions/upload-pages-artifact@v3
