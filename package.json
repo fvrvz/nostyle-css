@@ -7,6 +7,8 @@
     "build:css": "pnpm exec nx run @fayso/nostyle-css:build",
     "build:docs": "pnpm exec nx run docs-site-nuxt:build",
     "check:size": "pnpm exec nx run @fayso/nostyle-css:check-size",
+    "typecheck": "pnpm exec nx run-many -t typecheck --parallel=4",
+    "test": "pnpm exec nx run-many -t test --parallel=4",
     "dev": "pnpm --filter docs-site-nuxt run dev",
     "preview": "pnpm --filter docs-site-nuxt run preview",
     "generate": "pnpm exec nx run docs-site-nuxt:generate",
