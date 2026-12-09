@@ -19,8 +19,8 @@ const page = ref(2);
 const accentHex = ref("#2563eb");
 
 const accentPresets = [
-  { name: "Ocean", hex: "#2563eb" },
-  { name: "Emerald", hex: "#059669" },
+  { name: "Ocean", hex: "#1d4ed8" },
+  { name: "Emerald", hex: "#047857" },
   { name: "Violet", hex: "#7c3aed" },
   { name: "Rose", hex: "#e11d48" }
 ];

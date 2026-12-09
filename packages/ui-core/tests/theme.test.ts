@@ -30,7 +30,7 @@ describe("@fayso/ui-core ThemeService", () => {
     theme.applyPreset("emerald");
     expect(
       document.documentElement.style.getPropertyValue("--ns-primary")
-    ).toBe("#059669");
+    ).toBe("#047857");
 
     theme.setPrimaryColor("#7c3aed");
     expect(theme.getState().primary).toBe("#7c3aed");

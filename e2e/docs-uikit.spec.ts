@@ -19,7 +19,7 @@ test.describe("NoStyle CSS & UIKit Docs E2E + Accessibility", () => {
     const primaryVal = await page.evaluate(() =>
       document.documentElement.style.getPropertyValue("--ns-primary").trim()
     );
-    expect(primaryVal).toBe("#059669");
+    expect(primaryVal).toBe("#047857");
 
     // Switch & Select interaction
     const sw = page.getByRole("switch");

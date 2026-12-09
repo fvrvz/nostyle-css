@@ -10,8 +10,8 @@ export interface ThemePreset {
 }
 
 export const THEME_PRESETS: Record<string, ThemePreset> = {
-  ocean: { name: "Ocean", primary: "#2563eb", accent: "#0ea5e9" },
-  emerald: { name: "Emerald", primary: "#059669", accent: "#10b981" },
+  ocean: { name: "Ocean", primary: "#1d4ed8", accent: "#0ea5e9" },
+  emerald: { name: "Emerald", primary: "#047857", accent: "#10b981" },
   violet: { name: "Violet", primary: "#7c3aed", accent: "#a855f7" },
   rose: { name: "Rose", primary: "#e11d48", accent: "#f43f5e" },
   amber: { name: "Amber", primary: "#d97706", accent: "#f59e0b" }
