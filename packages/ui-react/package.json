@@ -82,6 +82,10 @@
     "./datatable": {
       "types": "./dist/components/DataTable.d.ts",
       "import": "./dist/components/DataTable.js"
+    },
+    "./theme": {
+      "types": "./dist/components/Theme.d.ts",
+      "import": "./dist/components/Theme.js"
     }
   },
   "files": [

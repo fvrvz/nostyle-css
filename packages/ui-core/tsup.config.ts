@@ -5,6 +5,7 @@ export default defineConfig({
     index: "src/index.ts",
     "a11y/index": "src/a11y/index.ts",
     "icons/index": "src/icons/index.ts",
+    "theme/index": "src/theme/index.ts",
     "machines/dialog": "src/machines/dialog.ts",
     "machines/popover": "src/machines/popover.ts",
     "machines/tabs": "src/machines/tabs.ts",

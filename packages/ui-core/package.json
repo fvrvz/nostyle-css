@@ -19,6 +19,10 @@
       "types": "./dist/icons/index.d.ts",
       "import": "./dist/icons/index.js"
     },
+    "./theme": {
+      "types": "./dist/theme/index.d.ts",
+      "import": "./dist/theme/index.js"
+    },
     "./machines/dialog": {
       "types": "./dist/machines/dialog.d.ts",
       "import": "./dist/machines/dialog.js"

@@ -16,3 +16,4 @@ export * from "./components/Drawer.js";
 export * from "./components/DropdownMenu.js";
 export * from "./components/DatePicker.js";
 export * from "./components/DataTable.js";
+export * from "./components/Theme.js";
