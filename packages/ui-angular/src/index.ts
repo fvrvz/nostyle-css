@@ -34,6 +34,8 @@ export {
   type DrawerService as CoreDrawerService,
 } from "@nostyle/core/services";
 export { THEME_PRESETS, createThemeService, type ThemeMode, type ThemePreset, type ThemeService as CoreThemeService, type ThemeServiceOptions, type ThemeState } from "@nostyle/core/theme";
+export * from "@nostyle/core/timing";
+export * from "./timing.js";
 export * from "./components-all.js";
 export * from "./services.js";
 export * from "./helpers.js";

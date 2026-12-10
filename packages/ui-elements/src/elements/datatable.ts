@@ -1,4 +1,5 @@
 import { LitElement, html } from "lit";
+import { DebounceController } from "../timing.js";
 
 export interface ElementDataTableColumn {
   key: string;
@@ -15,7 +16,11 @@ export class NsDataTableElement extends LitElement {
   declare columns: ElementDataTableColumn[];
   declare rows: Array<Record<string, unknown>>;
   declare search: string;
-  private searchTimer: ReturnType<typeof setTimeout> | undefined;
+  private readonly debouncedSearch = new DebounceController<[string]>(
+    this,
+    (val) => { this.search = val; },
+    250
+  );
 
   constructor() {
     super();
@@ -40,9 +45,7 @@ export class NsDataTableElement extends LitElement {
         placeholder="Search..."
         .value=${this.search}
         @input=${(e: Event) => {
-          const val = (e.target as HTMLInputElement).value;
-          clearTimeout(this.searchTimer);
-          this.searchTimer = setTimeout(() => { this.search = val; }, 250);
+          this.debouncedSearch.run((e.target as HTMLInputElement).value);
         }}
       />
       <div class="ns-table-wrap">

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { createDataTableController } from "@nostyle/core/machines/datatable";
+import { useDebouncedFn } from "../composables/timing.js";
 import { useCoreStore } from "../services.js";
 
 export interface VueDataTableColumn {
@@ -25,12 +26,7 @@ const ctrl = createDataTableController({
   pageSize: props.pageSize,
 });
 const state = useCoreStore(ctrl);
-let searchTimer: ReturnType<typeof setTimeout> | undefined;
-function onSearchInput(e: Event) {
-  const val = (e.target as HTMLInputElement).value;
-  clearTimeout(searchTimer);
-  searchTimer = setTimeout(() => ctrl.setQuery(val), 250);
-}
+const onSearchInput = useDebouncedFn((val: string) => ctrl.setQuery(val), 250);
 const pageRows = computed(() => {
   void state.value;
   return ctrl.getProcessedRows().pageRows;
@@ -44,7 +40,7 @@ const pageRows = computed(() => {
       class="input"
       placeholder="Search..."
       :value="state.query"
-      @input="onSearchInput"
+      @input="onSearchInput(($event.target as HTMLInputElement).value)"
     />
     <div class="ns-table-wrap">
       <table class="ns-table">

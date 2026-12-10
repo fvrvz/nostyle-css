@@ -1,3 +1,5 @@
+export * from "@nostyle/core/timing";
+export * from "./timing.js";
 export * from "@nostyle/core/a11y";
 export * from "@nostyle/core/machines/accordion";
 export * from "@nostyle/core/machines/command";
