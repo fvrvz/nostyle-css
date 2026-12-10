@@ -64,6 +64,13 @@ describe("@nostyle/core services, pickers, slider, tooltip & 4-side drawer", () 
     expect(slider.getPercentage()).toBe(100);
   });
 
+  it("keeps Slider values within a non-step-aligned maximum", () => {
+    const slider = createSliderController({ min: 0, max: 10, step: 6 });
+    slider.setValue(10);
+    expect(slider.getState().value).toBe(10);
+    expect(slider.getPercentage()).toBe(100);
+  });
+
   it("manages Tooltip position & arrow props", () => {
     const tip = createTooltipController({ position: "bottom", arrow: true });
     tip.open();

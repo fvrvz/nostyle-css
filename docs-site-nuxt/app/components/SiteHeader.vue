@@ -6,6 +6,10 @@ const searchRef = ref<{ open: () => void } | null>(null);
 const mobileNavOpen = ref(false);
 
 const isDocsPage = computed(() => route.path.startsWith("/docs"));
+const reportBugTo = computed(() => ({
+  path: "/report-bug",
+  query: route.path === "/report-bug" ? {} : { page: route.path },
+}));
 
 function openSearch() {
   searchRef.value?.open();
@@ -61,6 +65,12 @@ defineExpose({ mobileNavOpen });
       <!-- Right: Actions -->
       <div class="flex items-center gap-2">
         <ThemeToggle />
+        <NuxtLink
+          :to="reportBugTo"
+          class="btn btn-secondary inline-flex items-center gap-1 text-sm sm:hidden"
+        >
+          Report a bug
+        </NuxtLink>
         <a
           href="https://ko-fi.com/FaySo"
           target="_blank"

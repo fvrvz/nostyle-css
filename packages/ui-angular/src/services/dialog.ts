@@ -4,7 +4,7 @@ import {
   type DialogService as CoreDialogService,
 } from "@nostyle/core/services";
 
-@Service({ autoProvided: true })
+@Service()
 export class DialogService {
   readonly store: CoreDialogService = createDialogService();
   open = this.store.open;

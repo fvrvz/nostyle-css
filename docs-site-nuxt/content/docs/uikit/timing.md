@@ -18,7 +18,7 @@ Every `@nostyle/*` package exports framework-native debounce and throttle primit
 | `@nostyle/angular` | `debouncedSignal`, `throttledSignal` | `debouncedCallback`, `throttledCallback` |
 | `@nostyle/elements` | `DebounceController` (Lit `ReactiveController`) | `ThrottleController` (Lit `ReactiveController`) |
 
-## Angular (Signals + `effect` cleanup)
+## Angular 22+ (Signals + `effect` cleanup)
 
 ```ts
 import { signal } from "@angular/core";
@@ -28,7 +28,7 @@ const query = signal("");
 const debouncedQuery = debouncedSignal(query, 250);
 ```
 
-## Vue 3.5+ (`watch` + `onWatcherCleanup`)
+## Vue 3.4+ (`watch` + callback cleanup)
 
 ```ts
 import { ref } from "vue";

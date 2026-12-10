@@ -106,6 +106,60 @@ test.describe("NoStyle CSS & UIKit Docs E2E + Accessibility", () => {
     expect(hasOverflow).toBe(false);
   });
 
+  test("documentation bug report prepares a labeled GitHub issue draft", async ({
+    page
+  }) => {
+    await page.goto("/");
+    await page
+      .getByRole("link", { name: "Explore UIKit Docs", exact: true })
+      .first()
+      .click();
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(
+      "NoStyle UIKit"
+    );
+    await page.getByRole("link", { name: "Report a bug" }).click();
+    await expect(
+      page.getByRole("heading", { name: "Report a documentation bug" })
+    ).toBeVisible();
+    await page.goto(
+      "/report-bug?page=%2Fdocs%2Fuikit%2Foverview%3Ftoken%3Dprivate-value"
+    );
+    await page.getByLabel("Short summary").fill("UIKit guide has a broken example");
+    await page
+      .getByLabel("What happened?")
+      .fill("The guide refers to an export that is not available in the package.");
+    await page.getByRole("button", { name: "Prepare GitHub issue" }).click();
+
+    const issueLink = page.getByRole("link", {
+      name: "Review and submit on GitHub"
+    });
+    await expect(issueLink).toBeVisible();
+    const issueUrl = new URL((await issueLink.getAttribute("href")) ?? "");
+    expect(issueUrl.origin).toBe("https://github.com");
+    expect(issueUrl.pathname).toBe("/fvrvz/nostyle-css/issues/new");
+    expect(issueUrl.searchParams.get("title")).toBe(
+      "UIKit guide has a broken example"
+    );
+    expect(issueUrl.searchParams.get("labels")).toBe("bug,documentation");
+    expect(issueUrl.searchParams.get("body")).toContain(
+      "https://nostylecss.byfaraaz.com/docs/uikit/overview"
+    );
+    expect(issueUrl.searchParams.get("body")).not.toContain("private-value");
+    expect(issueUrl.searchParams.get("body")).toContain(
+      "The guide refers to an export that is not available in the package."
+    );
+
+    const results = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+      .analyze();
+    expect(
+      results.violations.filter(
+        (violation) =>
+          violation.impact === "critical" || violation.impact === "serious"
+      )
+    ).toEqual([]);
+  });
+
   test("UIKit docs SPA navigation & axe-core WCAG AA", async ({ page }) => {
     await page.goto("/");
     await page.getByRole("tab", { name: "Notifications" }).click();

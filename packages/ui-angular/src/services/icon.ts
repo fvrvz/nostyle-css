@@ -1,4 +1,9 @@
-import { Service } from "@angular/core";
+import {
+  inject,
+  InjectionToken,
+  Service,
+  type Provider,
+} from "@angular/core";
 import {
   createIconRegistry,
   iconNodeToSvg,
@@ -7,13 +12,15 @@ import {
   type LucideIconNode,
 } from "@nostyle/core/icons";
 
-@Service({ autoProvided: true })
-export class IconService {
-  readonly registry: IconRegistry;
+const iconServiceInitialIcons = new InjectionToken<
+  Record<string, IconInput> | undefined
+>("NoStyle IconService initial icons");
 
-  constructor(initial?: Record<string, IconInput>) {
-    this.registry = createIconRegistry(initial);
-  }
+@Service()
+export class IconService {
+  readonly registry: IconRegistry = createIconRegistry(
+    inject(iconServiceInitialIcons, { optional: true }) ?? undefined
+  );
 
   register(name: string, icon: IconInput): void {
     this.registry.register(name, icon);
@@ -32,4 +39,13 @@ export class IconService {
     if (entry.kind === "svg") return entry.svg;
     return "";
   }
+}
+
+export function provideIconService(
+  initial?: Record<string, IconInput>
+): Provider[] {
+  return [
+    IconService,
+    { provide: iconServiceInitialIcons, useValue: initial },
+  ];
 }
