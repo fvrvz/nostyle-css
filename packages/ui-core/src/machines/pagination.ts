@@ -2,48 +2,40 @@ export interface PaginationOptions {
   page: number;
   totalPages: number;
   siblingCount?: number;
+  /** Maximum numeric page buttons to display before collapsing with ellipsis (default: 3). */
+  maxVisiblePages?: number;
 }
 
 export type PaginationToken = number | "ellipsis";
 
 /**
- * Computes a clean, bounded list of page numbers and ellipsis tokens for Pagination UI.
+ * Computes a compact, bounded list of page numbers (max 3-4 visible steps by default) and ellipsis tokens.
  */
 export function getPaginationRange(
   options: PaginationOptions
 ): PaginationToken[] {
-  const { page, totalPages, siblingCount = 1 } = options;
+  const { page, totalPages, maxVisiblePages = 3 } = options;
   if (totalPages <= 0) return [];
 
-  const totalPageNumbers = siblingCount * 2 + 5;
-  if (totalPageNumbers >= totalPages) {
+  const cap = Math.max(3, maxVisiblePages);
+  if (totalPages <= cap + 1) {
     return Array.from({ length: totalPages }, (_, i) => i + 1);
   }
 
-  const leftSibling = Math.max(page - siblingCount, 1);
-  const rightSibling = Math.min(page + siblingCount, totalPages);
+  const clamped = Math.max(1, Math.min(page, totalPages));
 
-  const showLeftEllipsis = leftSibling > 2;
-  const showRightEllipsis = rightSibling < totalPages - 1;
-
-  if (!showLeftEllipsis && showRightEllipsis) {
-    const leftCount = 3 + 2 * siblingCount;
-    const leftRange = Array.from({ length: leftCount }, (_, i) => i + 1);
-    return [...leftRange, "ellipsis", totalPages];
+  if (clamped <= cap - 1) {
+    const startPages = Array.from({ length: cap }, (_, i) => i + 1);
+    return [...startPages, "ellipsis", totalPages];
   }
 
-  if (showLeftEllipsis && !showRightEllipsis) {
-    const rightCount = 3 + 2 * siblingCount;
-    const rightRange = Array.from(
-      { length: rightCount },
-      (_, i) => totalPages - rightCount + i + 1
+  if (clamped >= totalPages - (cap - 2)) {
+    const endPages = Array.from(
+      { length: cap },
+      (_, i) => totalPages - cap + i + 1
     );
-    return [1, "ellipsis", ...rightRange];
+    return [1, "ellipsis", ...endPages];
   }
 
-  const middleRange = Array.from(
-    { length: rightSibling - leftSibling + 1 },
-    (_, i) => leftSibling + i
-  );
-  return [1, "ellipsis", ...middleRange, "ellipsis", totalPages];
+  return [1, "ellipsis", clamped - 1, clamped, clamped + 1, "ellipsis", totalPages];
 }

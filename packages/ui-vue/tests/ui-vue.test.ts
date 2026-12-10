@@ -2,19 +2,19 @@ import { describe, expect, it, vi } from "vitest";
 import { mount } from "@vue/test-utils";
 import { Check } from "lucide";
 import {
-  NsButton,
-  NsIcon,
-  NsInput,
-  NsPagination,
-  NsSelect,
-  NsSwitch,
-  NsTabs
+  Button,
+  Icon,
+  Input,
+  Pagination,
+  Select,
+  Switch,
+  Tabs
 } from "../src/index.js";
 
 describe("@nostyle/vue", () => {
-  it("renders NsButton with type='button' and aria-disabled", async () => {
+  it("renders Button with type='button' and aria-disabled", async () => {
     const onClick = vi.fn();
-    const wrapper = mount(NsButton, {
+    const wrapper = mount(Button, {
       props: { ariaDisabled: true, onClick },
       slots: { default: "Save" }
     });
@@ -25,8 +25,8 @@ describe("@nostyle/vue", () => {
     expect(onClick).not.toHaveBeenCalled();
   });
 
-  it("renders NsInput with explicit label for/id and error description", () => {
-    const wrapper = mount(NsInput, {
+  it("renders Input with explicit label for/id and error description", () => {
+    const wrapper = mount(Input, {
       props: { label: "Email", error: "Required", required: true }
     });
     const input = wrapper.find("input");
@@ -35,15 +35,15 @@ describe("@nostyle/vue", () => {
     expect(input.attributes("aria-invalid")).toBe("true");
   });
 
-  it("renders NsIcon, NsSwitch, NsTabs, NsSelect, and NsPagination", async () => {
-    const iconWrap = mount(NsIcon, { props: { icon: Check, ariaLabel: "Done" } });
+  it("renders Icon, Switch, Tabs, Select, and Pagination", async () => {
+    const iconWrap = mount(Icon, { props: { icon: Check, ariaLabel: "Done" } });
     expect(iconWrap.find("svg").attributes("aria-label")).toBe("Done");
 
-    const sw = mount(NsSwitch, { props: { label: "Notify", modelValue: false } });
+    const sw = mount(Switch, { props: { label: "Notify", modelValue: false } });
     await sw.find("button").trigger("click");
     expect(sw.emitted("update:modelValue")?.[0]).toEqual([true]);
 
-    const tabs = mount(NsTabs, {
+    const tabs = mount(Tabs, {
       props: {
         ariaLabel: "Sections",
         items: [
@@ -55,7 +55,7 @@ describe("@nostyle/vue", () => {
     await tabs.findAll('[role="tab"]')[1]?.trigger("click");
     expect(tabs.emitted("update:modelValue")?.[0]).toEqual(["b"]);
 
-    const sel = mount(NsSelect, {
+    const sel = mount(Select, {
       props: {
         options: [
           { value: "vue", label: "Vue" },
@@ -67,7 +67,7 @@ describe("@nostyle/vue", () => {
     await sel.findAll('[role="option"]')[1]?.trigger("click");
     expect(sel.emitted("update:modelValue")?.[0]).toEqual(["astro"]);
 
-    const pag = mount(NsPagination, { props: { page: 1, totalPages: 4 } });
+    const pag = mount(Pagination, { props: { page: 1, totalPages: 4 } });
     await pag.find('[aria-label="Page 3"]').trigger("click");
     expect(pag.emitted("update:page")?.[0]).toEqual([3]);
   });

@@ -18,7 +18,12 @@ export default defineConfig({
     "machines/drawer": "src/machines/drawer.ts",
     "machines/menu": "src/machines/menu.ts",
     "machines/datepicker": "src/machines/datepicker.ts",
-    "machines/datatable": "src/machines/datatable.ts"
+    "machines/timepicker": "src/machines/timepicker.ts",
+    "machines/datetimepicker": "src/machines/datetimepicker.ts",
+    "machines/datatable": "src/machines/datatable.ts",
+    "machines/slider": "src/machines/slider.ts",
+    "machines/tooltip": "src/machines/tooltip.ts",
+    "services/index": "src/services/index.ts"
   },
   format: ["esm"],
   dts: false,

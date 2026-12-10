@@ -65,7 +65,8 @@ const sections: NavSection[] = [
       { title: "Input & Forms", to: "/docs/forms", icon: FormInput },
       { title: "Select & Dropdown", to: "/docs/select", icon: ListFilter, badge: "New" },
       { title: "Switch", to: "/docs/switch", icon: ToggleRight, badge: "New" },
-      { title: "DatePicker", to: "/docs/date-picker", icon: Calendar, badge: "New" },
+      { title: "Slider", to: "/docs/slider", icon: Ruler, badge: "New" },
+      { title: "Date, Time & DateTime", to: "/docs/date-picker", icon: Calendar, badge: "New" },
     ],
   },
   {
@@ -74,7 +75,8 @@ const sections: NavSection[] = [
     links: [
       { title: "Dialog & Drawer", to: "/docs/dialog", icon: PanelRightOpen, badge: "New" },
       { title: "Popover", to: "/docs/popover", icon: MessageSquareMore, badge: "New" },
-      { title: "Toast", to: "/docs/toast", icon: Layers, badge: "New" },
+      { title: "Tooltip", to: "/docs/tooltip", icon: Sparkles, badge: "New" },
+      { title: "Alert & Toast", to: "/docs/toast", icon: Layers, badge: "New" },
     ],
   },
   {
@@ -157,17 +159,17 @@ function onToggle(id: string, event: Event) {
         :open="!!openMap[section.id]"
         @toggle="onToggle(section.id, $event)"
       >
-        <summary class="docs-nav-summary px-3 py-2 rounded text-xs font-semibold uppercase tracking-wide">
+        <summary class="docs-nav-summary rounded-md text-xs font-semibold uppercase tracking-wide">
           <ChevronRight :size="14" class="docs-nav-chevron" aria-hidden="true" />
           <span class="flex-1">{{ section.title }}</span>
           <span class="docs-nav-count text-xs font-medium">{{ section.links.length }}</span>
         </summary>
-        <div class="docs-nav-links flex flex-col gap-1 pl-2 pt-1 pb-2">
+        <div class="docs-nav-links flex flex-col gap-0.5 pl-3 pt-1 pb-2">
           <NuxtLink
             v-for="link in section.links"
             :key="link.to"
             :to="link.to"
-            class="docs-nav-link px-3 py-1.5 rounded text-sm transition inline-flex items-center justify-between gap-2"
+            class="docs-nav-link px-3 py-2 rounded-md text-sm transition inline-flex items-center justify-between gap-2"
             active-class="docs-nav-link-active"
             @click="emit('navigate')"
           >
@@ -185,7 +187,7 @@ function onToggle(id: string, event: Event) {
 
 <style scoped>
 .docs-sidebar {
-  padding: 1rem 0;
+  padding: 1rem 0.75rem;
 }
 .docs-sidebar--mobile {
   padding: 1rem;
@@ -194,7 +196,7 @@ function onToggle(id: string, event: Event) {
   background: transparent;
   border: none;
   cursor: pointer;
-  padding: 0.15rem 0.4rem;
+  padding: 0.25rem 0.5rem;
   border-radius: var(--ns-radius-sm);
 }
 .docs-expand-btn:hover {
@@ -204,7 +206,8 @@ function onToggle(id: string, event: Event) {
   list-style: none;
   display: flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
   cursor: pointer;
   color: var(--ns-muted);
   user-select: none;

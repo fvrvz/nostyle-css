@@ -20,6 +20,10 @@ export default defineConfig({
     "components/Drawer": "src/components/Drawer.tsx",
     "components/DropdownMenu": "src/components/DropdownMenu.tsx",
     "components/DatePicker": "src/components/DatePicker.tsx",
+    "components/TimePicker": "src/components/TimePicker.tsx",
+    "components/Slider": "src/components/Slider.tsx",
+    "components/Tooltip": "src/components/Tooltip.tsx",
+    "components/Services": "src/components/Services.tsx",
     "components/DataTable": "src/components/DataTable.tsx",
     "components/Theme": "src/components/Theme.tsx"
   },

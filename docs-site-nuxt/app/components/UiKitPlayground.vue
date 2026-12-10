@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { ref, watch } from "vue";
 import {
-  NsButton,
-  NsDialog,
-  NsInput,
-  NsPagination,
-  NsSelect,
-  NsSwitch,
-  NsTabs
+  Button,
+  Dialog,
+  Input,
+  Pagination,
+  Select,
+  Switch,
+  Tabs
 } from "@nostyle/vue";
 
 const workspaceName = ref("fayso-app");
@@ -81,7 +81,7 @@ watch(accentHex, (hex) => {
       </div>
     </div>
 
-    <NsTabs
+    <Tabs
       v-model="activeTab"
       ariaLabel="UIKit showcase tabs"
       :items="tabItems"
@@ -89,18 +89,18 @@ watch(accentHex, (hex) => {
 
     <div class="grid-auto gap-6">
       <div class="stack">
-        <NsInput
+        <Input
           v-model="workspaceName"
           label="Workspace Slug"
           hint="Live bound via @nostyle/vue"
           required
         />
-        <NsSelect
+        <Select
           v-model="framework"
           label="Target Framework"
           :options="frameworkOptions"
         />
-        <NsSwitch v-model="notifications" label="Enable real-time notifications" />
+        <Switch v-model="notifications" label="Enable real-time notifications" />
       </div>
 
       <div class="stack justify-between">
@@ -116,26 +116,26 @@ watch(accentHex, (hex) => {
         </div>
 
         <div class="cluster">
-          <NsButton variant="primary" @click="dialogOpen = true">
+          <Button variant="primary" @click="dialogOpen = true">
             Open Native &lt;dialog&gt;
-          </NsButton>
+          </Button>
           <NuxtLink to="/docs/uikit-overview" class="btn btn-outline">
             Explore UIKit Docs
           </NuxtLink>
         </div>
 
-        <NsPagination v-model:page="page" :total-pages="8" />
+        <Pagination v-model:page="page" :total-pages="8" />
       </div>
     </div>
 
-    <NsDialog v-model:open="dialogOpen" title="Native Top-Layer Dialog">
+    <Dialog v-model:open="dialogOpen" title="Native Top-Layer Dialog">
       <p class="text-sm text-muted mb-4">
         Opened with <code>showModal()</code>, <code>closedby="any"</code>, and
         <code>@starting-style</code> transitions from <code>@fayso/nostyle-css</code>.
       </p>
       <div class="cluster justify-end">
-        <NsButton variant="secondary" @click="dialogOpen = false">Close</NsButton>
+        <Button variant="secondary" @click="dialogOpen = false">Close</Button>
       </div>
-    </NsDialog>
+    </Dialog>
   </div>
 </template>

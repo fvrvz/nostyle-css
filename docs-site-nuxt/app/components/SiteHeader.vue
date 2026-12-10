@@ -127,7 +127,7 @@ defineExpose({ mobileNavOpen });
     min-width: unset;
   }
 }
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .mobile-menu-btn {
     display: inline-flex;
   }

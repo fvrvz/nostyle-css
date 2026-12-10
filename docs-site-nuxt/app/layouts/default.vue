@@ -13,7 +13,7 @@ function closeMobileNav() {
   <div class="docs-shell min-h-screen flex flex-col">
     <SiteHeader ref="headerRef" />
 
-    <div class="docs-body container flex-1 flex gap-0">
+    <div class="docs-body">
       <!-- Desktop sidebar -->
       <aside class="docs-sidebar-desktop">
         <div class="docs-sidebar-scroll">
@@ -37,7 +37,7 @@ function closeMobileNav() {
       </Transition>
 
       <!-- Main content -->
-      <main class="docs-main flex-1 py-6 px-8 md:px-4 sm:px-0">
+      <main class="docs-main">
         <slot />
         <DocsFooter />
       </main>
@@ -46,6 +46,15 @@ function closeMobileNav() {
 </template>
 
 <style scoped>
+.docs-body {
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: clamp(0.75rem, 2.5vw, 2rem);
+  display: flex;
+  flex: 1;
+  gap: 0;
+}
 .docs-sidebar-desktop {
   width: 260px;
   flex-shrink: 0;
@@ -77,7 +86,9 @@ function closeMobileNav() {
   background: var(--ns-border);
 }
 .docs-main {
+  flex: 1;
   min-width: 0;
+  padding: clamp(1.25rem, 3vw, 2rem) clamp(0.75rem, 3vw, 2.5rem);
 }
 .mobile-overlay {
   top: 3.5rem;
@@ -112,12 +123,12 @@ function closeMobileNav() {
 .slide-leave-to .mobile-sidebar {
   transform: translateX(-100%);
 }
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .docs-sidebar-desktop {
     display: none;
   }
 }
-@media (min-width: 641px) {
+@media (min-width: 769px) {
   .mobile-overlay {
     display: none;
   }

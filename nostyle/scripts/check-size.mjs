@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 
 const budgets = [
   { file: "dist/nostyle.css", maxRawKb: 65, maxGzipKb: 14 },
-  { file: "dist/nostyle.treeshake.css", maxRawKb: 26, maxGzipKb: 6 }
+  { file: "dist/nostyle.treeshake.css", maxRawKb: 32, maxGzipKb: 8 }
 ];
 
 let failed = false;

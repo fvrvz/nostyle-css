@@ -5,23 +5,24 @@ description: Use Lucide icons by default or register custom SVG icons globally w
 
 # Icons & IconRegistry
 
-NoStyle UIKit uses **Lucide** icons by default and exposes `IconRegistry` from `@nostyle/core/icons` so you can override built-in icons or register brand SVGs across React, Vue, Svelte, Solid, Angular, and Lit.
+NoStyle UIKit uses **Lucide** icons by default and exposes `IconRegistry` from `@nostyle/core/icons` so you can register custom brand SVGs or override built-in icons across all frameworks.
 
-::component-showcase{kind="icons" title="Icons & IconRegistry" description="Switch between Preview, Code, and Playground."}
+::component-showcase{kind="icons" title="IconRegistry & Lucide Icons" description="Custom registered SVG alongside Lucide icons."}
 ::
 
-## Registering Custom Icons
-
-```ts
-import { IconRegistry } from "@nostyle/core/icons";
-
-IconRegistry.register("brand-mark", '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /></svg>');
-```
-
-## API Reference
-
-| Export | Type | Description |
-| --- | --- | --- |
-| `IconRegistry.register(name, svg)` | `(name: string, svg: string) => void` | Registers or overrides a named SVG icon |
-| `IconRegistry.get(name)` | `(name: string) => string \| undefined` | Retrieves a registered SVG string |
-| `IconRegistry.has(name)` | `(name: string) => boolean` | Checks if an icon is registered |
+::props-table
+---
+title: IconRegistry API
+rows:
+  - name: IconRegistry.register(name, svg)
+    type: "(name: string, svg: string | LucideIconNode) => void"
+    required: true
+    description: Registers or overrides a named icon globally
+  - name: IconRegistry.get(name)
+    type: "(name: string) => IconEntry | undefined"
+    description: Retrieves a registered icon entry
+  - name: IconRegistry.has(name)
+    type: "(name: string) => boolean"
+    description: Checks if an icon is registered
+---
+::

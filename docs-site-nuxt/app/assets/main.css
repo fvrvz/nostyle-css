@@ -46,6 +46,11 @@
 }
 
 /* Prose enhancements */
+.docs-article {
+  width: 100%;
+  max-width: 58rem;
+  margin-inline: auto;
+}
 .docs-article.prose h1 {
   font-size: 1.75rem;
   margin-bottom: 0.5rem;

@@ -1,20 +1,30 @@
 ---
 title: DataTable & Pagination
-description: Responsive data tables and accessible pagination controls powered by @nostyle/core/data.
+description: Fluid full-width DataTable with search icon, column filters, sorting, custom cell & expandable accordion row slots, and compact 3-step Pagination.
 ---
 
 # DataTable & Pagination
 
-Structured tabular data display paired with accessible `aria-current="page"` pagination controls.
+Responsive full-width tabular display with horizontal mobile scrolling, column sorting, search & column filters, custom cell renderers, expandable accordion rows, and compact `< 1 2 3 ... >` pagination.
 
-::component-showcase{kind="data-table" title="NsDataTable & NsPagination" description="Interactive table + pagination."}
+::component-showcase{kind="data-table" title="DataTable & Pagination" description="Search, filter by runtime, sort columns, and click any row to expand."}
 ::
 
-## Props
-
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `columns` | `Array<{ key: string; label: string }>` | `[]` | Column definitions |
-| `rows` | `Array<Record<string, unknown>>` | `[]` | Row records |
-| `page` *(Pagination)* | `number` | `1` | Current 1-indexed page |
-| `totalPages` *(Pagination)* | `number` | `1` | Total number of pages |
+::props-table
+---
+title: DataTable & Pagination Props
+rows:
+  - name: columns
+    type: "Array<{ key: string; label: string; sortable?: boolean }>"
+    required: true
+    description: Column definitions
+  - name: rows
+    type: "Array<Record<string, unknown>>"
+    required: true
+    description: Row data records
+  - name: maxVisiblePages
+    type: number
+    default: "3"
+    description: Maximum numeric page buttons before collapsing with ellipsis
+---
+::

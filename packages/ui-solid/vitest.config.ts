@@ -1,11 +1,13 @@
 import { defineConfig } from "vitest/config";
+import solid from "vite-plugin-solid";
 
 export default defineConfig({
+  plugins: [solid()],
   resolve: {
-    conditions: ["browser", "development"]
+    conditions: ["browser", "development"],
   },
   test: {
     environment: "happy-dom",
-    include: ["tests/**/*.test.ts"]
-  }
+    include: ["tests/**/*.test.ts", "tests/**/*.test.tsx"],
+  },
 });

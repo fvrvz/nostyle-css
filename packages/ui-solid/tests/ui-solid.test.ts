@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
-import { createRoot, flush } from "solid-js";
+import { createRoot } from "solid-js";
 import { Check } from "lucide";
 import { createSwitchController } from "@nostyle/core/machines/controls";
 import {
-  NsButton,
+  Button,
   renderSolidIconSvg,
   useCoreSignal
 } from "../src/index.js";
@@ -17,15 +17,14 @@ describe("@nostyle/solid", () => {
     }));
     expect(sig().checked).toBe(false);
     sw.toggle();
-    flush();
     expect(sig().checked).toBe(true);
     dispose();
   });
 
-  it("renders NsButton with type='button' and aria-disabled", () => {
+  it("renders Button with type='button' and aria-disabled", () => {
     const onClick = vi.fn();
     createRoot((dispose) => {
-      const btn = NsButton({
+      const btn = Button({
         ariaDisabled: true,
         onClick,
         label: "Save"

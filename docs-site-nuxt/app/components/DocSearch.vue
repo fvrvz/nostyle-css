@@ -1,9 +1,16 @@
 <script setup lang="ts">
 import { Search, X } from "@lucide/vue";
 
+interface DocSearchItem {
+  path: string;
+  title?: string;
+  description?: string;
+  body?: { raw?: string };
+}
+
 const isOpen = ref(false);
 const query = ref("");
-const results = ref<any[]>([]);
+const results = ref<DocSearchItem[]>([]);
 const searchInput = ref<HTMLInputElement | null>(null);
 
 async function search() {
@@ -11,11 +18,11 @@ async function search() {
     results.value = [];
     return;
   }
-  const allDocs = await queryCollection("content").all();
+  const allDocs = (await queryCollection("content").all()) as unknown as DocSearchItem[];
   const q = query.value.toLowerCase();
   results.value = allDocs
     .filter(
-      (doc: any) =>
+      (doc) =>
         doc.title?.toLowerCase().includes(q) ||
         doc.description?.toLowerCase().includes(q) ||
         doc.body?.raw?.toLowerCase().includes(q),

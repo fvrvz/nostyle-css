@@ -7,11 +7,11 @@ description: Keyboard-first command palette with live filtering and shortcut hin
 
 Fast, searchable command launcher backed by `createCommand` in `@nostyle/core/data`.
 
-::component-showcase{kind="command" title="NsCommand" description="Type to filter commands in real time."}
+::component-showcase{kind="command" title="CommandPalette" description="Type to filter commands in real time."}
 ::
 
 ## Features
 
 - Instant client-side filtering with keyboard arrow selection
 - Shortcut key badges (`<kbd>`)
-- Pairs cleanly with `NsDialog` for `⌘K` / `Ctrl+K` modal palettes
+- Pairs cleanly with `Dialog` for `⌘K` / `Ctrl+K` modal palettes

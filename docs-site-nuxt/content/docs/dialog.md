@@ -1,24 +1,37 @@
 ---
 title: Dialog & Drawer
-description: Native top-layer <dialog> modals and slide-over Drawers with focus restoration.
+description: Accessible modal Dialogs, 4-side animated Drawers, custom header/footer slots, and programmatic DialogService / ConfirmService / DrawerService.
 ---
 
 # Dialog & Drawer
 
-Built on the native HTML `<dialog>` element (`showModal()`) for automatic top-layer stacking, `Escape` key dismissal, and backdrop handling.
+Both **Dialog** and **Drawer** support custom `#header` and `#footer` slots for multi-button actions, plus programmatic `DialogService`, `ConfirmService`, and `DrawerService`.
 
-::component-showcase{kind="dialog" title="NsDialog" description="Native top-layer modal dialog."}
+## Dialog
+
+::component-showcase{kind="dialog" title="Dialog" description="Click Open Dialog to inspect modal focus & footer actions."}
 ::
 
-## Slide-over Drawer
+## 4-Side Animated Drawer
 
-::component-showcase{kind="drawer" title="NsDrawer" description="Switch between left and right sides in the Playground tab."}
+::component-showcase{kind="drawer" title="Drawer" description="Switch between left, right, top, and bottom edges."}
 ::
 
-## Props
-
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `open` | `boolean` | `false` | Controls open/closed state |
-| `title` | `string` | — | Accessible dialog heading |
-| `side` *(Drawer)* | `"left" \| "right"` | `"right"` | Slide-in edge |
+::props-table
+---
+title: Dialog & Drawer Props
+rows:
+  - name: open
+    type: boolean
+    default: "false"
+    required: true
+    description: Controls open/closed state (v-model:open in Vue)
+  - name: side
+    type: '"left" | "right" | "top" | "bottom"'
+    default: '"right"'
+    description: Viewport edge from which the Drawer slides in
+  - name: header / footer
+    type: "Slot / ReactNode / Snippet"
+    description: Custom header and multi-button footer content
+---
+::

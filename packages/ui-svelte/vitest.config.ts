@@ -1,8 +1,18 @@
+import { compile } from "svelte/compiler";
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
+  plugins: [
+    {
+      name: "svelte-compile-test",
+      transform(code, id) {
+        if (!id.endsWith(".svelte")) return null;
+        const result = compile(code, { filename: id, generate: "client" });
+        return { code: result.js.code, map: result.js.map };
+      },
+    },
+  ],
   test: {
     environment: "happy-dom",
-    include: ["tests/**/*.test.ts"]
-  }
+  },
 });

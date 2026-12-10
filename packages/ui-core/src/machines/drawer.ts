@@ -1,7 +1,7 @@
 import { createId } from "../a11y/index.js";
 import { createStore, type SubscribableStore } from "./store.js";
 
-export type DrawerSide = "left" | "right";
+export type DrawerSide = "left" | "right" | "top" | "bottom";
 
 export interface DrawerState {
   open: boolean;
@@ -21,6 +21,7 @@ export interface DrawerController extends SubscribableStore<DrawerState> {
   open: () => void;
   close: () => void;
   toggle: () => void;
+  setSide: (side: DrawerSide) => void;
   getDrawerProps: () => {
     id: string;
     "data-side": DrawerSide;
@@ -59,6 +60,10 @@ export function createDrawerController(
     else open();
   };
 
+  const setSide = (side: DrawerSide) => {
+    store.setState((s) => ({ ...s, side }));
+  };
+
   return {
     id,
     titleId,
@@ -67,6 +72,7 @@ export function createDrawerController(
     open,
     close,
     toggle,
+    setSide,
     getDrawerProps: () => {
       const s = store.getState();
       return {

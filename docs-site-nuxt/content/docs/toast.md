@@ -1,18 +1,36 @@
 ---
-title: Toast
-description: Accessible status and alert notifications with auto-dismiss and ARIA live regions.
+title: Alert & Toast
+description: Inline Alert banners and floating Toast notification stacks with custom slots and programmatic services.
 ---
 
-# Toast
+# Alert & Toast
 
-Non-blocking feedback banners backed by `createToastManager` in `@nostyle/core/data`.
+Use **Alert** for persistent inline status banners and **Toast** for non-blocking floating notifications. Both support custom header/action slots and programmatic services (`AlertService` / `ToastService`).
 
-::component-showcase{kind="toast" title="Toast Variants" description="Trigger info, success, warning, and danger variants."}
+## Inline Alert
+
+::component-showcase{kind="alert" title="Alert" description="Supports header, default body, and actions slots."}
 ::
 
-## Variants
+## Floating Toast Stack
 
-- `info` — neutral status updates (`role="status"`, `aria-live="polite"`)
-- `success` — confirmation feedback
-- `warning` — non-blocking caution notices
-- `danger` — urgent error notifications (`role="alert"`)
+::component-showcase{kind="toast" title="Toast" description="Triggers real floating notifications in the bottom-right region."}
+::
+
+::props-table
+---
+title: Alert & Toast Props
+rows:
+  - name: variant
+    type: '"info" | "success" | "warning" | "danger"'
+    default: '"info"'
+    description: Visual semantic tone and status icon
+  - name: title
+    type: string
+    description: Heading text (overridable via header slot)
+  - name: duration
+    type: number
+    default: "4500"
+    description: Auto-dismiss timeout in milliseconds (Toast)
+---
+::

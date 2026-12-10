@@ -19,7 +19,7 @@ export function Popover({
   anchored = true,
   trigger,
   children,
-  className
+  className,
 }: PopoverProps) {
   const generatedId = useId();
   const popoverId = id ?? generatedId;
@@ -33,35 +33,6 @@ export function Popover({
         className={`ns-popover ${anchored ? "ns-anchored" : ""} ${className ?? ""}`.trim()}
       >
         {children}
-      </div>
-    </>
-  );
-}
-
-export interface TooltipProps {
-  id?: string;
-  content: string;
-  children: (props: { "aria-describedby": string; popoverTarget?: string }) => ReactNode;
-}
-
-/**
- * Accessible Tooltip using native popover="hint" and role="tooltip" + aria-describedby.
- * Never moves focus into the tooltip (WCAG 1.4.13 & 3.2.1).
- */
-export function Tooltip({ id, content, children }: TooltipProps) {
-  const generatedId = useId();
-  const tooltipId = id ?? generatedId;
-
-  return (
-    <>
-      {children({ "aria-describedby": tooltipId })}
-      <div
-        id={tooltipId}
-        role="tooltip"
-        popover="hint"
-        className="tooltip"
-      >
-        {content}
       </div>
     </>
   );

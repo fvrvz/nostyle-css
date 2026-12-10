@@ -1,132 +1,58 @@
-import type { SubscribableStore } from "@nostyle/core";
-import {
-  bindDialogLightDismiss,
-  closeTopLayerDialog,
-  type DialogCloseBehavior
-} from "@nostyle/core/machines/dialog";
-import {
-  defaultIconRegistry,
-  iconNodeToSvg,
-  type IconRegistry,
-  type LucideIconNode
-} from "@nostyle/core/icons";
-import {
-  createThemeService,
-  THEME_PRESETS,
-  type ThemeServiceOptions,
-  type ThemeState
-} from "@nostyle/core/theme";
+export * from "@nostyle/core/a11y";
+export * from "@nostyle/core/icons";
+export * from "@nostyle/core/machines/accordion";
+export * from "@nostyle/core/machines/command";
+export * from "@nostyle/core/machines/controls";
+export * from "@nostyle/core/machines/datatable";
+export * from "@nostyle/core/machines/datepicker";
+export * from "@nostyle/core/machines/datetimepicker";
+export * from "@nostyle/core/machines/dialog";
+export * from "@nostyle/core/machines/drawer";
+export * from "@nostyle/core/machines/menu";
+export * from "@nostyle/core/machines/pagination";
+export * from "@nostyle/core/machines/popover";
+export * from "@nostyle/core/machines/select";
+export * from "@nostyle/core/machines/slider";
+export { createStore, type SubscribableStore } from "@nostyle/core";
+export * from "@nostyle/core/machines/tabs";
+export * from "@nostyle/core/machines/timepicker";
+export * from "@nostyle/core/machines/toast";
+export * from "@nostyle/core/machines/tooltip";
+export * from "./helpers.js";
+export * from "./services.js";
 
-export { THEME_PRESETS };
+import { createSvelteTheme } from "./helpers.js";
+export const useTheme = createSvelteTheme;
 
-/**
- * Creates a Svelte-compatible reactive theme store wrapping @nostyle/core's ThemeService.
- */
-export function createSvelteTheme(options?: ThemeServiceOptions) {
-  const service = createThemeService(options);
-  const store = toSvelteStore<ThemeState>(service);
-  return {
-    subscribe: store.subscribe,
-    setMode: service.setMode,
-    toggleMode: service.toggleMode,
-    setPrimaryColor: service.setPrimaryColor,
-    setTokens: service.setTokens,
-    applyPreset: service.applyPreset,
-    resetTokens: service.resetTokens,
-    destroy: service.destroy
-  };
-}
-
-export interface SvelteReadable<T> {
-  subscribe: (run: (value: T) => void) => () => void;
-}
-
-/**
- * Adapts any @nostyle/core SubscribableStore into a Svelte-compatible readable store ($store).
- */
-export function toSvelteStore<T>(store: SubscribableStore<T>): SvelteReadable<T> {
-  return {
-    subscribe(run: (value: T) => void): () => void {
-      run(store.getState());
-      return store.subscribe(run);
-    }
-  };
-}
-
-export interface DialogActionParams {
-  open: boolean;
-  closedBy?: DialogCloseBehavior;
-  onOpenChange?: (open: boolean) => void;
-}
-
-/**
- * Svelte action (`use:dialogAction`) for native <dialog> top-layer modal behavior (MWG dialog guide).
- */
-export function dialogAction(
-  node: HTMLDialogElement,
-  params: DialogActionParams
-) {
-  let current = params;
-  let unbindLightDismiss = () => {};
-
-  const sync = (next: DialogActionParams) => {
-    current = next;
-    node.setAttribute("closedby", next.closedBy ?? "any");
-    if (next.open && !node.open) {
-      node.removeAttribute("data-closing");
-      if (typeof node.showModal === "function") node.showModal();
-      else node.setAttribute("open", "");
-    } else if (!next.open && node.open) {
-      void closeTopLayerDialog(node);
-    }
-  };
-
-  const handleCancel = (e: Event) => {
-    e.preventDefault();
-    if (current.closedBy === "none") return;
-    void closeTopLayerDialog(node, undefined, () => current.onOpenChange?.(false));
-  };
-
-  node.addEventListener("cancel", handleCancel);
-  if ((params.closedBy ?? "any") === "any") {
-    unbindLightDismiss = bindDialogLightDismiss(node, () => {
-      void closeTopLayerDialog(node, undefined, () =>
-        current.onOpenChange?.(false)
-      );
-    });
-  }
-
-  sync(params);
-
-  return {
-    update(next: DialogActionParams) {
-      sync(next);
-    },
-    destroy() {
-      node.removeEventListener("cancel", handleCancel);
-      unbindLightDismiss();
-    }
-  };
-}
-
-/**
- * Renders a Lucide IconNode or registered icon from IconRegistry as an accessible SVG string.
- */
-export function renderSvelteIcon(
-  input: LucideIconNode | string,
-  options: {
-    size?: number | string;
-    strokeWidth?: number;
-    ariaLabel?: string;
-    registry?: IconRegistry;
-  } = {}
-): string {
-  if (Array.isArray(input)) {
-    return iconNodeToSvg(input, options);
-  }
-  const entry = (options.registry ?? defaultIconRegistry).get(input);
-  if (!entry) return "";
-  if (entry.kind === "lucide") return iconNodeToSvg(entry.node, options);
-  if (entry.kind === "svg") return entry.svg;
-  return "";
-}
+export { default as Icon } from "./components/Icon.svelte";
+export { default as Button } from "./components/Button.svelte";
+export { default as Input } from "./components/Input.svelte";
+export { default as Switch } from "./components/Switch.svelte";
+export { default as Slider } from "./components/Slider.svelte";
+export { default as Select } from "./components/Select.svelte";
+export { default as Dialog } from "./components/Dialog.svelte";
+export { default as Drawer } from "./components/Drawer.svelte";
+export { default as Tooltip } from "./components/Tooltip.svelte";
+export { default as Alert } from "./components/Alert.svelte";
+export { default as Accordion } from "./components/Accordion.svelte";
+export { default as DatePicker } from "./components/DatePicker.svelte";
+export { default as TimePicker } from "./components/TimePicker.svelte";
+export { default as DateTimePicker } from "./components/DateTimePicker.svelte";
+export { default as Tabs } from "./components/Tabs.svelte";
+export { default as Popover } from "./components/Popover.svelte";
+export { default as Toast } from "./components/Toast.svelte";
+export { default as Pagination } from "./components/Pagination.svelte";
+export { default as Checkbox } from "./components/Checkbox.svelte";
+export { default as RadioGroup } from "./components/RadioGroup.svelte";
+export { default as Textarea } from "./components/Textarea.svelte";
+export { default as Card } from "./components/Card.svelte";
+export { default as Badge } from "./components/Badge.svelte";
+export { default as Skeleton } from "./components/Skeleton.svelte";
+export { default as Progress } from "./components/Progress.svelte";
+export { default as Avatar } from "./components/Avatar.svelte";
+export { default as Breadcrumb } from "./components/Breadcrumb.svelte";
+export { default as Kbd } from "./components/Kbd.svelte";
+export { default as CommandPalette } from "./components/CommandPalette.svelte";
+export { default as Table } from "./components/Table.svelte";
+export { default as DataTable } from "./components/DataTable.svelte";
+export { default as DropdownMenu } from "./components/DropdownMenu.svelte";

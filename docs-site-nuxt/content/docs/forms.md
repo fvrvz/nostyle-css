@@ -25,7 +25,7 @@ previews:
 
 # Forms
 
-::component-showcase{kind="input" title="NsInput Interactive Studio" description="Switch between Preview, Code, and Playground."}
+::component-showcase{kind="input" title="Input" description="Live preview and multi-framework code snippets."}
 ::
 
 NoStyle provides `.input`, `.textarea`, and `.select` base classes with focus ring and border transitions. Use `.stack` or `.grid` utilities for layout.

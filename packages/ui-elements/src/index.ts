@@ -1,406 +1,104 @@
-import { LitElement, css, html } from "lit";
-import { unsafeHTML } from "lit/directives/unsafe-html.js";
-import {
-  defaultIconRegistry,
-  iconNodeToSvg,
-  type LucideIconNode
-} from "@nostyle/core/icons";
-import {
-  bindDialogLightDismiss,
-  closeTopLayerDialog
-} from "@nostyle/core/machines/dialog";
-import {
-  createTabsController,
-  type TabItem
-} from "@nostyle/core/machines/tabs";
+export * from "@nostyle/core/a11y";
+export * from "@nostyle/core/machines/accordion";
+export * from "@nostyle/core/machines/command";
+export * from "@nostyle/core/machines/controls";
+export * from "@nostyle/core/machines/datatable";
+export * from "@nostyle/core/machines/datepicker";
+export * from "@nostyle/core/machines/datetimepicker";
+export * from "@nostyle/core/machines/dialog";
+export * from "@nostyle/core/machines/drawer";
+export * from "@nostyle/core/machines/menu";
+export * from "@nostyle/core/machines/pagination";
+export * from "@nostyle/core/machines/popover";
+export * from "@nostyle/core/machines/select";
+export * from "@nostyle/core/machines/slider";
+export { createStore, type SubscribableStore } from "@nostyle/core";
+export * from "@nostyle/core/machines/tabs";
+export * from "@nostyle/core/machines/timepicker";
+export * from "@nostyle/core/machines/toast";
+export * from "@nostyle/core/machines/tooltip";
 export {
   createThemeService,
   THEME_PRESETS,
   type ThemeMode,
   type ThemePreset,
   type ThemeService,
-  type ThemeState
+  type ThemeState,
 } from "@nostyle/core/theme";
+export {
+  createDialogService,
+  createDrawerService,
+  createConfirmService,
+  createAlertService,
+  createToastService,
+} from "@nostyle/core/services";
+export { createIconRegistry, defaultIconRegistry } from "@nostyle/core/icons";
 
-/**
- * <ns-switch> — Accessible Form-Associated Switch using ElementInternals (MWG accessible-web-components).
- * Host owns the role/state via ElementInternals; tabIndex is set in connectedCallback (never constructor).
- */
-export class NsSwitchElement extends LitElement {
-  static formAssociated = true;
+export { NsSwitchElement } from "./elements/switch.js";
+export { NsButtonElement } from "./elements/button.js";
+export { NsInputElement } from "./elements/input.js";
+export { NsSelectElement } from "./elements/select.js";
+export { NsDialogElement } from "./elements/dialog.js";
+export { NsDrawerElement } from "./elements/drawer.js";
+export { NsPopoverElement } from "./elements/popover.js";
+export { NsTooltipElement } from "./elements/tooltip.js";
+export { NsTabsElement } from "./elements/tabs.js";
+export { NsAccordionElement } from "./elements/accordion.js";
+export { NsAlertElement } from "./elements/alert.js";
+export { NsToastElement } from "./elements/toast.js";
+export { NsSliderElement } from "./elements/slider.js";
+export { NsDatePickerElement } from "./elements/datepicker.js";
+export { NsTimePickerElement } from "./elements/timepicker.js";
+export { NsDateTimePickerElement } from "./elements/datetimepicker.js";
+export { NsPaginationElement } from "./elements/pagination.js";
+export { NsIconElement } from "./elements/icon.js";
+export { NsCheckboxElement } from "./elements/checkbox.js";
+export { NsRadioGroupElement } from "./elements/radiogroup.js";
+export { NsTextareaElement } from "./elements/textarea.js";
+export { NsCardElement } from "./elements/card.js";
+export { NsBadgeElement } from "./elements/badge.js";
+export { NsSkeletonElement } from "./elements/skeleton.js";
+export { NsProgressElement } from "./elements/progress.js";
+export { NsAvatarElement } from "./elements/avatar.js";
+export { NsBreadcrumbElement } from "./elements/breadcrumb.js";
+export { NsKbdElement } from "./elements/kbd.js";
+export { NsCommandPaletteElement } from "./elements/commandpalette.js";
+export { NsTableElement } from "./elements/table.js";
+export { NsDataTableElement } from "./elements/datatable.js";
+export { NsDropdownMenuElement } from "./elements/dropdownmenu.js";
 
-  static override properties = {
-    checked: { type: Boolean, reflect: true },
-    disabled: { type: Boolean, reflect: true },
-    name: { type: String },
-    value: { type: String }
-  };
-
-  static override styles = css`
-    :host {
-      display: inline-flex;
-      align-items: center;
-      inline-size: 2.75rem;
-      block-size: 1.5rem;
-      padding: 2px;
-      box-sizing: border-box;
-      border: 1px solid var(--ns-border, #e2e8f0);
-      border-radius: 9999px;
-      background: var(--ns-surface-alt, #f1f5f9);
-      cursor: pointer;
-      transition: background-color 140ms ease, border-color 140ms ease;
-    }
-    :host([checked]) {
-      background: var(--ns-primary, #2563eb);
-      border-color: var(--ns-primary, #2563eb);
-    }
-    :host([disabled]) {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-    :host(:focus-visible) {
-      outline: 2px solid var(--ns-primary, #2563eb);
-      outline-offset: 2px;
-    }
-    .thumb {
-      display: block;
-      inline-size: 1.125rem;
-      block-size: 1.125rem;
-      border-radius: 9999px;
-      background: var(--ns-surface, #ffffff);
-      box-shadow: 0 1px 2px rgb(2 6 23 / 0.12);
-      transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    :host([checked]) .thumb {
-      transform: translateX(1.25rem);
-    }
-  `;
-
-  declare checked: boolean;
-  declare disabled: boolean;
-  declare name: string;
-  declare value: string;
-
-  #internals: ElementInternals | null = null;
-
-  constructor() {
-    super();
-    this.checked = false;
-    this.disabled = false;
-    this.name = "";
-    this.value = "on";
-    if (typeof this.attachInternals === "function") {
-      this.#internals = this.attachInternals();
-    }
-    this.#syncAria();
-    this.addEventListener("click", () => this.toggle());
-    this.addEventListener("keydown", (e: KeyboardEvent) => {
-      if (e.key === " ") {
-        e.preventDefault();
-        this.toggle();
-      }
-    });
-  }
-
-  override connectedCallback(): void {
-    super.connectedCallback();
-    if (!this.hasAttribute("tabindex") && !this.disabled) {
-      this.tabIndex = 0;
-    }
-  }
-
-  override updated(): void {
-    this.#syncAria();
-  }
-
-  #syncAria(): void {
-    const val = String(this.checked);
-    if (this.#internals && "role" in this.#internals) {
-      this.#internals.role = "switch";
-      this.#internals.ariaChecked = val;
-      this.#internals.ariaDisabled = String(this.disabled);
-      this.#internals.setFormValue?.(this.checked ? this.value : null);
-    } else {
-      this.setAttribute("role", "switch");
-      this.setAttribute("aria-checked", val);
-    }
-  }
-
-  toggle(): void {
-    if (this.disabled) return;
-    this.checked = !this.checked;
-    this.#syncAria();
-    this.dispatchEvent(
-      new CustomEvent("change", {
-        detail: { checked: this.checked },
-        bubbles: true,
-        composed: true
-      })
-    );
-  }
-
-  override render() {
-    return html`<span class="thumb" aria-hidden="true"></span>`;
-  }
-}
-
-/**
- * <ns-button> — Wraps a native <button type="button"> using delegatesFocus: true (MWG pattern).
- */
-export class NsButtonElement extends LitElement {
-  static override shadowRootOptions: ShadowRootInit = {
-    mode: "open",
-    delegatesFocus: true
-  };
-
-  static override properties = {
-    variant: { type: String },
-    disabled: { type: Boolean, reflect: true },
-    softDisabled: { type: Boolean, attribute: "soft-disabled" }
-  };
-
-  static override styles = css`
-    :host {
-      display: inline-block;
-    }
-    button {
-      appearance: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      border: 1px solid transparent;
-      border-radius: var(--ns-radius-md, 10px);
-      padding: 0.625rem 1rem;
-      font: inherit;
-      font-weight: 600;
-      cursor: pointer;
-      background: var(--ns-primary, #2563eb);
-      color: var(--ns-primary-text, #ffffff);
-      transition: transform 140ms ease, background-color 140ms ease;
-    }
-    button.secondary {
-      background: var(--ns-surface, #ffffff);
-      border-color: var(--ns-border, #e2e8f0);
-      color: var(--ns-text, #0f172a);
-    }
-    button:disabled,
-    button[aria-disabled="true"] {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-    button:focus-visible {
-      outline: 2px solid var(--ns-primary, #2563eb);
-      outline-offset: 2px;
-    }
-  `;
-
-  declare variant: "primary" | "secondary";
-  declare disabled: boolean;
-  declare softDisabled: boolean;
-
-  constructor() {
-    super();
-    this.variant = "primary";
-    this.disabled = false;
-    this.softDisabled = false;
-  }
-
-  override render() {
-    return html`
-      <button
-        type="button"
-        class=${this.variant}
-        ?disabled=${this.disabled}
-        aria-disabled=${this.softDisabled ? "true" : "false"}
-      >
-        <slot></slot>
-      </button>
-    `;
-  }
-}
-
-/**
- * <ns-dialog> — Shadow-encapsulated native <dialog> using showModal() and closeTopLayerDialog().
- */
-export class NsDialogElement extends LitElement {
-  static override properties = {
-    open: { type: Boolean, reflect: true },
-    label: { type: String }
-  };
-
-  static override styles = css`
-    dialog {
-      margin: auto;
-      inline-size: min(100% - 2rem, 32rem);
-      padding: 1.5rem;
-      border: 1px solid var(--ns-border, #e2e8f0);
-      border-radius: var(--ns-radius-lg, 16px);
-      background: var(--ns-surface, #ffffff);
-      color: var(--ns-text, #0f172a);
-    }
-    dialog:modal {
-      overscroll-behavior: contain;
-    }
-    dialog::backdrop {
-      background: rgb(2 6 23 / 0.5);
-      overflow: hidden;
-      overscroll-behavior: contain;
-    }
-  `;
-
-  declare open: boolean;
-  declare label: string;
-  #unbind = () => {};
-
-  constructor() {
-    super();
-    this.open = false;
-    this.label = "Dialog";
-  }
-
-  override updated(changed: Map<string, unknown>): void {
-    const dialog = this.renderRoot.querySelector("dialog");
-    if (!dialog || !changed.has("open")) return;
-    if (this.open && !dialog.open) {
-      if (typeof dialog.showModal === "function") dialog.showModal();
-      else dialog.setAttribute("open", "");
-      this.#unbind = bindDialogLightDismiss(dialog, () => this.#close());
-    } else if (!this.open && dialog.open) {
-      void closeTopLayerDialog(dialog);
-      this.#unbind();
-    }
-  }
-
-  override disconnectedCallback(): void {
-    super.disconnectedCallback();
-    this.#unbind();
-  }
-
-  #close(): void {
-    const dialog = this.renderRoot.querySelector("dialog");
-    if (dialog) {
-      void closeTopLayerDialog(dialog, undefined, () => {
-        this.open = false;
-        this.dispatchEvent(new CustomEvent("close"));
-      });
-    } else {
-      this.open = false;
-    }
-  }
-
-  override render() {
-    return html`
-      <dialog
-        aria-label=${this.label}
-        closedby="any"
-        @cancel=${(e: Event) => {
-          e.preventDefault();
-          this.#close();
-        }}
-      >
-        <slot></slot>
-      </dialog>
-    `;
-  }
-}
-
-/**
- * <ns-tabs> — WAI-ARIA Tabs inside a single shadow tree so ARIA IDs resolve cleanly.
- */
-export class NsTabsElement extends LitElement {
-  static override properties = {
-    items: { type: Array },
-    value: { type: String, reflect: true },
-    label: { type: String }
-  };
-
-  declare items: Array<TabItem & { label: string; content: string }>;
-  declare value: string;
-  declare label: string;
-
-  constructor() {
-    super();
-    this.items = [];
-    this.value = "";
-    this.label = "Tabs";
-  }
-
-  override render() {
-    const ctrl = createTabsController({
-      items: this.items,
-      ...(this.value ? { defaultValue: this.value } : {})
-    });
-    const active = this.value || ctrl.getState().value;
-    return html`
-      <div role="tablist" aria-label=${this.label}>
-        ${this.items.map((item) => {
-          const selected = active === item.value;
-          return html`
-            <button
-              type="button"
-              role="tab"
-              aria-selected=${String(selected)}
-              tabindex=${selected ? 0 : -1}
-              @click=${() => {
-                this.value = item.value;
-              }}
-            >
-              ${item.label}
-            </button>
-          `;
-        })}
-      </div>
-      ${this.items.map(
-        (item) => html`
-          <div role="tabpanel" ?hidden=${active !== item.value}>
-            ${item.content}
-          </div>
-        `
-      )}
-    `;
-  }
-}
-
-/**
- * <ns-icon> — Renders a Lucide IconNode or registered SVG from @nostyle/core/icons.
- */
-export class NsIconElement extends LitElement {
-  static override properties = {
-    name: { type: String },
-    icon: { attribute: false },
-    size: { type: Number },
-    label: { type: String }
-  };
-
-  declare name: string;
-  declare icon: LucideIconNode | undefined;
-  declare size: number;
-  declare label: string;
-
-  constructor() {
-    super();
-    this.name = "";
-    this.size = 18;
-    this.label = "";
-  }
-
-  override render() {
-    const opts = {
-      size: this.size,
-      ...(this.label ? { ariaLabel: this.label } : {})
-    };
-    let svg = "";
-    if (this.icon) {
-      svg = iconNodeToSvg(this.icon, opts);
-    } else if (this.name) {
-      const entry = defaultIconRegistry.get(this.name);
-      if (entry?.kind === "lucide") svg = iconNodeToSvg(entry.node, opts);
-      else if (entry?.kind === "svg") svg = entry.svg;
-    }
-    return html`${unsafeHTML(svg)}`;
-  }
-}
+import { NsSwitchElement } from "./elements/switch.js";
+import { NsButtonElement } from "./elements/button.js";
+import { NsInputElement } from "./elements/input.js";
+import { NsSelectElement } from "./elements/select.js";
+import { NsDialogElement } from "./elements/dialog.js";
+import { NsDrawerElement } from "./elements/drawer.js";
+import { NsPopoverElement } from "./elements/popover.js";
+import { NsTooltipElement } from "./elements/tooltip.js";
+import { NsTabsElement } from "./elements/tabs.js";
+import { NsAccordionElement } from "./elements/accordion.js";
+import { NsAlertElement } from "./elements/alert.js";
+import { NsToastElement } from "./elements/toast.js";
+import { NsSliderElement } from "./elements/slider.js";
+import { NsDatePickerElement } from "./elements/datepicker.js";
+import { NsTimePickerElement } from "./elements/timepicker.js";
+import { NsDateTimePickerElement } from "./elements/datetimepicker.js";
+import { NsPaginationElement } from "./elements/pagination.js";
+import { NsIconElement } from "./elements/icon.js";
+import { NsCheckboxElement } from "./elements/checkbox.js";
+import { NsRadioGroupElement } from "./elements/radiogroup.js";
+import { NsTextareaElement } from "./elements/textarea.js";
+import { NsCardElement } from "./elements/card.js";
+import { NsBadgeElement } from "./elements/badge.js";
+import { NsSkeletonElement } from "./elements/skeleton.js";
+import { NsProgressElement } from "./elements/progress.js";
+import { NsAvatarElement } from "./elements/avatar.js";
+import { NsBreadcrumbElement } from "./elements/breadcrumb.js";
+import { NsKbdElement } from "./elements/kbd.js";
+import { NsCommandPaletteElement } from "./elements/commandpalette.js";
+import { NsTableElement } from "./elements/table.js";
+import { NsDataTableElement } from "./elements/datatable.js";
+import { NsDropdownMenuElement } from "./elements/dropdownmenu.js";
 
 /**
  * Registers all NoStyle custom elements safely (idempotent).
@@ -409,9 +107,36 @@ export function defineNoStyleElements(): void {
   const defs: Array<[string, CustomElementConstructor]> = [
     ["ns-switch", NsSwitchElement],
     ["ns-button", NsButtonElement],
+    ["ns-input", NsInputElement],
+    ["ns-select", NsSelectElement],
     ["ns-dialog", NsDialogElement],
+    ["ns-drawer", NsDrawerElement],
+    ["ns-popover", NsPopoverElement],
+    ["ns-tooltip", NsTooltipElement],
     ["ns-tabs", NsTabsElement],
-    ["ns-icon", NsIconElement]
+    ["ns-accordion", NsAccordionElement],
+    ["ns-alert", NsAlertElement],
+    ["ns-toast", NsToastElement],
+    ["ns-slider", NsSliderElement],
+    ["ns-datepicker", NsDatePickerElement],
+    ["ns-timepicker", NsTimePickerElement],
+    ["ns-datetimepicker", NsDateTimePickerElement],
+    ["ns-pagination", NsPaginationElement],
+    ["ns-icon", NsIconElement],
+    ["ns-checkbox", NsCheckboxElement],
+    ["ns-radiogroup", NsRadioGroupElement],
+    ["ns-textarea", NsTextareaElement],
+    ["ns-card", NsCardElement],
+    ["ns-badge", NsBadgeElement],
+    ["ns-skeleton", NsSkeletonElement],
+    ["ns-progress", NsProgressElement],
+    ["ns-avatar", NsAvatarElement],
+    ["ns-breadcrumb", NsBreadcrumbElement],
+    ["ns-kbd", NsKbdElement],
+    ["ns-commandpalette", NsCommandPaletteElement],
+    ["ns-table", NsTableElement],
+    ["ns-datatable", NsDataTableElement],
+    ["ns-dropdownmenu", NsDropdownMenuElement],
   ];
   for (const [tag, ctor] of defs) {
     if (!customElements.get(tag)) {

@@ -7,21 +7,26 @@ import { Icon, type ReactIconInput } from "./Icon.js";
 export interface DrawerProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  title: string;
+  title?: string;
   side?: DrawerSide;
+  header?: ReactNode;
+  footer?: ReactNode;
   closeIcon?: ReactIconInput;
   className?: string;
   children: ReactNode;
 }
 
 /**
- * Accessible slide-over Drawer panel supporting left/right placement and Escape dismissal.
+ * Accessible slide-over Drawer panel supporting 4-side placement (left, right, top, bottom),
+ * custom header/footer slots, and Escape dismissal.
  */
 export function Drawer({
   open,
   onOpenChange,
   title,
   side = "right",
+  header,
+  footer,
   closeIcon = X,
   className,
   children
@@ -48,10 +53,12 @@ export function Drawer({
       data-state="open"
       className={`drawer ${className ?? ""}`.trim()}
     >
-      <div className="flex items-center justify-between gap-4 mb-4">
-        <h2 id={titleId} className="text-lg font-semibold m-0">
-          {title}
-        </h2>
+      <div className="flex items-center justify-between gap-4 p-5 border-b">
+        {header ?? (
+          <h2 id={titleId} className="text-lg font-semibold m-0">
+            {title}
+          </h2>
+        )}
         <Button
           type="button"
           variant="ghost"
@@ -62,7 +69,18 @@ export function Drawer({
           <Icon icon={closeIcon} size={18} />
         </Button>
       </div>
-      {children}
+      <div className="p-5 flex-1 overflow-y-auto">{children}</div>
+      {footer && <div className="flex justify-end gap-2 px-5 py-3 border-t">{footer}</div>}
     </aside>
   );
 }
+
+Drawer.Header = function DrawerHeader({ children }: { children: ReactNode }) {
+  return <div className="ns-drawer-header">{children}</div>;
+};
+Drawer.Body = function DrawerBody({ children }: { children: ReactNode }) {
+  return <div className="p-5 flex-1 overflow-y-auto">{children}</div>;
+};
+Drawer.Footer = function DrawerFooter({ children }: { children: ReactNode }) {
+  return <div className="flex justify-end gap-2 px-5 py-3 border-t">{children}</div>;
+};

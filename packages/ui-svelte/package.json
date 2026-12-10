@@ -10,13 +10,17 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./services": {
+      "types": "./dist/services.d.ts",
+      "import": "./dist/services.js"
     }
   },
   "files": [
     "dist"
   ],
   "scripts": {
-    "build": "tsup && tsc --emitDeclarationOnly",
+    "build": "tsup && mkdir -p dist/components && cp src/components/*.svelte dist/components/ && tsc --emitDeclarationOnly",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
@@ -26,14 +30,17 @@
   },
   "peerDependencies": {
     "@fayso/nostyle-css": ">=2.0.0",
-    "svelte": ">=4.0.0"
+    "svelte": ">=5.0.0"
   },
   "publishConfig": {
     "access": "public"
   },
   "license": "MIT",
   "devDependencies": {
+    "@sveltejs/package": "^3.0.3",
     "happy-dom": "^21.0.4",
+    "svelte": "^5.60.2",
+    "svelte-check": "^4.7.9",
     "tsup": "^9.0.0",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"

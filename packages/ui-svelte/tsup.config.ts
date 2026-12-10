@@ -1,11 +1,16 @@
 import { defineConfig } from "tsup";
 
 export default defineConfig({
-  entry: { index: "src/index.ts" },
+  entry: {
+    index: "src/index.ts",
+    services: "src/services.ts",
+  },
   format: ["esm"],
   dts: false,
   clean: true,
   treeshake: true,
+  splitting: true,
   sourcemap: true,
-  target: "es2022"
+  external: ["svelte", /\.svelte$/],
+  target: "es2022",
 });

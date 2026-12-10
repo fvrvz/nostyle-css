@@ -1,145 +1,39 @@
-import {
-  bindDialogLightDismiss,
-  closeTopLayerDialog,
-  createDialogController,
-  type DialogCloseBehavior,
-  type DialogController
-} from "@nostyle/core/machines/dialog";
-import {
-  createTabsController,
-  type TabItem,
-  type TabsController
-} from "@nostyle/core/machines/tabs";
-import {
-  createSelectController,
-  type SelectController,
-  type SelectOption
-} from "@nostyle/core/machines/select";
-import {
-  createToastStore,
-  type ToastStore
-} from "@nostyle/core/machines/toast";
-import {
-  createIconRegistry,
-  iconNodeToSvg,
-  type IconInput,
-  type IconRegistry,
-  type LucideIconNode
-} from "@nostyle/core/icons";
-import {
-  createThemeService,
-  THEME_PRESETS,
-  type ThemeService,
-  type ThemeServiceOptions
-} from "@nostyle/core/theme";
-
-export { THEME_PRESETS };
-
-/**
- * Angular-compatible injectable ThemeService wrapping @nostyle/core's ThemeService.
- */
-export class NsThemeService {
-  readonly service: ThemeService;
-  constructor(options?: ThemeServiceOptions) {
-    this.service = createThemeService(options);
-  }
-}
-
-/**
- * Angular-compatible injectable IconService wrapping @nostyle/core's IconRegistry.
- */
-export class NsIconService {
-  readonly registry: IconRegistry;
-
-  constructor(initial?: Record<string, IconInput>) {
-    this.registry = createIconRegistry(initial);
-  }
-
-  register(name: string, icon: IconInput): void {
-    this.registry.register(name, icon);
-  }
-
-  toSvg(
-    nameOrNode: string | LucideIconNode,
-    options?: { size?: number | string; ariaLabel?: string }
-  ): string {
-    if (Array.isArray(nameOrNode)) {
-      return iconNodeToSvg(nameOrNode, options);
-    }
-    const entry = this.registry.get(nameOrNode);
-    if (!entry) return "";
-    if (entry.kind === "lucide") return iconNodeToSvg(entry.node, options);
-    if (entry.kind === "svg") return entry.svg;
-    return "";
-  }
-}
-
-/**
- * Angular-compatible ToastService wrapping @nostyle/core's ToastStore.
- */
-export class NsToastService {
-  readonly store: ToastStore;
-  constructor(defaultDurationMs = 4500) {
-    this.store = createToastStore(defaultDurationMs);
-  }
-}
-
-/**
- * Attaches Modern Web Guidance native <dialog> modal lifecycle to an Angular ElementRef<HTMLDialogElement>.
- */
-export function attachNsDialog(
-  dialog: HTMLDialogElement,
-  options: {
-    closedBy?: DialogCloseBehavior;
-    onOpenChange?: (open: boolean) => void;
-  } = {}
-): {
-  controller: DialogController;
-  open: () => void;
-  close: () => Promise<void>;
-  destroy: () => void;
-} {
-  const closedBy = options.closedBy ?? "any";
-  const controller = createDialogController({
-    closedBy,
-    ...(options.onOpenChange !== undefined
-      ? { onOpenChange: options.onOpenChange }
-      : {})
-  });
-  dialog.setAttribute("closedby", closedBy);
-
-  const onCancel = (e: Event) => {
-    e.preventDefault();
-    if (closedBy === "none") return;
-    void controller.close(dialog);
-  };
-
-  dialog.addEventListener("cancel", onCancel);
-  const unbind =
-    closedBy === "any"
-      ? bindDialogLightDismiss(dialog, () => void controller.close(dialog))
-      : () => {};
-
-  return {
-    controller,
-    open: () => controller.open(dialog),
-    close: () => closeTopLayerDialog(dialog, undefined, () => void controller.close()),
-    destroy: () => {
-      dialog.removeEventListener("cancel", onCancel);
-      unbind();
-    }
-  };
-}
-
-export function createNsTabs(items: TabItem[], defaultValue?: string): TabsController {
-  return createTabsController({
-    items,
-    ...(defaultValue !== undefined ? { defaultValue } : {})
-  });
-}
-
-export function createNsSelect<TValue extends string = string>(
-  options: SelectOption<TValue>[]
-): SelectController<TValue> {
-  return createSelectController({ options });
-}
+export * from "@nostyle/core/a11y";
+export * from "@nostyle/core/icons";
+export * from "@nostyle/core/machines/accordion";
+export * from "@nostyle/core/machines/command";
+export * from "@nostyle/core/machines/controls";
+export * from "@nostyle/core/machines/datatable";
+export * from "@nostyle/core/machines/datepicker";
+export * from "@nostyle/core/machines/datetimepicker";
+export * from "@nostyle/core/machines/dialog";
+export * from "@nostyle/core/machines/drawer";
+export * from "@nostyle/core/machines/menu";
+export * from "@nostyle/core/machines/pagination";
+export * from "@nostyle/core/machines/popover";
+export * from "@nostyle/core/machines/select";
+export * from "@nostyle/core/machines/slider";
+export { createStore, type SubscribableStore } from "@nostyle/core";
+export * from "@nostyle/core/machines/tabs";
+export * from "@nostyle/core/machines/timepicker";
+export * from "@nostyle/core/machines/toast";
+export * from "@nostyle/core/machines/tooltip";
+export {
+  createAlertService,
+  createConfirmService,
+  createDialogService,
+  createDrawerService,
+  createToastService,
+  type AlertRequest,
+  type ConfirmRequest,
+  type DialogRequest,
+  type DrawerRequest,
+  type AlertService as CoreAlertService,
+  type ConfirmService as CoreConfirmService,
+  type DialogService as CoreDialogService,
+  type DrawerService as CoreDrawerService,
+} from "@nostyle/core/services";
+export { THEME_PRESETS, createThemeService, type ThemeMode, type ThemePreset, type ThemeService as CoreThemeService, type ThemeServiceOptions, type ThemeState } from "@nostyle/core/theme";
+export * from "./components-all.js";
+export * from "./services.js";
+export * from "./helpers.js";

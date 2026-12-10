@@ -71,9 +71,29 @@
       "types": "./dist/machines/datepicker.d.ts",
       "import": "./dist/machines/datepicker.js"
     },
+    "./machines/timepicker": {
+      "types": "./dist/machines/timepicker.d.ts",
+      "import": "./dist/machines/timepicker.js"
+    },
+    "./machines/datetimepicker": {
+      "types": "./dist/machines/datetimepicker.d.ts",
+      "import": "./dist/machines/datetimepicker.js"
+    },
     "./machines/datatable": {
       "types": "./dist/machines/datatable.d.ts",
       "import": "./dist/machines/datatable.js"
+    },
+    "./machines/slider": {
+      "types": "./dist/machines/slider.d.ts",
+      "import": "./dist/machines/slider.js"
+    },
+    "./machines/tooltip": {
+      "types": "./dist/machines/tooltip.d.ts",
+      "import": "./dist/machines/tooltip.js"
+    },
+    "./services": {
+      "types": "./dist/services/index.d.ts",
+      "import": "./dist/services/index.js"
     }
   },
   "files": [

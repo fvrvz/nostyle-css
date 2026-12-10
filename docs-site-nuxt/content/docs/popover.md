@@ -7,7 +7,7 @@ description: Non-modal anchored popovers with Escape dismissal and light-dismiss
 
 Contextual floating panel powered by `@nostyle/core/overlays`.
 
-::component-showcase{kind="popover" title="NsPopover" description="Interactive popover preview and code."}
+::component-showcase{kind="popover" title="Popover" description="Interactive popover preview and code."}
 ::
 
 ## Accessibility

@@ -20,6 +20,10 @@ export interface DatePickerOptions {
   defaultValue?: string | null;
   minIso?: string;
   maxIso?: string;
+  /** BCP 47 locale tag (defaults to user's browser/system locale). */
+  locale?: string;
+  /** Override date formatting with Intl options or a custom formatter function. */
+  format?: Intl.DateTimeFormatOptions | ((iso: string, locale: string) => string);
   onValueChange?: (iso: string) => void;
 }
 
@@ -118,12 +122,25 @@ export function createDatePickerController(
     return cells;
   };
 
-  const formatDisplay = (locale?: string): string => {
+  const resolvedLocale =
+    options.locale ??
+    (typeof Intl !== "undefined"
+      ? Intl.DateTimeFormat().resolvedOptions().locale
+      : "en-US");
+
+  const formatDisplay = (localeOverride?: string): string => {
     const iso = store.getState().selectedIso;
     if (!iso) return "";
-    return new Intl.DateTimeFormat(locale, {
+    const activeLocale = localeOverride ?? resolvedLocale;
+    if (typeof options.format === "function") {
+      return options.format(iso, activeLocale);
+    }
+    const fmtOpts: Intl.DateTimeFormatOptions = options.format ?? {
       dateStyle: "medium",
-      timeZone: "UTC"
+    };
+    return new Intl.DateTimeFormat(activeLocale, {
+      ...fmtOpts,
+      timeZone: "UTC",
     }).format(new Date(`${iso}T00:00:00Z`));
   };
 

@@ -19,7 +19,7 @@ previews:
 
 # Buttons
 
-::component-showcase{kind="button" title="NsButton Interactive Studio" description="Switch between Preview, Code, and Playground."}
+::component-showcase{kind="button" title="Button" description="Toggle variant, size, disabled, and loading states directly in Preview."}
 ::
 
 NoStyle ships button variants with consistent sizing and subtle hover animation.

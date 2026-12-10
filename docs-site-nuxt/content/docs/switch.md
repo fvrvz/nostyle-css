@@ -1,19 +1,29 @@
 ---
 title: Switch
-description: Accessible toggle switch using role="switch" and ElementInternals form support.
+description: Accessible toggle switch using role="switch" and ElementInternals form participation.
 ---
 
 # Switch
 
 A binary toggle control with `role="switch"`, `aria-checked`, keyboard (`Space`/`Enter`) support, and 44px touch-friendly hit area.
 
-::component-showcase{kind="switch" title="NsSwitch" description="Toggle checked/disabled states in the Playground tab."}
+::component-showcase{kind="switch" title="Switch" description="Toggle checked and disabled states directly in Preview."}
 ::
 
-## Props
-
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `modelValue` / `checked` | `boolean` | `false` | Current toggle state |
-| `label` | `string` | — | Visible & accessible label |
-| `disabled` | `boolean` | `false` | Disables interaction |
+::props-table
+---
+title: Switch Props
+rows:
+  - name: modelValue / checked
+    type: boolean
+    default: "false"
+    description: Current toggle state
+  - name: label
+    type: string
+    description: Visible & accessible label
+  - name: disabled
+    type: boolean
+    default: "false"
+    description: Disables interaction
+---
+::

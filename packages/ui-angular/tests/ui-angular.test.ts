@@ -4,13 +4,13 @@ import {
   attachNsDialog,
   createNsSelect,
   createNsTabs,
-  NsIconService,
-  NsToastService
+  IconService,
+  ToastService
 } from "../src/index.js";
 
 describe("@nostyle/angular", () => {
-  it("registers icons and renders accessible SVG via NsIconService", () => {
-    const icons = new NsIconService({ check: Check });
+  it("registers icons and renders accessible SVG via IconService", () => {
+    const icons = new IconService({ check: Check });
     const svg = icons.toSvg("check", { size: 16, ariaLabel: "Saved" });
     expect(svg).toContain('aria-label="Saved"');
     expect(svg).toContain('role="img"');
@@ -32,7 +32,7 @@ describe("@nostyle/angular", () => {
     select.select("ng");
     expect(select.getState().value).toBe("ng");
 
-    const toasts = new NsToastService(0);
+    const toasts = new ToastService(0);
     toasts.store.push({ title: "Updated" });
     expect(toasts.store.getState().toasts).toHaveLength(1);
   });
