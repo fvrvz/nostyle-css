@@ -145,23 +145,7 @@ const landingCodeTabs = [
       </div>
     </section>
 
-    <!-- Trusted By Ecosystem Strip -->
-    <section class="py-8 border-y bg-surface-alt">
-      <div class="container text-center">
-        <p class="text-xs font-semibold text-muted uppercase tracking-wide m-0 mb-4">
-          Trusted Across Production Apps &amp; SaaS Workspaces
-        </p>
-        <div class="flex flex-wrap items-center justify-center gap-6 text-sm font-semibold text-muted">
-          <span>Profilease</span>
-          <span>Managease</span>
-          <span>Billease</span>
-          <span>MockEase</span>
-          <span>Notease</span>
-          <span>AuthForest</span>
-          <span>EdAI</span>
-        </div>
-      </div>
-    </section>
+    <ClientLogoMarquee />
 
     <!-- Problem vs Solution + Comparison -->
     <section class="py-16 md:p-4">

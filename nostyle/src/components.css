@@ -130,7 +130,7 @@
   }
 
   .badge-success {
-    color: var(--ns-success);
+    color: color-mix(in srgb, var(--ns-success) 70%, var(--ns-text));
     background: var(--ns-success-soft);
   }
 
@@ -140,7 +140,7 @@
   }
 
   .badge-danger {
-    color: var(--ns-danger);
+    color: color-mix(in srgb, var(--ns-danger) 70%, var(--ns-text));
     background: var(--ns-danger-soft);
   }
 

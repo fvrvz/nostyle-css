@@ -194,12 +194,14 @@ function onToggle(id: string, event: Event) {
       <Select
         v-if="activeProduct === 'css'"
         v-model="cssVersion"
+        label="CSS Version"
         :options="cssVersionOptions"
         placeholder="CSS Version"
       />
       <Select
         v-else
         v-model="uikitVersion"
+        label="UIKit Version"
         :options="uikitVersionOptions"
         placeholder="UIKit Version"
       />
