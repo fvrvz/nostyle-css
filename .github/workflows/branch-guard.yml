@@ -1,0 +1,25 @@
+name: Branch Guard
+
+on:
+  pull_request:
+    branches:
+      - master
+
+jobs:
+  enforce-source-branch:
+    name: enforce-source-branch
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify PR source branch for master
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          if [[ "$BASE_REF" == "master" ]]; then
+            if [[ "$HEAD_REF" == "develop" || "$HEAD_REF" == hotfix/* ]]; then
+              echo "Allowed: merging '$HEAD_REF' into '$BASE_REF'."
+              exit 0
+            fi
+            echo "::error::PRs into 'master' are only allowed from 'develop' or 'hotfix/*' (got '$HEAD_REF')."
+            exit 1
+          fi
