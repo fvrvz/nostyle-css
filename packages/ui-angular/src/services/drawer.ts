@@ -4,7 +4,7 @@ import {
   type DrawerService as CoreDrawerService,
 } from "@nostyle/core/services";
 
-@Service({ autoProvided: true })
+@Service()
 export class DrawerService {
   readonly store: CoreDrawerService = createDrawerService();
   open = this.store.open;

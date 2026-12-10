@@ -1,32 +1,32 @@
-import { getCurrentScope, onScopeDispose, onWatcherCleanup, ref, watch, type Ref, type WatchSource } from "vue";
+import { getCurrentScope, onScopeDispose, ref, watch, type Ref, type WatchSource } from "vue";
 import { debounce, throttle, type DebouncedFn, type ThrottledFn } from "@nostyle/core/timing";
 
 /**
- * Vue 3.5+ composable returning a debounced Ref synced to `source`, using `onWatcherCleanup`.
+ * Composable returning a debounced Ref synced to `source`.
  */
 export function useDebouncedRef<T>(source: WatchSource<T>, delayMs = 250): Ref<T> {
   const initial = typeof source === "function" ? (source as () => T)() : source.value;
   const debounced = ref(initial) as Ref<T>;
 
-  watch(source, (next) => {
+  watch(source, (next, _previous, onCleanup) => {
     const timer = setTimeout(() => {
       debounced.value = next;
     }, delayMs);
-    onWatcherCleanup(() => clearTimeout(timer));
+    onCleanup(() => clearTimeout(timer));
   });
 
   return debounced;
 }
 
 /**
- * Vue 3.5+ composable returning a throttled Ref synced to `source`.
+ * Composable returning a throttled Ref synced to `source`.
  */
 export function useThrottledRef<T>(source: WatchSource<T>, intervalMs = 250): Ref<T> {
   const initial = typeof source === "function" ? (source as () => T)() : source.value;
   const throttled = ref(initial) as Ref<T>;
   let lastRun = 0;
 
-  watch(source, (next) => {
+  watch(source, (next, _previous, onCleanup) => {
     const now = Date.now();
     const remaining = intervalMs - (now - lastRun);
     if (remaining <= 0) {
@@ -38,7 +38,7 @@ export function useThrottledRef<T>(source: WatchSource<T>, intervalMs = 250): Re
       lastRun = Date.now();
       throttled.value = next;
     }, remaining);
-    onWatcherCleanup(() => clearTimeout(timer));
+    onCleanup(() => clearTimeout(timer));
   });
 
   return throttled;

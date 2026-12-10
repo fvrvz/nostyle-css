@@ -3,6 +3,11 @@ import { Heart } from "@lucide/vue";
 import { useAssetPath } from "~/composables/useAssetPath";
 
 const assetPath = useAssetPath();
+const route = useRoute();
+const reportBugTo = computed(() => ({
+  path: "/report-bug",
+  query: { page: route.path },
+}));
 </script>
 
 <template>
@@ -34,6 +39,9 @@ const assetPath = useAssetPath();
         <Heart :size="12" :stroke-width="2.5" style="color: #ec4899" />
         <span>by Faraaz Khan</span>
       </div>
+      <NuxtLink :to="reportBugTo" class="text-primary underline-offset-4 hover:underline">
+        Report a documentation bug
+      </NuxtLink>
     </div>
   </footer>
 </template>

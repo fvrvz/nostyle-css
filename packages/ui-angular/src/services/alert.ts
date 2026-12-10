@@ -4,7 +4,7 @@ import {
   type AlertService as CoreAlertService,
 } from "@nostyle/core/services";
 
-@Service({ autoProvided: true })
+@Service()
 export class AlertService {
   readonly store: CoreAlertService = createAlertService();
   show = this.store.show;

@@ -42,7 +42,7 @@ export function createSliderController(
   const clampAndSnap = (raw: number): number => {
     const clamped = Math.max(min, Math.min(max, raw));
     const steps = Math.round((clamped - min) / step);
-    return Number((min + steps * step).toFixed(6));
+    return Math.min(max, Number((min + steps * step).toFixed(6)));
   };
 
   const store = createStore<SliderState>({

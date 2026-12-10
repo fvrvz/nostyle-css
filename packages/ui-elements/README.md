@@ -22,7 +22,9 @@ npm install @nostyle/elements @fayso/nostyle-css
 ```html
 <script type="module">
   import "@fayso/nostyle-css";
-  import "@nostyle/elements";
+  import { defineNoStyleElements } from "@nostyle/elements";
+
+  defineNoStyleElements();
 </script>
 
 <form>
@@ -33,11 +35,22 @@ npm install @nostyle/elements @fayso/nostyle-css
 
 ## Included Custom Elements
 
-- `<ns-button>` — variant (`primary`, `outline`, `ghost`, `danger`), size, disabled, loading
-- `<ns-switch>` — form-associated (`ElementInternals`), keyboard & ARIA `role="switch"`
-- `<ns-dialog>` — native top-layer `<dialog>` wrapper
-- `<ns-tabs>` — accessible tablist & panel switcher
-- `<ns-icon>` — `IconRegistry` + Lucide SVG renderer
+`defineNoStyleElements()` registers all custom elements once. Available tags:
+
+`ns-accordion`, `ns-alert`, `ns-avatar`, `ns-badge`, `ns-breadcrumb`, `ns-button`, `ns-card`, `ns-checkbox`, `ns-commandpalette`, `ns-datatable`, `ns-datepicker`, `ns-datetimepicker`, `ns-dialog`, `ns-drawer`, `ns-dropdownmenu`, `ns-icon`, `ns-input`, `ns-kbd`, `ns-pagination`, `ns-popover`, `ns-progress`, `ns-radiogroup`, `ns-select`, `ns-skeleton`, `ns-slider`, `ns-spinner`, `ns-switch`, `ns-table`, `ns-textarea`, `ns-timepicker`, `ns-toast`, `ns-tooltip`, and `ns-tabs`.
+
+The switch and other supported controls participate in forms through `ElementInternals`. See the [component documentation](https://nostylecss.byfaraaz.com/docs/uikit-components) for properties and events.
+
+## Timing Controllers
+
+`@nostyle/elements` exports `DebounceController` and `ThrottleController` for Lit hosts. Both cancel pending work when the host disconnects.
+
+```ts
+import { DebounceController } from "@nostyle/elements";
+
+const search = new DebounceController(this, (query: string) => fetchResults(query), 300);
+search.run("no");
+```
 
 ## License
 
