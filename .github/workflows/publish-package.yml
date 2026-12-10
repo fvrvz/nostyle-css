@@ -4,6 +4,12 @@ on:
   push:
     tags:
       - "v*"
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Existing release tag to resume
+        required: true
+        type: string
 
 concurrency:
   group: publish-${{ github.ref }}
@@ -27,8 +33,16 @@ jobs:
           fetch-depth: 0
 
       - name: Confirm release tag is on master
+        env:
+          RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name }}
         run: |
-          git merge-base --is-ancestor "$GITHUB_SHA" origin/master || {
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] && [ "$GITHUB_REF" != "refs/heads/master" ]; then
+            echo "::error::Manual release runs must use the master branch."
+            exit 1
+          fi
+          git fetch origin master --tags
+          TAG_COMMIT="$(git rev-parse "refs/tags/$RELEASE_TAG^{commit}")"
+          git merge-base --is-ancestor "$TAG_COMMIT" origin/master || {
             echo "::error::Release tags must reference a commit merged into master."
             exit 1
           }
@@ -44,11 +58,13 @@ jobs:
           cache-dependency-path: pnpm-lock.yaml
 
       - name: Confirm CSS package version matches tag
+        env:
+          RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name }}
         run: |
-          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          TAG_VERSION="${RELEASE_TAG#v}"
           PACKAGE_VERSION="$(node -p "require('./nostyle/package.json').version")"
           if [ "$TAG_VERSION" != "$PACKAGE_VERSION" ]; then
-            echo "::error::Tag $GITHUB_REF_NAME does not match @fayso/nostyle-css@$PACKAGE_VERSION."
+            echo "::error::Tag $RELEASE_TAG does not match @fayso/nostyle-css@$PACKAGE_VERSION."
             exit 1
           fi
 
@@ -97,17 +113,41 @@ jobs:
           name: package-builds
           path: .
 
-      - name: Publish @fayso/nostyle-css and @nostyle/* with provenance
-        run: >-
-          pnpm -r
-          --filter '@fayso/nostyle-css'
-          --filter '@nostyle/*'
-          publish --access public --no-git-checks --provenance
+      - name: Install workspace dependencies for publishing
+        run: pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: Publish unpublished package versions with provenance
+        shell: bash
+        run: |
+          package_dirs=(
+            nostyle
+            packages/ui-core
+            packages/ui-react
+            packages/ui-vue
+            packages/ui-svelte
+            packages/ui-solid
+            packages/ui-angular
+            packages/ui-elements
+          )
+
+          for package_dir in "${package_dirs[@]}"; do
+            package_name="$(node -p "require('./${package_dir}/package.json').name")"
+            package_version="$(node -p "require('./${package_dir}/package.json').version")"
+
+            if npm view "${package_name}@${package_version}" version >/dev/null 2>&1; then
+              echo "${package_name}@${package_version} is already published; skipping."
+              continue
+            fi
+
+            pnpm --filter "$package_name" publish --access public --no-git-checks --provenance
+          done
 
   release:
     name: Create GitHub Release
     needs: publish-oidc
     runs-on: ubuntu-latest
+    env:
+      RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name }}
     permissions:
       contents: write
     steps:
@@ -130,8 +170,8 @@ jobs:
           | `@nostyle/elements` | https://www.npmjs.com/package/@nostyle/elements |
           EOF
           )
-          gh release create "${GITHUB_REF_NAME}" \
-            --title "${GITHUB_REF_NAME}" \
+          gh release create "${RELEASE_TAG}" \
+            --title "${RELEASE_TAG}" \
             --notes "${NOTES}" \
             --generate-notes \
             --verify-tag
