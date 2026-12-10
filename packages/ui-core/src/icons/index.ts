@@ -95,6 +95,29 @@ export const getIcon = defaultIconRegistry.get;
 export const hasIcon = defaultIconRegistry.has;
 export const clearIcons = defaultIconRegistry.clear;
 
+/**
+ * Injects any external icon pack (Lucide, Tabler, Heroicons SVG strings, or framework components)
+ * into a target registry with an optional namespace prefix (e.g. "tabler:home").
+ */
+export function registerIconPack<TComponent = unknown, TSource = IconInput<TComponent>>(
+  pack: Record<string, TSource>,
+  options?: {
+    registry?: IconRegistry<TComponent>;
+    prefix?: string;
+    transform?: (icon: TSource, name: string) => IconInput<TComponent>;
+  }
+): IconRegistry<TComponent> {
+  const target = (options?.registry ?? defaultIconRegistry) as IconRegistry<TComponent>;
+  const prefix = options?.prefix ? `${options.prefix}:` : "";
+  for (const [name, raw] of Object.entries(pack)) {
+    const entry = options?.transform
+      ? options.transform(raw, name)
+      : (raw as unknown as IconInput<TComponent>);
+    target.register(`${prefix}${name}`, entry);
+  }
+  return target;
+}
+
 function escapeAttr(value: string | number): string {
   return String(value)
     .replaceAll("&", "&amp;")

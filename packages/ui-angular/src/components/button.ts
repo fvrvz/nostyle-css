@@ -1,8 +1,10 @@
 import { ChangeDetectionStrategy, Component, input, output } from "@angular/core";
+import { Spinner } from "./spinner.js";
 
 @Component({
   selector: "ns-button",
   standalone: true,
+  imports: [Spinner],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <button
@@ -12,6 +14,9 @@ import { ChangeDetectionStrategy, Component, input, output } from "@angular/core
       [attr.aria-busy]="loading()"
       (click)="clicked.emit($event)"
     >
+      @if (loading()) {
+        <ns-spinner size="sm" color="current" />
+      }
       <ng-content />
     </button>
   `,

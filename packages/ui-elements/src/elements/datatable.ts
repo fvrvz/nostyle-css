@@ -15,6 +15,7 @@ export class NsDataTableElement extends LitElement {
   declare columns: ElementDataTableColumn[];
   declare rows: Array<Record<string, unknown>>;
   declare search: string;
+  private searchTimer: ReturnType<typeof setTimeout> | undefined;
 
   constructor() {
     super();
@@ -38,7 +39,11 @@ export class NsDataTableElement extends LitElement {
         class="input"
         placeholder="Search..."
         .value=${this.search}
-        @input=${(e: Event) => { this.search = (e.target as HTMLInputElement).value; }}
+        @input=${(e: Event) => {
+          const val = (e.target as HTMLInputElement).value;
+          clearTimeout(this.searchTimer);
+          this.searchTimer = setTimeout(() => { this.search = val; }, 250);
+        }}
       />
       <div class="ns-table-wrap">
         <table class="ns-table">

@@ -22,6 +22,7 @@ export { Textarea } from "./components/textarea.js";
 export { Card } from "./components/card.js";
 export { Badge } from "./components/badge.js";
 export { Skeleton } from "./components/skeleton.js";
+export { Spinner, type SolidSpinnerProps } from "./components/spinner.js";
 export { Progress } from "./components/progress.js";
 export { Avatar } from "./components/avatar.js";
 export { Breadcrumb } from "./components/breadcrumb.js";

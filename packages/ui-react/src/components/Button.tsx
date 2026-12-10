@@ -1,4 +1,5 @@
 import type { ButtonHTMLAttributes, MouseEvent, ReactNode } from "react";
+import { Spinner } from "./Spinner.js";
 
 export type ButtonVariant =
   | "primary"
@@ -62,7 +63,7 @@ export function Button({
       onClick={handleClick}
       {...rest}
     >
-      {leftIcon}
+      {loading ? <Spinner size="sm" color="current" /> : leftIcon}
       {children}
       {rightIcon}
     </button>

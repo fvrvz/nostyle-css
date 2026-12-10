@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
+  import Spinner from "./Spinner.svelte";
 
   interface Props {
     variant?: "primary" | "secondary" | "outline" | "ghost" | "danger";
@@ -29,5 +30,8 @@
   aria-busy={loading}
   {onclick}
 >
+  {#if loading}
+    <Spinner size="sm" color="current" />
+  {/if}
   {@render children?.()}
 </button>

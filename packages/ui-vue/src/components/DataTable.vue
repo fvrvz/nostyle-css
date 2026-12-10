@@ -25,6 +25,12 @@ const ctrl = createDataTableController({
   pageSize: props.pageSize,
 });
 const state = useCoreStore(ctrl);
+let searchTimer: ReturnType<typeof setTimeout> | undefined;
+function onSearchInput(e: Event) {
+  const val = (e.target as HTMLInputElement).value;
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => ctrl.setQuery(val), 250);
+}
 const pageRows = computed(() => {
   void state.value;
   return ctrl.getProcessedRows().pageRows;
@@ -38,7 +44,7 @@ const pageRows = computed(() => {
       class="input"
       placeholder="Search..."
       :value="state.query"
-      @input="ctrl.setQuery(($event.target as HTMLInputElement).value)"
+      @input="onSearchInput"
     />
     <div class="ns-table-wrap">
       <table class="ns-table">

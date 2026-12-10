@@ -146,7 +146,11 @@ export function buildShowcaseSnippet(p: SnippetParams): string {
   }
 
   if (kind === "icons") {
-    return `import { createIconRegistry } from "@nostyle/core/icons";\nimport { Icon } from "@nostyle/${fw}";\n\n// 1. Register a custom brand SVG once at app startup:\nconst registry = createIconRegistry();\nregistry.register(\n  "fayso-spark",\n  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg>'\n);\n\n// 2. Render anywhere by name (or pass any Lucide icon):\n<Icon name="fayso-spark" :registry="registry" :size="20" />`;
+    return `import { createIconRegistry, registerIconPack } from "@nostyle/core/icons";\nimport { Icon } from "@nostyle/${fw}";\n\n// 1. Inject any external icon pack (Heroicons, Tabler SVG strings, or custom components):\nconst registry = createIconRegistry();\nregisterIconPack(\n  {\n    "brand-spark": '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg>',\n    "tabler-bolt": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11"/></svg>',\n  },\n  { registry, prefix: "custom" }\n);\n\n// 2. Render by registered name (or pass any Lucide icon directly):\n<Icon name="custom:brand-spark" :registry="registry" :size="20" />`;
+  }
+
+  if (kind === "theme") {
+    return `import { useTheme, THEME_PRESETS } from "@nostyle/${fw}";\n\n// Reactive ThemeService across light/dark/system, presets & runtime CSS tokens:\nconst { state, setMode, toggleMode, applyPreset, setPrimaryColor, setTokens, resetTokens } = useTheme({\n  storageKey: "nostyle-theme",\n  defaultMode: "system",\n});\n\n// Switch mode or apply a built-in preset:\nsetMode("dark");\napplyPreset("emerald");\nsetPrimaryColor("#7c3aed");\nsetTokens({ "--ns-radius-md": "12px" });`;
   }
 
   if (kind === "switch") {
@@ -180,5 +184,5 @@ export function buildShowcaseSnippet(p: SnippetParams): string {
     return `import { CommandPalette } from "@nostyle/${fw}";`;
   }
 
-  return `import { ${kind === "theme" ? "useTheme" : "Button"} } from "@nostyle/${fw}";`;
+  return `import { Button } from "@nostyle/${fw}";`;
 }

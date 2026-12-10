@@ -12,6 +12,7 @@ export class NsButtonElement extends LitElement {
   static override properties = {
     variant: { type: String },
     disabled: { type: Boolean, reflect: true },
+    loading: { type: Boolean, reflect: true },
     softDisabled: { type: Boolean, attribute: "soft-disabled" },
   };
 
@@ -43,6 +44,16 @@ export class NsButtonElement extends LitElement {
       opacity: 0.55;
       cursor: not-allowed;
     }
+    .ns-btn-spin {
+      display: inline-block;
+      width: 0.95rem;
+      height: 0.95rem;
+      border-radius: 9999px;
+      border: 2px solid color-mix(in srgb, currentColor 25%, transparent);
+      border-top-color: currentColor;
+      animation: ns-spin 0.7s linear infinite;
+    }
+    @keyframes ns-spin { to { transform: rotate(360deg); } }
     button:focus-visible {
       outline: 2px solid var(--ns-primary, #2563eb);
       outline-offset: 2px;
@@ -51,12 +62,14 @@ export class NsButtonElement extends LitElement {
 
   declare variant: "primary" | "secondary";
   declare disabled: boolean;
+  declare loading: boolean;
   declare softDisabled: boolean;
 
   constructor() {
     super();
     this.variant = "primary";
     this.disabled = false;
+    this.loading = false;
     this.softDisabled = false;
   }
 
@@ -65,9 +78,11 @@ export class NsButtonElement extends LitElement {
       <button
         type="button"
         class=${this.variant}
-        ?disabled=${this.disabled}
-        aria-disabled=${this.softDisabled ? "true" : "false"}
+        ?disabled=${this.disabled || this.loading}
+        aria-disabled=${this.softDisabled || this.loading ? "true" : "false"}
+        aria-busy=${this.loading ? "true" : "false"}
       >
+        ${this.loading ? html`<span class="ns-btn-spin" aria-hidden="true"></span>` : ""}
         <slot></slot>
       </button>
     `;

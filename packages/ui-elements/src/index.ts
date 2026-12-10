@@ -58,6 +58,7 @@ export { NsTextareaElement } from "./elements/textarea.js";
 export { NsCardElement } from "./elements/card.js";
 export { NsBadgeElement } from "./elements/badge.js";
 export { NsSkeletonElement } from "./elements/skeleton.js";
+export { NsSpinnerElement } from "./elements/spinner.js";
 export { NsProgressElement } from "./elements/progress.js";
 export { NsAvatarElement } from "./elements/avatar.js";
 export { NsBreadcrumbElement } from "./elements/breadcrumb.js";
@@ -91,6 +92,7 @@ import { NsTextareaElement } from "./elements/textarea.js";
 import { NsCardElement } from "./elements/card.js";
 import { NsBadgeElement } from "./elements/badge.js";
 import { NsSkeletonElement } from "./elements/skeleton.js";
+import { NsSpinnerElement } from "./elements/spinner.js";
 import { NsProgressElement } from "./elements/progress.js";
 import { NsAvatarElement } from "./elements/avatar.js";
 import { NsBreadcrumbElement } from "./elements/breadcrumb.js";
@@ -129,6 +131,7 @@ export function defineNoStyleElements(): void {
     ["ns-card", NsCardElement],
     ["ns-badge", NsBadgeElement],
     ["ns-skeleton", NsSkeletonElement],
+    ["ns-spinner", NsSpinnerElement],
     ["ns-progress", NsProgressElement],
     ["ns-avatar", NsAvatarElement],
     ["ns-breadcrumb", NsBreadcrumbElement],

@@ -42,7 +42,11 @@ export class DataTable {
     return this.rows().filter((r) => Object.values(r).some((v) => String(v ?? "").toLowerCase().includes(q)));
   });
 
+  private searchTimer: ReturnType<typeof setTimeout> | undefined;
+
   onSearch(e: Event): void {
-    this.search.set((e.target as HTMLInputElement).value);
+    const val = (e.target as HTMLInputElement).value;
+    clearTimeout(this.searchTimer);
+    this.searchTimer = setTimeout(() => this.search.set(val), 250);
   }
 }

@@ -46,6 +46,7 @@ export { default as Pagination } from "./components/Pagination.vue";
 export { default as Card } from "./components/Card.vue";
 export { default as Badge } from "./components/Badge.vue";
 export { default as Skeleton } from "./components/Skeleton.vue";
+export { default as Spinner } from "./components/Spinner.vue";
 export { default as Progress } from "./components/Progress.vue";
 export { default as Avatar } from "./components/Avatar.vue";
 export { default as Breadcrumb } from "./components/Breadcrumb.vue";

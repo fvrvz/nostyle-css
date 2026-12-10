@@ -1,4 +1,4 @@
-import { useMemo, useSyncExternalStore, type ReactNode } from "react";
+import { useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { ArrowUpDown } from "lucide";
 import { createDataTableController } from "@nostyle/core/machines/datatable";
 import { Icon } from "./Icon.js";
@@ -56,6 +56,8 @@ export function DataTable<T>({
     controller.getState
   );
 
+  const [searchValue, setSearchValue] = useState("");
+  const debounceRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const { pageRows, totalPages } = controller.getProcessedRows();
 
   return (
@@ -67,8 +69,13 @@ export function DataTable<T>({
             aria-label={searchPlaceholder}
             placeholder={searchPlaceholder}
             className="input"
-            value={state.query}
-            onChange={(e) => controller.setQuery(e.target.value)}
+            value={searchValue}
+            onChange={(e) => {
+              const val = e.target.value;
+              setSearchValue(val);
+              clearTimeout(debounceRef.current);
+              debounceRef.current = setTimeout(() => controller.setQuery(val), 250);
+            }}
           />
         </div>
       ) : null}

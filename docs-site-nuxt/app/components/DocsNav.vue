@@ -5,6 +5,8 @@ import {
   Boxes,
   Calendar,
   ChevronRight,
+  ChevronsDownUp,
+  ChevronsUpDown,
   CircleDashed,
   Command,
   Component,
@@ -143,11 +145,14 @@ function onToggle(id: string, event: Event) {
       </span>
       <button
         type="button"
-        class="docs-expand-btn text-xs text-muted hover:text-default transition"
+        class="ns-icon-btn"
+        :title="allExpanded ? 'Collapse all' : 'Expand all'"
+        :aria-label="allExpanded ? 'Collapse all' : 'Expand all'"
         :aria-expanded="allExpanded"
         @click="toggleAll"
       >
-        {{ allExpanded ? "Collapse all" : "Expand all" }}
+        <ChevronsDownUp v-if="allExpanded" :size="14" aria-hidden="true" />
+        <ChevronsUpDown v-else :size="14" aria-hidden="true" />
       </button>
     </div>
 

@@ -14,6 +14,7 @@ import {
   Eye,
   Info,
   Search,
+  SlidersHorizontal,
   Sparkles,
   X,
   XCircle,
@@ -162,12 +163,22 @@ function isSelectedDay(day: number | null): boolean {
   );
 }
 
-// DataTable filtering, column filter, sorting & accordion row expansion
+// DataTable filtering (250ms debounced), popover column filter, sorting & accordion row expansion
 const tableSearch = ref("");
+const debouncedSearch = ref("");
+const filterPopoverOpen = ref(false);
 const runtimeFilter = ref("all");
 const sortKey = ref<"pkg" | "version" | "size">("pkg");
 const sortDir = ref<"asc" | "desc">("asc");
 const expandedRow = ref<string | null>(null);
+
+let searchTimer: ReturnType<typeof setTimeout> | undefined;
+watch(tableSearch, (val) => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    debouncedSearch.value = val;
+  }, 250);
+});
 
 const tableRows = [
   { pkg: "@fayso/nostyle-css", runtime: "CSS", version: "2.1.0", sizeKb: 7.1, status: "Stable" },
@@ -189,7 +200,7 @@ function toggleSort(key: "pkg" | "version" | "size") {
 }
 
 const filteredSortedRows = computed(() => {
-  const q = tableSearch.value.trim().toLowerCase();
+  const q = debouncedSearch.value.trim().toLowerCase();
   const list = tableRows.filter((r) => {
     const matchesSearch =
       !q ||
@@ -498,7 +509,7 @@ async function copyCode() {
                   aria-modal="true"
                   aria-label="Workspace Inspector"
                 >
-                  <header class="flex items-center justify-between px-6 py-5 border-b">
+                  <header class="ns-drawer-header">
                     <div>
                       <h3 class="m-0 text-base font-semibold">Workspace Inspector</h3>
                       <p class="m-0 mt-0.5 text-xs text-muted">Side: {{ drawerSide }} · Custom header &amp; footer slots</p>
@@ -512,14 +523,14 @@ async function copyCode() {
                       <X :size="16" />
                     </button>
                   </header>
-                  <div class="p-6 flex-1 overflow-y-auto stack">
+                  <div class="ns-drawer-body">
                     <p class="text-sm text-muted m-0">
                       Drawers slide smoothly from any of the 4 viewport edges (<code>left</code>, <code>right</code>, <code>top</code>, <code>bottom</code>) and support <code>DrawerService</code> programmatic triggers.
                     </p>
                     <Input v-model="placeholder" label="Environment Slug" />
                     <Switch v-model="switchChecked" label="Auto-deploy previews" />
                   </div>
-                  <footer class="flex justify-end gap-3 px-6 py-4 border-t">
+                  <footer class="ns-drawer-footer">
                     <Button variant="outline" @click="drawerOpen = false">Cancel</Button>
                     <Button variant="primary" @click="drawerOpen = false">Save Changes</Button>
                   </footer>
@@ -605,8 +616,8 @@ async function copyCode() {
               :open="item.value === 'item-1'"
             >
               <summary class="ns-accordion-trigger">
-                <ChevronRight :size="15" class="ns-accordion-chevron" aria-hidden="true" />
                 <span>{{ item.title }}</span>
+                <ChevronRight :size="15" class="ns-accordion-chevron" aria-hidden="true" />
               </summary>
               <div class="ns-accordion-panel">
                 {{ item.content }}
@@ -618,8 +629,8 @@ async function copyCode() {
         <!-- Full-Width Fluid DataTable with Search Icon, Column Filter, Sorting, Expandable Row & Compact Pagination -->
         <template v-else-if="kind === 'data-table'">
           <div class="w-full stack">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-              <div class="ns-search-wrap w-full max-w-xs">
+            <div class="ns-dt-toolbar">
+              <div class="ns-search-wrap ns-dt-search">
                 <Search :size="15" class="ns-search-icon" aria-hidden="true" />
                 <input
                   v-model="tableSearch"
@@ -630,21 +641,37 @@ async function copyCode() {
                 />
               </div>
 
-              <div class="flex flex-wrap items-center gap-1.5 text-xs">
+              <div class="ns-popover-anchor">
                 <button
-                  v-for="f in ([
-                    { id: 'all', label: 'All' },
-                    { id: 'framework', label: 'Frameworks' },
-                    { id: 'core', label: 'Core' },
-                  ] as const)"
-                  :key="f.id"
                   type="button"
-                  class="btn btn-sm"
-                  :class="runtimeFilter === f.id ? 'btn-primary' : 'btn-outline'"
-                  @click="runtimeFilter = f.id"
+                  class="btn btn-outline btn-sm"
+                  :aria-expanded="filterPopoverOpen"
+                  aria-label="Filter by runtime"
+                  @click="filterPopoverOpen = !filterPopoverOpen"
                 >
-                  {{ f.label }}
+                  <SlidersHorizontal :size="14" aria-hidden="true" />
+                  <span>Filter</span>
+                  <span v-if="runtimeFilter !== 'all'" class="badge badge-primary">{{ runtimeFilter }}</span>
                 </button>
+                <div v-if="filterPopoverOpen" class="ns-floating-popover ns-menu" role="menu">
+                  <button
+                    v-for="f in ([
+                      { id: 'all', label: 'All runtimes' },
+                      { id: 'framework', label: 'Frameworks only' },
+                      { id: 'core', label: 'Core & CSS only' },
+                    ] as const)"
+                    :key="f.id"
+                    type="button"
+                    role="menuitemradio"
+                    :aria-checked="runtimeFilter === f.id"
+                    class="ns-menu-item"
+                    @click="runtimeFilter = f.id; filterPopoverOpen = false"
+                  >
+                    <Check v-if="runtimeFilter === f.id" :size="14" aria-hidden="true" />
+                    <span v-else style="width: 14px; display: inline-block" />
+                    <span>{{ f.label }}</span>
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -814,16 +841,14 @@ async function copyCode() {
         <!-- Inline Alert with Slots -->
         <template v-else-if="kind === 'alert'">
           <div class="w-full max-w-lg stack">
-            <div class="alert flex items-start justify-between gap-3" :data-variant="alertVariant" role="status">
-              <div class="flex items-start gap-2.5">
-                <Info v-if="alertVariant === 'info'" :size="18" class="shrink-0 mt-0.5" />
-                <CheckCircle2 v-else-if="alertVariant === 'success'" :size="18" class="shrink-0 mt-0.5" />
-                <AlertTriangle v-else-if="alertVariant === 'warning'" :size="18" class="shrink-0 mt-0.5" />
-                <XCircle v-else :size="18" class="shrink-0 mt-0.5" />
-                <div>
-                  <div class="font-semibold text-sm">Deployment Status ({{ alertVariant }})</div>
-                  <div class="text-xs text-muted mt-0.5">Custom header, body, and action slots supported across all frameworks.</div>
-                </div>
+            <div class="alert ns-alert-showcase" :data-variant="alertVariant" role="status">
+              <Info v-if="alertVariant === 'info'" :size="18" class="ns-alert-icon" />
+              <CheckCircle2 v-else-if="alertVariant === 'success'" :size="18" class="ns-alert-icon" />
+              <AlertTriangle v-else-if="alertVariant === 'warning'" :size="18" class="ns-alert-icon" />
+              <XCircle v-else :size="18" class="ns-alert-icon" />
+              <div class="ns-alert-body">
+                <div class="font-semibold text-sm">Deployment Status ({{ alertVariant }})</div>
+                <div class="text-xs text-muted">Custom header, body, and action slots supported across all frameworks.</div>
               </div>
               <Button size="sm" variant="outline">View Logs</Button>
             </div>
@@ -1117,11 +1142,31 @@ async function copyCode() {
   border-end-start-radius: var(--ns-radius-lg, 12px);
   border-end-end-radius: var(--ns-radius-lg, 12px);
 }
-.ui-preview-controls > div {
+.ui-preview-controls > div,
+.ui-preview-controls .flex {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+.ns-dt-toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem;
+  width: 100%;
+}
+.ns-dt-search {
+  flex: 1 1 14rem;
+}
+.ns-alert-showcase {
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.875rem;
+}
+.ns-alert-icon {
+  flex-shrink: 0;
+  margin-block-start: 0.125rem;
 }
 .copy-btn {
   display: inline-flex;

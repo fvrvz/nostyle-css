@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import Spinner from "./Spinner.vue";
+
 const props = withDefaults(
   defineProps<{
     variant?: string;
@@ -40,6 +42,7 @@ function onClick(e: MouseEvent) {
     :class="['btn', `btn-${variant}`, size !== 'md' ? `btn-${size}` : ''].filter(Boolean).join(' ')"
     @click="onClick"
   >
+    <Spinner v-if="loading" size="sm" color="current" />
     <slot />
   </button>
 </template>

@@ -1,4 +1,5 @@
-import type { JSX } from "solid-js";
+import { Show, type JSX } from "solid-js";
+import { Spinner } from "./spinner.js";
 
 export interface SolidButtonProps {
   variant?: "primary" | "secondary" | "outline" | "ghost" | "danger";
@@ -6,6 +7,7 @@ export interface SolidButtonProps {
   type?: "button" | "submit" | "reset";
   disabled?: boolean;
   ariaDisabled?: boolean;
+  loading?: boolean;
   onClick?: (e: MouseEvent) => void;
   label?: string;
   children?: JSX.Element;
@@ -25,16 +27,20 @@ export function Button(props: SolidButtonProps): JSX.Element {
     <button
       type={props.type ?? "button"}
       class={cls()}
-      disabled={props.disabled}
-      aria-disabled={props.ariaDisabled ? "true" : undefined}
+      disabled={props.disabled || props.loading}
+      aria-disabled={props.ariaDisabled || props.loading ? "true" : undefined}
+      aria-busy={props.loading ? "true" : undefined}
       onClick={(e) => {
-        if (props.disabled || props.ariaDisabled) {
+        if (props.disabled || props.ariaDisabled || props.loading) {
           e.preventDefault();
           return;
         }
         props.onClick?.(e);
       }}
     >
+      <Show when={props.loading}>
+        <Spinner size="sm" color="current" />
+      </Show>
       {props.children ?? props.label}
     </button>
   );

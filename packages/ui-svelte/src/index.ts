@@ -48,6 +48,7 @@ export { default as Textarea } from "./components/Textarea.svelte";
 export { default as Card } from "./components/Card.svelte";
 export { default as Badge } from "./components/Badge.svelte";
 export { default as Skeleton } from "./components/Skeleton.svelte";
+export { default as Spinner } from "./components/Spinner.svelte";
 export { default as Progress } from "./components/Progress.svelte";
 export { default as Avatar } from "./components/Avatar.svelte";
 export { default as Breadcrumb } from "./components/Breadcrumb.svelte";
