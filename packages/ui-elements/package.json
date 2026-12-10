@@ -1,6 +1,6 @@
 {
   "name": "@nostyle/elements",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Tree-shakeable, accessible Lit Web Components powered by @nostyle/core and ElementInternals.",
   "type": "module",
   "sideEffects": false,

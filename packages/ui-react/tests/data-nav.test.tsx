@@ -96,5 +96,10 @@ describe("@nostyle/react data, navigation & feedback", () => {
     fireEvent.click(screen.getByRole("button", { name: "Project" }));
     const cells = screen.getAllByRole("cell");
     expect(cells[1]?.textContent).toBe("Alpha");
+
+    const progress = screen.getByRole("progressbar", { name: "Upload" });
+    expect(progress.tagName).toBe("PROGRESS");
+    expect(progress.getAttribute("max")).toBe("100");
+    expect(progress.getAttribute("value")).toBe("50");
   });
 });

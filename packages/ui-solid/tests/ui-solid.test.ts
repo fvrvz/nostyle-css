@@ -1,9 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
 import { createRoot } from "solid-js";
+import { render } from "solid-js/web";
 import { Check } from "lucide";
 import { createSwitchController } from "@nostyle/core/machines/controls";
 import {
   Button,
+  Progress,
   renderSolidIconSvg,
   useCoreSignal
 } from "../src/index.js";
@@ -40,5 +42,16 @@ describe("@nostyle/solid", () => {
   it("renders accessible Lucide SVG string", () => {
     const svg = renderSolidIconSvg(Check, { ariaLabel: "Verified" });
     expect(svg).toContain('aria-label="Verified"');
+  });
+
+  it("renders Progress with a native progress element", () => {
+    const host = document.createElement("div");
+    const dispose = render(() => Progress({ value: 40, max: 80, label: "Upload" }), host);
+    const progress = host.querySelector("progress");
+
+    expect(progress?.getAttribute("aria-label")).toBe("Upload");
+    expect(progress?.getAttribute("max")).toBe("80");
+    expect(progress?.getAttribute("value")).toBe("40");
+    dispose();
   });
 });

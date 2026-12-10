@@ -1,6 +1,6 @@
 {
   "name": "@nostyle/svelte",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Tree-shakeable, accessible Svelte actions & reactive store adapters powered by @nostyle/core and @fayso/nostyle-css.",
   "type": "module",
   "sideEffects": false,
