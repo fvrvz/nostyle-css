@@ -95,51 +95,126 @@ const landingCodeTabs = [
         <div
           class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-surface-alt border text-xs font-semibold text-primary uppercase tracking-wide"
         >
-          <Zap :size="13" /> v2.1 — CSS + Multi-Framework UIKit
+          <Zap :size="13" /> CSS v2.1.0 &amp; UIKit v0.1.0 (Latest)
         </div>
         <h1
           class="hero-title text-[clamp(2rem,6vw,3rem)] font-bold tracking-tight m-0"
         >
-          Clean CSS.<br />Zero Bloat.
+          One Design System.<br />Zero Framework Lock-In.
         </h1>
         <p class="text-lg text-muted max-w-2xl m-0 md:text-center">
-          A lightweight, utility-first CSS framework with no JavaScript. Use it
-          like Tailwind — ship it lean. Built for developers who want clean
-          defaults without the bloat.
+          <strong>NoStyle CSS</strong> gives you lean, utility-first CSS (~9 KB gzip) with zero runtime.
+          <strong>NoStyle UIKit</strong> pairs it with native, accessible components for React 19+, Vue 3.5+, Svelte 5, SolidJS, Angular 22+, and Web Components.
         </p>
         <div class="flex items-center gap-3 mt-2 sm:flex-col sm:w-full">
           <NuxtLink
-            to="/docs/installation"
+            to="/docs/css/installation"
             class="btn btn-primary inline-flex items-center gap-2 px-6 py-3 text-base"
           >
-            Get Started <ArrowRight :size="16" />
+            Explore CSS Docs <ArrowRight :size="16" />
           </NuxtLink>
-          <a
-            href="https://github.com/fvrvz/nostyle-css"
-            target="_blank"
-            rel="noreferrer"
-            class="btn btn-secondary inline-flex items-center gap-2 px-6 py-3 text-base"
+          <NuxtLink
+            to="/docs/uikit/overview"
+            class="btn btn-outline inline-flex items-center gap-2 px-6 py-3 text-base"
           >
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              aria-hidden="true"
-            >
-              <path
-                d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"
-              />
-            </svg>
-            GitHub
-          </a>
+            Explore UIKit Docs <ArrowRight :size="16" />
+          </NuxtLink>
         </div>
 
-        <!-- Install snippet -->
-        <div
-          class="install-snippet card rounded-lg px-6 py-3 mt-4 inline-flex items-center gap-3 text-sm"
-        >
-          <code class="text-primary">npm install @fayso/nostyle-css</code>
+        <!-- Dual Product Entry Cards -->
+        <div class="grid grid-cols-2 gap-4 md:grid-cols-1 w-full max-w-4xl mt-4 text-left">
+          <NuxtLink to="/docs/css/installation" class="card ns-card flex flex-col gap-2" style="text-decoration: none; color: inherit;">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-base">@fayso/nostyle-css</span>
+              <span class="badge badge-primary">v2.1.0</span>
+            </div>
+            <p class="text-sm text-muted m-0">
+              Pure CSS tokens, layout utilities, dark mode, and component primitives with zero JavaScript required.
+            </p>
+          </NuxtLink>
+          <NuxtLink to="/docs/uikit/overview" class="card ns-card flex flex-col gap-2" style="text-decoration: none; color: inherit;">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-base">@nostyle/* UIKit</span>
+              <span class="badge badge-success">v0.1.0</span>
+            </div>
+            <p class="text-sm text-muted m-0">
+              33 native components per framework (React, Vue, Svelte, Solid, Angular, Lit) + Theme, Dialog, Toast &amp; Icon services.
+            </p>
+          </NuxtLink>
+        </div>
+      </div>
+    </section>
+
+    <ClientLogoMarquee />
+
+    <!-- Problem vs Solution + Comparison -->
+    <section class="py-16 md:p-4">
+      <div class="container">
+        <h2 class="text-2xl font-bold text-center mb-3 tracking-tight">
+          Why Teams Switch to NoStyle
+        </h2>
+        <p class="text-center text-muted mb-10 text-sm max-w-2xl mx-auto">
+          Stop rewriting UI kits every time a project picks a different frontend framework.
+        </p>
+
+        <div class="grid grid-cols-2 gap-6 md:grid-cols-1 mb-10">
+          <div class="card ns-card flex flex-col gap-3">
+            <span class="badge badge-danger" style="width: fit-content;">Without NoStyle / Existing Tools</span>
+            <h3 class="text-base font-semibold m-0">Framework Lock-In &amp; Heavy Tooling</h3>
+            <ul class="text-sm text-muted m-0 pl-5 flex flex-col gap-2">
+              <li>UI libraries locked to React or Vue force full rewrites across micro-frontends.</li>
+              <li>Unstyled headless primitives still require wiring focus traps, portals, animations, and CSS manually.</li>
+              <li>Heavy CSS-in-JS runtimes and build pipelines slow down page loads.</li>
+            </ul>
+          </div>
+          <div class="card ns-card flex flex-col gap-3">
+            <span class="badge badge-success" style="width: fit-content;">With NoStyle CSS + UIKit</span>
+            <h3 class="text-base font-semibold m-0">One Visual Language, Native Everywhere</h3>
+            <ul class="text-sm text-muted m-0 pl-5 flex flex-col gap-2">
+              <li>Identical CSS tokens &amp; spacing across React, Vue, Svelte, Solid, Angular, and Web Components.</li>
+              <li>Native idioms in every package: Vue SFCs, Svelte 5 runes, Angular signals, Solid JSX, Lit elements.</li>
+              <li>Built-in ThemeService, IconRegistry (Lucide + custom packs), and native debounce/throttle helpers.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="ns-table-wrap">
+          <table class="ns-table">
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th>NoStyle CSS + UIKit</th>
+                <th>Tailwind + shadcn/ui</th>
+                <th>Bootstrap / MUI</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Multi-framework native components</td>
+                <td><span class="badge badge-success">6 Frameworks + WC</span></td>
+                <td>Community ports</td>
+                <td>Single-framework</td>
+              </tr>
+              <tr>
+                <td>Zero-JS CSS-only mode</td>
+                <td><span class="badge badge-success">~9 KB gzip</span></td>
+                <td>Requires build step</td>
+                <td>Heavy / JS runtime</td>
+              </tr>
+              <tr>
+                <td>Built-in Dialog, Drawer, Toast &amp; Theme services</td>
+                <td><span class="badge badge-success">Included</span></td>
+                <td>Manual wiring</td>
+                <td>Partial</td>
+              </tr>
+              <tr>
+                <td>External Icon Pack &amp; Debounce/Throttle helpers</td>
+                <td><span class="badge badge-success">Included</span></td>
+                <td>DIY</td>
+                <td>DIY</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
@@ -218,6 +293,29 @@ const landingCodeTabs = [
             something lightweight that just works.
           </p>
           <div class="cluster gap-3">
+            <a
+              href="https://www.byfaraaz.com"
+              target="_blank"
+              rel="noreferrer"
+              class="btn btn-primary inline-flex items-center gap-2 text-sm"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                <path d="M2 12h20" />
+              </svg>
+              www.byfaraaz.com
+            </a>
             <a
               href="https://github.com/fvrvz"
               target="_blank"
@@ -335,6 +433,43 @@ const landingCodeTabs = [
 }
 .install-snippet code {
   font-family: var(--ns-font-mono);
+}
+
+/* Consistent spacing and border-radius across landing sections */
+.py-16 {
+  padding-block: 4rem;
+}
+.mb-3 {
+  margin-bottom: 0.75rem;
+}
+.mb-4 {
+  margin-bottom: 1rem;
+}
+.mb-8 {
+  margin-bottom: 2rem;
+}
+.mb-10 {
+  margin-bottom: 2.5rem;
+}
+.mb-12 {
+  margin-bottom: 3rem;
+}
+.pl-5 {
+  padding-left: 1.25rem;
+}
+.space-y-2 > :not(:first-child) {
+  margin-top: 0.5rem;
+}
+.grid {
+  gap: 1.5rem;
+}
+.card,
+.ns-table-wrap {
+  border-radius: var(--ns-radius-lg);
+}
+.ns-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--ns-border);
 }
 
 /* Feature cards */

@@ -1,5 +1,6 @@
 import type { JSX } from "solid-js";
 import { createDataTableController } from "@nostyle/core/machines/datatable";
+import { useDebouncedFn } from "../timing.js";
 import { useCoreSignal } from "../services.js";
 import { Table } from "./table.js";
 
@@ -15,11 +16,7 @@ export function DataTable(props: {
 }): JSX.Element {
   const ctrl = createDataTableController({ rows: props.rows });
   const state = useCoreSignal(ctrl);
-  let searchTimer: ReturnType<typeof setTimeout> | undefined;
-  const onSearchInput = (val: string) => {
-    clearTimeout(searchTimer);
-    searchTimer = setTimeout(() => ctrl.setQuery(val), 250);
-  };
+  const onSearchInput = useDebouncedFn((val: string) => ctrl.setQuery(val), 250);
   const pageRows = () => {
     void state();
     return ctrl.getProcessedRows().pageRows;

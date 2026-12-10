@@ -20,6 +20,8 @@ import {
   XCircle,
 } from "@lucide/vue";
 import {
+  Accordion,
+  Alert,
   Button,
   Dialog,
   Input,
@@ -28,6 +30,7 @@ import {
   Slider,
   Switch,
   Tabs,
+  useDebouncedRef,
 } from "@nostyle/vue";
 import { detectLang, getFileIcon, highlightCode } from "~/composables/useShiki";
 import {
@@ -59,8 +62,8 @@ const size = ref<"sm" | "md" | "lg">("md");
 const disabled = ref(false);
 const loading = ref(false);
 const label = ref("Deploy Workspace");
-const placeholder = ref("fayso-production");
-const hint = ref("Bound live via @nostyle/core");
+const placeholder = ref("acme-production");
+const hint = ref("Used in your deployment URL and CLI config.");
 const switchChecked = ref(true);
 const sliderValue = ref(65);
 const selectedValue = ref("react");
@@ -94,6 +97,14 @@ const localeOptions = [
   { value: "de-DE", label: "de-DE (DD.MM.YYYY)" },
   { value: "ja-JP", label: "ja-JP (YYYY/MM/DD)" },
 ];
+const hourOptions = Array.from({ length: 24 }, (_, h) => {
+  const v = String(h).padStart(2, "0");
+  return { value: v, label: v };
+});
+const minuteOptions = [0, 15, 30, 45].map((m) => {
+  const v = String(m).padStart(2, "0");
+  return { value: v, label: v };
+});
 
 const monthNames = [
   "January", "February", "March", "April", "May", "June",
@@ -163,22 +174,14 @@ function isSelectedDay(day: number | null): boolean {
   );
 }
 
-// DataTable filtering (250ms debounced), popover column filter, sorting & accordion row expansion
+// DataTable filtering (250ms debounced via useDebouncedRef), popover column filter, sorting & accordion row expansion
 const tableSearch = ref("");
-const debouncedSearch = ref("");
+const debouncedSearch = useDebouncedRef(tableSearch, 250);
 const filterPopoverOpen = ref(false);
 const runtimeFilter = ref("all");
 const sortKey = ref<"pkg" | "version" | "size">("pkg");
 const sortDir = ref<"asc" | "desc">("asc");
 const expandedRow = ref<string | null>(null);
-
-let searchTimer: ReturnType<typeof setTimeout> | undefined;
-watch(tableSearch, (val) => {
-  clearTimeout(searchTimer);
-  searchTimer = setTimeout(() => {
-    debouncedSearch.value = val;
-  }, 250);
-});
 
 const tableRows = [
   { pkg: "@fayso/nostyle-css", runtime: "CSS", version: "2.1.0", sizeKb: 7.1, status: "Stable" },
@@ -294,15 +297,15 @@ const selectOptions = [
 ];
 
 const tabItems = [
-  { value: "overview", label: "Overview", content: "Framework-agnostic headless state machine from @nostyle/core." },
-  { value: "tokens", label: "Tokens", content: "Uses CSS @layer and color-mix() for zero-specificity styling." },
-  { value: "a11y", label: "Accessibility", content: "Roving tabindex, keyboard navigation, and WCAG 2.1 AA contrast." },
+  { value: "overview", label: "Overview", content: "Monitor cluster health, active deployments, and regional traffic across your workspace." },
+  { value: "billing", label: "Billing", content: "Manage your current plan, payment methods, and monthly usage invoices." },
+  { value: "team", label: "Team", content: "Invite collaborators, assign workspace roles, and review recent sign-ins." },
 ];
 
 const accordionItems = [
-  { value: "item-1", title: "Tree-shakeable subpath exports", content: "Import only the components you ship from @nostyle/* packages." },
-  { value: "item-2", title: "Strict TypeScript contracts", content: "Every component and state machine includes complete .d.ts definitions." },
-  { value: "item-3", title: "Native Web Standards", content: "Built on <dialog>, [popover], <details>, and CSS light-dark()." },
+  { value: "item-1", title: "How does team billing work?", content: "You are billed monthly per active seat. Changes to team size are prorated automatically.", open: true },
+  { value: "item-2", title: "Can I export my workspace data?", content: "Yes — export your projects, audit logs, and invoices anytime in JSON or CSV format." },
+  { value: "item-3", title: "How do I configure SAML SSO?", content: "Upload your identity provider metadata XML under Workspace Settings → Security to enable SSO." },
 ];
 
 const commandQuery = ref("");
@@ -512,7 +515,7 @@ async function copyCode() {
                   <header class="ns-drawer-header">
                     <div>
                       <h3 class="m-0 text-base font-semibold">Workspace Inspector</h3>
-                      <p class="m-0 mt-0.5 text-xs text-muted">Side: {{ drawerSide }} · Custom header &amp; footer slots</p>
+                      <p class="m-0 mt-0.5 text-xs text-muted">Environment settings · {{ drawerSide }} panel</p>
                     </div>
                     <button
                       type="button"
@@ -525,7 +528,7 @@ async function copyCode() {
                   </header>
                   <div class="ns-drawer-body">
                     <p class="text-sm text-muted m-0">
-                      Drawers slide smoothly from any of the 4 viewport edges (<code>left</code>, <code>right</code>, <code>top</code>, <code>bottom</code>) and support <code>DrawerService</code> programmatic triggers.
+                      Configure environment variables, deployment regions, and preview settings for your workspace.
                     </p>
                     <Input v-model="placeholder" label="Environment Slug" />
                     <Switch v-model="switchChecked" label="Auto-deploy previews" />
@@ -558,9 +561,9 @@ async function copyCode() {
                 role="dialog"
                 aria-label="Token inspector"
               >
-                <div class="font-semibold text-sm mb-1">Anchored Popover</div>
+                <div class="font-semibold text-sm mb-1">Quick Preferences</div>
                 <p class="text-xs text-muted m-0 mb-3">
-                  Floats above the page without shifting surrounding layout. Dismiss with <code>Escape</code> or outside click.
+                  Choose which workspace deployment alerts appear in your activity feed.
                 </p>
                 <div class="flex justify-end">
                   <Button size="sm" variant="primary" @click="popoverOpen = false">Done</Button>
@@ -579,13 +582,12 @@ async function copyCode() {
             @focusin="tooltipVisible = true"
             @focusout="tooltipVisible = false"
           >
-            <button
-              type="button"
-              class="btn btn-outline"
+            <Button
+              variant="outline"
               aria-describedby="ns-demo-tooltip"
             >
-              Hover or Focus Me
-            </button>
+              Export CSV
+            </Button>
             <span
               id="ns-demo-tooltip"
               role="tooltip"
@@ -594,7 +596,7 @@ async function copyCode() {
               :data-arrow="tooltipArrow ? 'true' : 'false'"
               :class="{ 'is-visible': tooltipVisible }"
             >
-              Position: {{ tooltipPosition }}
+              Download filtered report (CSV)
             </span>
           </div>
         </template>
@@ -606,23 +608,10 @@ async function copyCode() {
           </div>
         </template>
 
-        <!-- Accordion (polished UIKit styling) -->
+        <!-- Accordion (UIKit Accordion component) -->
         <template v-else-if="kind === 'accordion'">
-          <div class="ns-accordion w-full max-w-lg">
-            <details
-              v-for="item in accordionItems"
-              :key="item.value"
-              class="ns-accordion-item"
-              :open="item.value === 'item-1'"
-            >
-              <summary class="ns-accordion-trigger">
-                <span>{{ item.title }}</span>
-                <ChevronRight :size="15" class="ns-accordion-chevron" aria-hidden="true" />
-              </summary>
-              <div class="ns-accordion-panel">
-                {{ item.content }}
-              </div>
-            </details>
+          <div class="w-full max-w-lg">
+            <Accordion :items="accordionItems" />
           </div>
         </template>
 
@@ -789,13 +778,21 @@ async function copyCode() {
             <div class="card p-3 flex items-center justify-between gap-2">
               <div class="flex items-center gap-2">
                 <Clock :size="16" class="text-muted" aria-hidden="true" />
-                <select id="ns-tp-hour" v-model.number="selectedHour" class="select py-1 px-2 text-sm" aria-label="Hour">
-                  <option v-for="h in 24" :key="h - 1" :value="h - 1">{{ String(h - 1).padStart(2, "0") }}</option>
-                </select>
+                <div style="width: 4.5rem;">
+                  <Select
+                    :modelValue="String(selectedHour).padStart(2, '0')"
+                    :options="hourOptions"
+                    @update:modelValue="(v: string) => (selectedHour = Number(v))"
+                  />
+                </div>
                 <span>:</span>
-                <select v-model.number="selectedMinute" class="select py-1 px-2 text-sm" aria-label="Minute">
-                  <option v-for="m in [0, 15, 30, 45]" :key="m" :value="m">{{ String(m).padStart(2, "0") }}</option>
-                </select>
+                <div style="width: 4.5rem;">
+                  <Select
+                    :modelValue="String(selectedMinute).padStart(2, '0')"
+                    :options="minuteOptions"
+                    @update:modelValue="(v: string) => (selectedMinute = Number(v))"
+                  />
+                </div>
               </div>
               <span class="text-sm font-semibold text-primary">{{ formattedTime }}</span>
             </div>
@@ -841,17 +838,18 @@ async function copyCode() {
         <!-- Inline Alert with Slots -->
         <template v-else-if="kind === 'alert'">
           <div class="w-full max-w-lg stack">
-            <div class="alert ns-alert-showcase" :data-variant="alertVariant" role="status">
-              <Info v-if="alertVariant === 'info'" :size="18" class="ns-alert-icon" />
-              <CheckCircle2 v-else-if="alertVariant === 'success'" :size="18" class="ns-alert-icon" />
-              <AlertTriangle v-else-if="alertVariant === 'warning'" :size="18" class="ns-alert-icon" />
-              <XCircle v-else :size="18" class="ns-alert-icon" />
-              <div class="ns-alert-body">
-                <div class="font-semibold text-sm">Deployment Status ({{ alertVariant }})</div>
-                <div class="text-xs text-muted">Custom header, body, and action slots supported across all frameworks.</div>
-              </div>
-              <Button size="sm" variant="outline">View Logs</Button>
-            </div>
+            <Alert :variant="alertVariant" :title="`Deployment Status (${alertVariant})`">
+              <template #icon>
+                <Info v-if="alertVariant === 'info'" :size="18" class="ns-alert-icon" />
+                <CheckCircle2 v-else-if="alertVariant === 'success'" :size="18" class="ns-alert-icon" />
+                <AlertTriangle v-else-if="alertVariant === 'warning'" :size="18" class="ns-alert-icon" />
+                <XCircle v-else :size="18" class="ns-alert-icon" />
+              </template>
+              <span class="text-xs text-muted">All production regions are healthy and serving traffic.</span>
+              <template #actions>
+                <Button size="sm" variant="outline">View Logs</Button>
+              </template>
+            </Alert>
           </div>
         </template>
 
@@ -923,7 +921,7 @@ async function copyCode() {
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" class="text-primary">
                 <path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z" />
               </svg>
-              <code>fayso-spark</code> (Custom SVG)
+              <code>brand-spark</code> (Custom SVG)
             </span>
             <span class="card p-3 inline-flex items-center gap-2 text-sm">
               <Sparkles :size="18" /> Lucide Sparkles
@@ -1014,16 +1012,16 @@ async function copyCode() {
         </div>
 
         <div v-if="['date-picker', 'time-picker', 'datetime-picker'].includes(kind)" class="flex flex-wrap items-center gap-3">
-          <label class="inline-flex items-center gap-2">
+          <div class="inline-flex items-center gap-2">
             <span class="text-muted font-medium">Region:</span>
-            <select v-model="activeLocale" class="select py-1 px-2 text-xs">
-              <option v-for="loc in localeOptions" :key="loc.value" :value="loc.value">{{ loc.label }}</option>
-            </select>
-          </label>
+            <div style="min-width: 11.5rem;">
+              <Select v-model="activeLocale" :options="localeOptions" />
+            </div>
+          </div>
           <div v-if="kind !== 'date-picker'" class="flex items-center gap-1.5">
             <span class="text-muted font-medium">Clock:</span>
-            <button type="button" class="btn btn-sm" :class="hourCycle === '12' ? 'btn-primary' : 'btn-outline'" @click="hourCycle = '12'">12h</button>
-            <button type="button" class="btn btn-sm" :class="hourCycle === '24' ? 'btn-primary' : 'btn-outline'" @click="hourCycle = '24'">24h</button>
+            <Button size="sm" :variant="hourCycle === '12' ? 'primary' : 'outline'" @click="hourCycle = '12'">12h</Button>
+            <Button size="sm" :variant="hourCycle === '24' ? 'primary' : 'outline'" @click="hourCycle = '24'">24h</Button>
           </div>
         </div>
 

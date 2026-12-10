@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, watch } from "vue";
 import {
+  Alert,
   Button,
   Dialog,
   Input,
@@ -10,10 +11,10 @@ import {
   Tabs
 } from "@nostyle/vue";
 
-const workspaceName = ref("fayso-app");
+const workspaceName = ref("acme-cloud");
 const notifications = ref(true);
 const framework = ref("react");
-const activeTab = ref("preview");
+const activeTab = ref("general");
 const dialogOpen = ref(false);
 const page = ref(2);
 const accentHex = ref("#2563eb");
@@ -35,19 +36,19 @@ const frameworkOptions = [
 
 const tabItems = [
   {
-    value: "preview",
-    label: "Live UIKit",
-    content: "All controls below are rendered with @nostyle/vue + @fayso/nostyle-css."
+    value: "general",
+    label: "General",
+    content: "Configure your workspace slug, default deployment target, and environment settings."
   },
   {
-    value: "tokens",
-    label: "color-mix() Tokens",
-    content: "Changing --ns-primary dynamically updates hover, soft, border, and focus ring tokens."
+    value: "notifications",
+    label: "Notifications",
+    content: "Manage Slack, webhook, and email alerts for production deployments and build events."
   },
   {
-    value: "a11y",
-    label: "Web Standards",
-    content: "Native <dialog> top-layer, roving tabindex, explicit for/id labels, and 44px touch targets."
+    value: "access",
+    label: "Access",
+    content: "Control team member permissions, SSO enforcement, and API token expiration policies."
   }
 ];
 
@@ -68,16 +69,15 @@ watch(accentHex, (hex) => {
         </p>
       </div>
       <div class="cluster" role="group" aria-label="Accent color presets">
-        <button
+        <Button
           v-for="preset in accentPresets"
           :key="preset.hex"
-          type="button"
-          class="btn btn-sm"
-          :class="accentHex === preset.hex ? 'btn-primary' : 'btn-outline'"
+          size="sm"
+          :variant="accentHex === preset.hex ? 'primary' : 'outline'"
           @click="accentHex = preset.hex"
         >
           {{ preset.name }}
-        </button>
+        </Button>
       </div>
     </div>
 
@@ -92,7 +92,7 @@ watch(accentHex, (hex) => {
         <Input
           v-model="workspaceName"
           label="Workspace Slug"
-          hint="Live bound via @nostyle/vue"
+          hint="Lowercase letters, numbers, and hyphens only."
           required
         />
         <Select
@@ -104,22 +104,20 @@ watch(accentHex, (hex) => {
       </div>
 
       <div class="stack justify-between">
-        <div class="alert" data-variant="info">
-          <div class="stack stack-sm">
-            <div class="font-semibold text-sm">
-              Selected: {{ framework }} · {{ workspaceName || "untitled" }}
-            </div>
-            <div class="text-sm text-muted">
-              Notifications: {{ notifications ? "Enabled" : "Muted" }}
-            </div>
-          </div>
-        </div>
+        <Alert
+          variant="info"
+          :title="`Selected: ${framework} · ${workspaceName || 'untitled'}`"
+        >
+          <span class="text-sm text-muted">
+            Notifications: {{ notifications ? "Enabled" : "Muted" }}
+          </span>
+        </Alert>
 
         <div class="cluster">
           <Button variant="primary" @click="dialogOpen = true">
-            Open Native &lt;dialog&gt;
+            Deploy Release
           </Button>
-          <NuxtLink to="/docs/uikit-overview" class="btn btn-outline">
+          <NuxtLink to="/docs/uikit/overview" class="btn btn-outline">
             Explore UIKit Docs
           </NuxtLink>
         </div>
@@ -128,13 +126,15 @@ watch(accentHex, (hex) => {
       </div>
     </div>
 
-    <Dialog v-model:open="dialogOpen" title="Native Top-Layer Dialog">
+    <Dialog v-model:open="dialogOpen" title="Deploy Production Release">
       <p class="text-sm text-muted mb-4">
-        Opened with <code>showModal()</code>, <code>closedby="any"</code>, and
-        <code>@starting-style</code> transitions from <code>@fayso/nostyle-css</code>.
+        Publish the current workspace configuration for
+        <strong>{{ workspaceName || "acme-cloud" }}</strong> to all active regions?
+        You can roll back to a previous release at any time.
       </p>
       <div class="cluster justify-end">
-        <Button variant="secondary" @click="dialogOpen = false">Close</Button>
+        <Button variant="outline" @click="dialogOpen = false">Cancel</Button>
+        <Button variant="primary" @click="dialogOpen = false">Confirm Deploy</Button>
       </div>
     </Dialog>
   </div>

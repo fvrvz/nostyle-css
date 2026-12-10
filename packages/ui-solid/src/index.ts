@@ -18,6 +18,8 @@ export * from "@nostyle/core/machines/tabs";
 export * from "@nostyle/core/machines/timepicker";
 export * from "@nostyle/core/machines/toast";
 export * from "@nostyle/core/machines/tooltip";
+export * from "@nostyle/core/timing";
+export * from "./timing.js";
 export * from "./services.js";
 export * from "./helpers.js";
 export * from "./components.js";

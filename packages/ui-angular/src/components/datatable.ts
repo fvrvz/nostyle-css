@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, signal, type InputSignal } from "@angular/core";
+import { debouncedSignal } from "../timing.js";
 
 export interface AngularDataTableColumn {
   key: string;
@@ -36,17 +37,14 @@ export class DataTable {
   readonly columns: InputSignal<AngularDataTableColumn[]> = input.required<AngularDataTableColumn[]>();
   readonly rows: InputSignal<Array<Record<string, unknown>>> = input.required<Array<Record<string, unknown>>>();
   readonly search = signal("");
+  readonly debouncedSearch = debouncedSignal(this.search, 250);
   readonly filteredRows = computed(() => {
-    const q = this.search().trim().toLowerCase();
+    const q = this.debouncedSearch().trim().toLowerCase();
     if (!q) return this.rows();
     return this.rows().filter((r) => Object.values(r).some((v) => String(v ?? "").toLowerCase().includes(q)));
   });
 
-  private searchTimer: ReturnType<typeof setTimeout> | undefined;
-
   onSearch(e: Event): void {
-    const val = (e.target as HTMLInputElement).value;
-    clearTimeout(this.searchTimer);
-    this.searchTimer = setTimeout(() => this.search.set(val), 250);
+    this.search.set((e.target as HTMLInputElement).value);
   }
 }

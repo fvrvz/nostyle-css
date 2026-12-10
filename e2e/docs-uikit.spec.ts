@@ -6,12 +6,53 @@ test.describe("NoStyle CSS & UIKit Docs E2E + Accessibility", () => {
     page
   }) => {
     await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Clean CSS");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(
+      "One Design System"
+    );
+
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    const marquee = page.getByRole("region", { name: "Client logos" });
+    const track = page.locator(".client-marquee__track");
+    const profilease = marquee.locator(".client-brand").first();
+    const profileaseLogo = profilease.getByRole("img", { name: "Profilease" });
+    await expect(
+      page.getByRole("heading", {
+        name: "Trusted Across Production Apps & SaaS Workspaces"
+      })
+    ).toBeVisible();
+    await marquee.click({ position: { x: 1, y: 1 } });
+    await expect(marquee).toBeFocused();
+    await expect(page.locator(".client-marquee-shell")).toHaveCSS(
+      "outline-style",
+      "none"
+    );
+    await page.keyboard.press("Tab");
+    await expect(profilease).toBeFocused();
+    await expect(profilease).toHaveCSS("outline-style", "solid");
+    await page.getByRole("button", { name: /Switch to/ }).focus();
+    await expect(track).toHaveCSS("animation-name", /client-brand-marquee/);
+    await expect(profileaseLogo).toHaveCSS("filter", /grayscale\(1\)/);
+    await marquee.hover();
+    await expect(track).toHaveCSS("animation-play-state", "paused");
+    await profilease.hover();
+    await expect(profilease).toHaveCSS("color", "rgb(67, 56, 202)");
+    await expect(profileaseLogo).toHaveCSS("filter", "grayscale(0)");
+    await page.mouse.move(0, 0);
+    await expect(track).toHaveCSS("animation-play-state", "running");
+
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect(track).toHaveCSS("animation-name", "none");
+    await expect(
+      page.locator(".client-marquee__group--clone")
+    ).toBeHidden();
+    await page.emulateMedia({ reducedMotion: "no-preference" });
 
     // Tabs interaction
-    await page.getByRole("tab", { name: "color-mix() Tokens" }).click();
+    await page.getByRole("tab", { name: "Notifications" }).click();
     await expect(
-      page.getByText("Changing --ns-primary dynamically updates hover")
+      page.getByText(
+        "Manage Slack, webhook, and email alerts for production deployments and build events."
+      )
     ).toBeVisible();
 
     // Dynamic color-mix() preset switching
@@ -38,10 +79,10 @@ test.describe("NoStyle CSS & UIKit Docs E2E + Accessibility", () => {
     );
 
     // Native <dialog> open & close
-    await page.getByRole("button", { name: /Open Native/i }).click();
+    await page.getByRole("button", { name: "Deploy Release" }).click();
     const dialog = page.locator("dialog[open]");
     await expect(dialog).toBeVisible();
-    await page.getByRole("button", { name: "Close", exact: true }).click();
+    await page.getByRole("button", { name: "Close dialog" }).click();
     await expect(dialog).toBeHidden();
 
     // axe-core WCAG 2.0/2.1 AA audit
@@ -67,10 +108,18 @@ test.describe("NoStyle CSS & UIKit Docs E2E + Accessibility", () => {
 
   test("UIKit docs SPA navigation & axe-core WCAG AA", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("link", { name: "Explore UIKit Docs" }).click();
+    await page.getByRole("tab", { name: "Notifications" }).click();
+    await expect(
+      page.getByRole("tab", { name: "Notifications" })
+    ).toHaveAttribute("aria-selected", "true");
+    await page
+      .getByRole("link", { name: "Explore UIKit Docs", exact: true })
+      .first()
+      .click();
     await expect(page.getByRole("heading", { level: 1 })).toContainText(
       "NoStyle UIKit"
     );
+    await expect(page.locator(".docs-main")).toHaveCSS("opacity", "1");
 
     const results = await new AxeBuilder({ page })
       .exclude(".shiki")

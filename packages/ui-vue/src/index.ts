@@ -19,6 +19,8 @@ export * from "@nostyle/core/machines/timepicker";
 export * from "@nostyle/core/machines/toast";
 export * from "@nostyle/core/machines/tooltip";
 export * from "@nostyle/core/services";
+export * from "@nostyle/core/timing";
+export * from "./composables/timing.js";
 export * from "./services.js";
 export * from "./types.js";
 
