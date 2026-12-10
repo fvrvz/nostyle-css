@@ -23,6 +23,10 @@
       "types": "./dist/theme/index.d.ts",
       "import": "./dist/theme/index.js"
     },
+    "./timing": {
+      "types": "./dist/timing/index.d.ts",
+      "import": "./dist/timing/index.js"
+    },
     "./machines/dialog": {
       "types": "./dist/machines/dialog.d.ts",
       "import": "./dist/machines/dialog.js"

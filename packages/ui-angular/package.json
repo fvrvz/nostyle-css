@@ -37,7 +37,7 @@
     "lucide": "^0.511.0"
   },
   "peerDependencies": {
-    "@angular/core": ">=17.0.0",
+    "@angular/core": ">=22.0.0",
     "@fayso/nostyle-css": ">=2.0.0"
   },
   "publishConfig": {
@@ -52,7 +52,7 @@
     "happy-dom": "^21.0.4",
     "ng-packagr": "^22.3.0",
     "tsup": "^9.0.0",
-    "typescript": "^7.0.2",
+    "typescript": "~6.0.0",
     "vitest": "^5.1.2"
   },
   "repository": {

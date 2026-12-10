@@ -76,7 +76,7 @@ export function buildShowcaseSnippet(p: SnippetParams): string {
       alert: `<ns-alert variant="info" heading="Deployment Ready">\n  <span slot="actions"><ns-button size="sm">View Logs</ns-button></span>\n  All edge regions synced.\n</ns-alert>`,
       toast: `<ns-toast-region></ns-toast-region>`,
       theme: `<ns-button onclick="document.documentElement.dataset.theme = 'dark'">Toggle Theme</ns-button>`,
-      icons: `<ns-icon name="fayso-spark" size="20"></ns-icon>`,
+      icons: `<ns-icon name="brand-spark" size="20"></ns-icon>`,
     };
     return cdn + tagMap[kind];
   }

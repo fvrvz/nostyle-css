@@ -36,12 +36,13 @@ export function createDataTableController<T>(
   options: DataTableOptions<T>
 ): DataTableController<T> {
   let allRows = options.rows;
+  const pageSize = Math.max(1, Math.floor(options.pageSize ?? 10));
   const store = createStore<DataTableState>({
     query: "",
     sortKey: null,
     sortDir: "none",
     page: 1,
-    pageSize: options.pageSize ?? 10
+    pageSize
   });
 
   const setQuery = (query: string) => {

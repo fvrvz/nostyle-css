@@ -24,12 +24,43 @@ Import only what you need — every module is side-effect-free and built with st
 | Subpath | Contents |
 | --- | --- |
 | `@nostyle/core` | Full barrel export |
-| `@nostyle/core/theme` | `ThemeService`, `createThemeService`, accent presets |
-| `@nostyle/core/icons` | `IconRegistry`, `registerIcons`, `resolveIcon` |
+| `@nostyle/core/theme` | `createThemeService`, `THEME_PRESETS`, theme types |
+| `@nostyle/core/icons` | `createIconRegistry`, `registerIcon`, `registerIcons`, `registerIconPack`, `iconNodeToSvg` |
 | `@nostyle/core/a11y` | `createId`, `focusFirst`, `trapFocus`, `rovingIndex` |
-| `@nostyle/core/overlays` | `createDialog`, `createPopover`, `createDrawer`, `createDropdownMenu` |
-| `@nostyle/core/controls` | `createSwitch`, `createSelect`, `createTabs`, `createAccordion` |
-| `@nostyle/core/data` | `createDataTable`, `createPagination`, `createDatePicker`, `createCommand`, `createToastManager` |
+| `@nostyle/core/timing` | `debounce`, `throttle`, `DebouncedFn`, `ThrottledFn` |
+| `@nostyle/core/services` | Dialog, drawer, confirm, alert, and toast services |
+| `@nostyle/core/machines/dialog` | Dialog state machine |
+| `@nostyle/core/machines/popover` | Popover state machine |
+| `@nostyle/core/machines/tabs` | Tabs state machine |
+| `@nostyle/core/machines/accordion` | Accordion state machine |
+| `@nostyle/core/machines/select` | Select state machine |
+| `@nostyle/core/machines/controls` | Switch and other form-control state machines |
+| `@nostyle/core/machines/toast` | Toast state machine |
+| `@nostyle/core/machines/command` | Command palette state machine |
+| `@nostyle/core/machines/pagination` | Pagination state machine |
+| `@nostyle/core/machines/drawer` | Drawer state machine |
+| `@nostyle/core/machines/menu` | Menu state machine |
+| `@nostyle/core/machines/datepicker` | Date picker state machine |
+| `@nostyle/core/machines/timepicker` | Time picker state machine |
+| `@nostyle/core/machines/datetimepicker` | Date-time picker state machine |
+| `@nostyle/core/machines/datatable` | Data table state machine |
+| `@nostyle/core/machines/slider` | Slider state machine |
+| `@nostyle/core/machines/tooltip` | Tooltip state machine |
+
+## Timing
+
+`debounce` delays a callback until calls stop for the configured interval. `throttle` limits calls to at most one per interval and runs the latest queued call at the end of the interval. Both default to 250 ms.
+
+```ts
+import { debounce, throttle } from "@nostyle/core/timing";
+
+const search = debounce((query: string) => fetchResults(query), 300);
+search("no");
+search.cancel();
+search.flush(); // Invoke the latest pending call immediately.
+
+const onScroll = throttle(() => updatePosition(), 100);
+```
 
 ## ThemeService
 
@@ -39,20 +70,20 @@ import { createThemeService } from "@nostyle/core/theme";
 const theme = createThemeService({
   storageKey: "ns-theme",
   defaultMode: "system",
-  defaultAccent: "#2563eb",
 });
 
 theme.setMode("dark");       // "light" | "dark" | "system"
-theme.setAccent("#7c3aed");  // updates --ns-primary & color-mix() tokens
-theme.subscribe((state) => console.log(state.resolvedMode, state.accent));
+theme.setPrimaryColor("#7c3aed"); // updates --ns-primary
+theme.subscribe((state) => console.log(state.resolvedMode, state.primary));
 ```
 
 ## IconRegistry
 
 ```ts
-import { IconRegistry } from "@nostyle/core/icons";
+import { createIconRegistry } from "@nostyle/core/icons";
 
-IconRegistry.register("brand-spark", '<svg viewBox="0 0 24 24">...</svg>');
+const icons = createIconRegistry();
+icons.register("brand-spark", '<svg viewBox="0 0 24 24">...</svg>');
 ```
 
 ## License

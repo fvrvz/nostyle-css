@@ -1,6 +1,7 @@
-import { useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import { ArrowUpDown } from "lucide";
 import { createDataTableController } from "@nostyle/core/machines/datatable";
+import { useDebouncedCallback } from "../hooks/timing.js";
 import { Icon } from "./Icon.js";
 import { Pagination } from "./Pagination.js";
 
@@ -57,7 +58,7 @@ export function DataTable<T>({
   );
 
   const [searchValue, setSearchValue] = useState("");
-  const debounceRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const debouncedQuery = useDebouncedCallback((val: string) => controller.setQuery(val), 250);
   const { pageRows, totalPages } = controller.getProcessedRows();
 
   return (
@@ -73,8 +74,7 @@ export function DataTable<T>({
             onChange={(e) => {
               const val = e.target.value;
               setSearchValue(val);
-              clearTimeout(debounceRef.current);
-              debounceRef.current = setTimeout(() => controller.setQuery(val), 250);
+              debouncedQuery(val);
             }}
           />
         </div>

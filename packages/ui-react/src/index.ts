@@ -21,6 +21,8 @@ export * from "@nostyle/core/machines/tooltip";
 export * from "@nostyle/core/services";
 export { THEME_PRESETS, createThemeService, type ThemeMode, type ThemePreset, type ThemeService, type ThemeServiceOptions, type ThemeState } from "@nostyle/core/theme";
 
+export * from "@nostyle/core/timing";
+export * from "./hooks/timing.js";
 export * from "./components/Icon.js";
 export * from "./components/Button.js";
 export * from "./components/Input.js";

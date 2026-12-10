@@ -4,7 +4,7 @@ import {
   type ConfirmService as CoreConfirmService,
 } from "@nostyle/core/services";
 
-@Service({ autoProvided: true })
+@Service()
 export class ConfirmService {
   readonly store: CoreConfirmService = createConfirmService();
   ask = this.store.ask;

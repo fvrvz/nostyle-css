@@ -25,7 +25,9 @@ if (!page.value) {
 useHead({ title: page.value?.title });
 
 const previews = computed(() => page.value?.previews || []);
-const isInstallPage = computed(() => page.value?.title === "Installation");
+const isInstallPage = computed(() => route.path === "/docs/css/installation");
+const isCssDocs = computed(() => route.path.startsWith("/docs/css"));
+const showVersionNotice = ref(true);
 
 /* ── Install page data ── */
 const pkgManagerTabs = [
@@ -171,6 +173,24 @@ module.exports = {
 
 <template>
   <article v-if="page" class="docs-article prose">
+    <div
+      v-if="showVersionNotice"
+      class="alert"
+      data-variant="info"
+      role="status"
+      style="margin-block-end: 1.5rem; align-items: center; justify-content: space-between;"
+    >
+      <div class="ns-alert-body">
+        <span class="text-xs font-semibold">
+          {{ isCssDocs ? "@fayso/nostyle-css v2.1.0 (Latest)" : "@nostyle/* UIKit v0.1.0 (Latest)" }}
+        </span>
+        <span class="text-xs text-muted">
+          {{ isCssDocs ? "Viewing standalone CSS utilities & tokens docs." : "Viewing multi-framework UIKit docs (React 19+, Vue 3.5+, Svelte 5, Solid, Angular 22+, Web Components)." }}
+        </span>
+      </div>
+      <button type="button" class="ns-icon-btn" aria-label="Dismiss version notice" @click="showVersionNotice = false">×</button>
+    </div>
+
     <ContentRenderer :value="page" />
 
     <!-- ── Installation guide sections ── -->

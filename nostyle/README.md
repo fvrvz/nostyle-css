@@ -2,15 +2,14 @@
 
 # NoStyle CSS
 
-**A lightweight, utility-first CSS framework with zero JavaScript.**
+**A lightweight, `@layer`-isolated CSS framework with no JavaScript runtime.**
 
-Use it like Tailwind — ship it lean. Built for developers who want clean defaults without the bloat.
+Use the utilities and component styles on their own, or combine this package with a NoStyle UIKit adapter.
 
 [![CI](https://github.com/fvrvz/nostyle-css/actions/workflows/ci.yml/badge.svg)](https://github.com/fvrvz/nostyle-css/actions/workflows/ci.yml)
-[![Deploy](https://github.com/fvrvz/nostyle-css/actions/workflows/deploy-pages.yml/badge.svg)](https://nostylecss.byfaraaz.com)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/fvrvz/nostyle-css/blob/master/LICENSE)
 
-[Documentation](https://nostylecss.byfaraaz.com) · [Report Bug](https://github.com/fvrvz/nostyle-css/issues) · [Request Feature](https://github.com/fvrvz/nostyle-css/issues)
+[CSS Documentation](https://nostylecss.byfaraaz.com/docs) · [UIKit Documentation](https://nostylecss.byfaraaz.com/docs/uikit-overview) · [GitHub](https://github.com/fvrvz/nostyle-css)
 
 </div>
 
@@ -18,37 +17,57 @@ Use it like Tailwind — ship it lean. Built for developers who want clean defau
 
 ## Features
 
-- **Utility-first** — Tailwind-like class API (`.flex`, `.gap-4`, `.text-lg`, `.rounded-lg`, …)
-- **Zero JavaScript** — pure CSS, works everywhere
-- **Tree-shakeable** — PurgeCSS integration strips unused classes in production
-- **Modular imports** — import only base, utilities, or components
-- **CSS variables** — easy theming with `--ns-*` tokens (light + dark mode)
-- **Tiny footprint** — full build ~8 KB gzip, treeshaken even smaller
-- **PostCSS pipeline** — autoprefixer + cssnano included
+- **Cascade-layer isolation** — framework styles are organized with `@layer`
+- **Utility-first** — layout, spacing, typography, color, and responsive utilities
+- **Modular imports** — load base styles, utilities, component styles, or the full bundle
+- **Theme tokens** — CSS custom properties with light/dark color support
+- **Production-checked size** — CI enforces the CSS bundle budget
+- **Optional tree-shaking** — a PurgeCSS build for projects that need a smaller stylesheet
 
-## Quick Start
-
-### Install
+## Install
 
 ```bash
-npm install @fayso/nostyle-css
-# or
 pnpm add @fayso/nostyle-css
+# or
+npm install @fayso/nostyle-css
 ```
 
-### Import
+## Import
 
 ```ts
-// Full framework (recommended)
+// Full bundle
 import "@fayso/nostyle-css";
 
-// Or selective imports
-import "@fayso/nostyle-css/base"; // reset + CSS variables
-import "@fayso/nostyle-css/utilities"; // utility classes
-import "@fayso/nostyle-css/components"; // btn, card, badge, input, etc.
+// Or select individual layers
+import "@fayso/nostyle-css/base";
+import "@fayso/nostyle-css/utilities";
+import "@fayso/nostyle-css/components";
 ```
 
-### CDN
+## CSS Entry Points
+
+| Import | Contents |
+| --- | --- |
+| `@fayso/nostyle-css` | Full CSS bundle |
+| `@fayso/nostyle-css/css/full` | Full CSS bundle |
+| `@fayso/nostyle-css/css/treeshake` | Purged CSS bundle |
+| `@fayso/nostyle-css/base` | Reset and theme tokens |
+| `@fayso/nostyle-css/utilities` | Utility classes |
+| `@fayso/nostyle-css/components` | Component styles |
+
+The complete utility and component reference is in the [CSS documentation](https://nostylecss.byfaraaz.com/docs).
+
+## Example
+
+```html
+<main class="container flex flex-col gap-4 p-6">
+  <h1 class="text-2xl font-bold tracking-tight">Hello NoStyle</h1>
+  <p class="text-muted text-sm">Layered styles, without a runtime.</p>
+  <button class="btn btn-primary">Get started</button>
+</main>
+```
+
+## CDN
 
 ```html
 <link
@@ -57,105 +76,28 @@ import "@fayso/nostyle-css/components"; // btn, card, badge, input, etc.
 />
 ```
 
-## Usage
-
-```html
-<div class="container flex flex-col gap-4 p-6">
-  <h1 class="text-2xl font-bold tracking-tight">Hello NoStyle</h1>
-  <p class="text-muted text-sm">Lightweight and clean.</p>
-  <button class="btn btn-primary">Get Started</button>
-</div>
-```
-
-## What's Included
-
-| Category       | Classes                                                               |
-| -------------- | --------------------------------------------------------------------- |
-| **Layout**     | `container`, `flex`, `grid`, `gap-*`, `items-*`, `justify-*`          |
-| **Spacing**    | `p-*`, `px-*`, `py-*`, `m-*`, `mt-*`, `mb-*`, `mx-auto`               |
-| **Typography** | `text-xs` → `text-4xl`, `font-bold`, `tracking-*`, `uppercase`        |
-| **Colors**     | `text-body`, `text-muted`, `text-primary`, `bg-surface`, `bg-primary` |
-| **Borders**    | `border`, `rounded`, `rounded-lg`, `shadow`, `shadow-sm`              |
-| **Components** | `btn`, `btn-primary`, `card`, `badge`, `input`, `panel`, `prose`      |
-| **Responsive** | `md:grid-cols-1`, `md:hidden`                                         |
-
-## Project Structure
-
-```
-nostyle-css/
-├── nostyle/               # CSS framework package
-│   ├── src/               # Source CSS (base, utilities, components)
-│   ├── dist/              # Built output
-│   └── postcss.config.cjs # PostCSS + PurgeCSS pipeline
-├── docs-site-nuxt/        # Documentation site (Nuxt 4 + @nuxt/content)
-├── .github/workflows/     # CI/CD (build, deploy, publish)
-└── Dockerfile             # Multi-stage Docker build (dev/build/production)
-```
-
-## Development
-
-### Prerequisites
-
-- [pnpm](https://pnpm.io/) >= 10
-
-### Setup
-
-```bash
-git clone https://github.com/fvrvz/nostyle-css.git
-cd nostyle-css
-pnpm install
-```
-
-### Scripts
-
-```bash
-pnpm run build        # Build NoStyle CSS + Nuxt docs
-pnpm run dev          # Start Nuxt docs dev server
-pnpm run build:css    # Build only the CSS framework
-pnpm run preview      # Preview production docs build
-pnpm run generate     # Static generate docs for deployment
-```
-
-### Docker
-
-```bash
-docker build --target build -t nostyle-build .
-docker build --target production -t nostyle-prod .
-docker run --rm -p 8080:80 nostyle-prod
-```
-
 ## Tree-shaking
 
-NoStyle uses PostCSS + PurgeCSS to strip unused classes:
-
-```bash
-cd nostyle
-NOSTYLE_PURGE=1 postcss src/index.css -o dist/nostyle.treeshake.css
-```
-
-Or use the built-in script:
+The workspace provides a PurgeCSS build:
 
 ```bash
 pnpm run build:css
 ```
 
-## Contributing
+Run this command from the repository root. The full and purged builds are both checked by CI.
 
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feat/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feat/amazing-feature`)
-5. Open a Pull Request
+## Development
 
-## Author
+```bash
+git clone https://github.com/fvrvz/nostyle-css.git
+cd nostyle-css
+pnpm install
+pnpm exec nx run @fayso/nostyle-css:build
+pnpm exec nx run @fayso/nostyle-css:check-size
+```
 
-**Faraaz Khan** — [@fvrvz](https://github.com/fvrvz)
-
-- LinkedIn: [FaraazKhhan](https://linkedin.com/in/FaraazKhhan)
-- Ko-fi: [FaySo](https://ko-fi.com/FaySo)
-
-> Powered by **FaySo** 🚀
+The source CSS is in `nostyle/src/`; generated bundles in `nostyle/dist/` should not be edited directly.
 
 ## License
 
-[MIT](LICENSE) © Faraaz Khan
+[MIT](https://github.com/fvrvz/nostyle-css/blob/master/LICENSE) © Faraaz Khan

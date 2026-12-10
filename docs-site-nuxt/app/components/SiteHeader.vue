@@ -6,6 +6,10 @@ const searchRef = ref<{ open: () => void } | null>(null);
 const mobileNavOpen = ref(false);
 
 const isDocsPage = computed(() => route.path.startsWith("/docs"));
+const reportBugTo = computed(() => ({
+  path: "/report-bug",
+  query: route.path === "/report-bug" ? {} : { page: route.path },
+}));
 
 function openSearch() {
   searchRef.value?.open();
@@ -21,14 +25,30 @@ defineExpose({ mobileNavOpen });
 <template>
   <header class="site-header sticky top-0 z-20 border-b bg-surface">
     <div class="container flex items-center justify-between gap-3 py-3">
-      <!-- Left: Logo + Brand -->
-      <NuxtLink
-        to="/"
-        class="inline-flex items-center gap-2 font-bold text-sm uppercase tracking-wide"
-      >
-        <BrandLogo />
-        <span class="sm:hidden">NoStyle CSS</span>
-      </NuxtLink>
+      <!-- Left: Logo + Brand + Product Links -->
+      <div class="flex items-center gap-4">
+        <NuxtLink
+          to="/"
+          class="inline-flex items-center gap-2 font-bold text-sm uppercase tracking-wide"
+        >
+          <BrandLogo />
+          <span class="sm:hidden">NoStyle</span>
+        </NuxtLink>
+        <nav class="flex items-center gap-3 text-xs font-semibold sm:hidden" aria-label="Product Docs">
+          <NuxtLink
+            to="/docs/css/installation"
+            :style="route.path.startsWith('/docs/css') ? 'color: var(--ns-primary)' : 'color: var(--ns-muted)'"
+          >
+            CSS
+          </NuxtLink>
+          <NuxtLink
+            to="/docs/uikit/overview"
+            :style="route.path.startsWith('/docs/uikit') ? 'color: var(--ns-primary)' : 'color: var(--ns-muted)'"
+          >
+            UIKit
+          </NuxtLink>
+        </nav>
+      </div>
 
       <!-- Center: Search trigger -->
       <button
@@ -45,6 +65,12 @@ defineExpose({ mobileNavOpen });
       <!-- Right: Actions -->
       <div class="flex items-center gap-2">
         <ThemeToggle />
+        <NuxtLink
+          :to="reportBugTo"
+          class="btn btn-secondary inline-flex items-center gap-1 text-sm sm:hidden"
+        >
+          Report a bug
+        </NuxtLink>
         <a
           href="https://ko-fi.com/FaySo"
           target="_blank"

@@ -17,7 +17,7 @@ NoStyle UIKit pairs **@fayso/nostyle-css** (`6.54 KB gzip`, `@layer` cascade-iso
 | `@nostyle/vue` | Vue 3.4+ components & `useCoreStore` | Yes (`sideEffects: false`) |
 | `@nostyle/svelte` | Svelte 4/5 actions (`dialogAction`) & `toSvelteStore` | Yes (`sideEffects: false`) |
 | `@nostyle/solid` | SolidJS fine-grained signals (`useCoreSignal`) & components | Yes (`sideEffects: false`) |
-| `@nostyle/angular` | Angular `IconService`, `ToastService`, `attachNsDialog` | Yes (`sideEffects: false`) |
+| `@nostyle/angular` | Angular 22+ components, services, signals, and headless bindings | Yes (`sideEffects: false`) |
 
 ## Install
 

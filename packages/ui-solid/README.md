@@ -21,18 +21,42 @@ npm install @nostyle/solid @fayso/nostyle-css
 
 ```tsx
 import "@fayso/nostyle-css";
-import { NsButton, NsSwitch, useTheme } from "@nostyle/solid";
+import { Button, Switch, useTheme } from "@nostyle/solid";
 
 export function App() {
-  const { mode, setMode } = useTheme();
+  const { toggleMode } = useTheme();
 
   return (
     <div>
-      <NsButton variant="primary" onClick={() => setMode(mode() === "dark" ? "light" : "dark")}>
+      <Button variant="primary" onClick={() => toggleMode()}>
         Toggle Theme
-      </NsButton>
-      <NsSwitch label="Enable alerts" />
+      </Button>
+      <Switch label="Enable alerts" />
     </div>
+  );
+}
+```
+
+## Components
+
+The package root exports `Icon`, `Button`, `Input`, `Textarea`, `Switch`, `Checkbox`, `RadioGroup`, `Select`, `Slider`, `Dialog`, `Drawer`, `Popover`, `Tooltip`, `Tabs`, `Accordion`, `Alert`, `Toast`, `DatePicker`, `TimePicker`, `DateTimePicker`, `Pagination`, `Card`, `Badge`, `Skeleton`, `Spinner`, `Progress`, `Avatar`, `Breadcrumb`, `Kbd`, `CommandPalette`, `Table`, `DataTable`, and `DropdownMenu`.
+
+## Timing Helpers
+
+`@nostyle/solid` exports `useDebouncedSignal`, `useThrottledSignal`, `useDebouncedFn`, and `useThrottledFn`. Reactive values are returned as Solid accessors, and pending work is cleaned up with the current owner.
+
+```tsx
+import { createSignal } from "solid-js";
+import { useDebouncedSignal } from "@nostyle/solid";
+
+function Search() {
+  const [query, setQuery] = createSignal("");
+  const debouncedQuery = useDebouncedSignal(query, 300);
+  return (
+    <>
+      <input value={query()} onInput={(event) => setQuery(event.currentTarget.value)} />
+      <p>Search: {debouncedQuery()}</p>
+    </>
   );
 }
 ```

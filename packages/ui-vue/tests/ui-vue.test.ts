@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { mount } from "@vue/test-utils";
+import { effectScope, nextTick, ref } from "vue";
 import { Check } from "lucide";
 import {
   Button,
@@ -8,7 +9,8 @@ import {
   Pagination,
   Select,
   Switch,
-  Tabs
+  Tabs,
+  useDebouncedRef
 } from "../src/index.js";
 
 describe("@nostyle/vue", () => {
@@ -70,5 +72,26 @@ describe("@nostyle/vue", () => {
     const pag = mount(Pagination, { props: { page: 1, totalPages: 4 } });
     await pag.find('[aria-label="Page 3"]').trigger("click");
     expect(pag.emitted("update:page")?.[0]).toEqual([3]);
+  });
+
+  it("cancels stale debounced ref updates when its source changes", async () => {
+    vi.useFakeTimers();
+    const scope = effectScope();
+    const source = ref("initial");
+
+    try {
+      const debounced = scope.run(() => useDebouncedRef(source, 100));
+      source.value = "stale";
+      await nextTick();
+      vi.advanceTimersByTime(50);
+      source.value = "latest";
+      await nextTick();
+      vi.advanceTimersByTime(100);
+
+      expect(debounced?.value).toBe("latest");
+    } finally {
+      scope.stop();
+      vi.useRealTimers();
+    }
   });
 });

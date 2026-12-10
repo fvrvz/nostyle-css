@@ -1,75 +1,49 @@
-# Nuxt Content Starter
+# NoStyle Documentation Site
 
-Look at the [Nuxt Content documentation](https://content.nuxt.com) to learn more.
+The public documentation and showcase site for NoStyle CSS and its framework UI adapters. It is built with Nuxt 4, Nuxt Content, and Nuxt UI, then statically generated for deployment to GitHub Pages.
 
-## Setup
+## Requirements
 
-Make sure to install dependencies:
+- Node.js 24 or later
+- pnpm 10 or later
+
+Install dependencies from the repository root:
 
 ```bash
-# npm
-npm install
-
-# pnpm
 pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
 ```
 
-## Development Server
+## Development
 
-Start the development server on `http://localhost:3000`:
+Run the Nuxt development server from the repository root:
 
 ```bash
-# npm
-npm run dev
-
-# pnpm
 pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
 ```
 
-## Production
+The site is served locally with Nuxt's hot reload.
 
-Build the application for production:
+## Build and test
 
 ```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
+pnpm exec nx run docs-site-nuxt:build
+pnpm exec nx run docs-site-nuxt:generate
+pnpm exec playwright test
 ```
 
-Locally preview production build:
+`generate` creates the static site in `docs-site-nuxt/.output/public`. Playwright tests run against that generated output.
 
-```bash
-# npm
-npm run preview
+## Content and assets
 
-# pnpm
-pnpm preview
+- `content/docs/` — CSS and UIKit guides rendered by Nuxt Content
+- `app/` — pages, layouts, components, and site configuration
+- `public/` — static images, fonts, and brand assets
+- `e2e/` at the repository root — browser-level checks
 
-# yarn
-yarn preview
+The client brand showcase is driven by the centralized brand configuration in `app/config/`; add a brand asset there and update its entry rather than duplicating logo markup in the page.
 
-# bun
-bun run preview
-```
+Use the **Report a bug** action in the site header or footer to prepare a public GitHub issue draft. Review and submit it on GitHub; no repository token is exposed to the browser.
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+## Deployment
+
+The `deploy-pages.yml` GitHub Actions workflow builds and deploys the generated site to GitHub Pages. Production documentation is available at [nostylecss.byfaraaz.com](https://nostylecss.byfaraaz.com).

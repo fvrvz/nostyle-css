@@ -39,6 +39,16 @@ describe("@nostyle/core data, toast, command & datepicker", () => {
     expect(getPaginationRange({ page: 1, totalPages: 4 })).toEqual([1, 2, 3, 4]);
   });
 
+  it("normalizes a zero DataTable page size so rows remain visible", () => {
+    const table = createDataTableController({
+      rows: [{ name: "Ada" }],
+      pageSize: 0,
+      getSearchText: (row) => row.name
+    });
+    expect(table.getState().pageSize).toBe(1);
+    expect(table.getProcessedRows().pageRows).toEqual([{ name: "Ada" }]);
+  });
+
   it("manages DatePicker bounds and DataTable sort/filter", () => {
     const dp = createDatePickerController({
       defaultValue: "2026-12-09",

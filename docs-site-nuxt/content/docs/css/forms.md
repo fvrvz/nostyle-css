@@ -1,6 +1,6 @@
 ---
-title: Forms
-description: Form controls and layout patterns in NoStyle.
+title: CSS Forms
+description: Pure CSS form controls and layout patterns in @fayso/nostyle-css.
 previews:
   - title: Login Form
     code: |
@@ -11,7 +11,7 @@ previews:
         <input class="input" type="password" placeholder="••••••••" />
         <button class="btn btn-primary" type="submit">Sign In</button>
       </form>
-  - title: Textarea & Select
+  - title: Textarea & Native Select
     code: |
       <div class="stack max-w-xl">
         <textarea class="textarea" placeholder="Write a message..."></textarea>
@@ -23,17 +23,6 @@ previews:
       </div>
 ---
 
-# Forms
+# CSS Forms
 
-::component-showcase{kind="input" title="Input" description="Live preview and multi-framework code snippets."}
-::
-
-NoStyle provides `.input`, `.textarea`, and `.select` base classes with focus ring and border transitions. Use `.stack` or `.grid` utilities for layout.
-
-```html
-<input class="input" placeholder="Email" />
-<textarea class="textarea" placeholder="Message"></textarea>
-<select class="select">
-  <option>Choose...</option>
-</select>
-```
+`@fayso/nostyle-css` provides `.input`, `.textarea`, and `.select` base classes with focus rings, invalid states (`aria-invalid="true"`), and `.stack` layout helpers.
