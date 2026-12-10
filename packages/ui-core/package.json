@@ -1,6 +1,6 @@
 {
   "name": "@nostyle/core",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Framework-agnostic headless UI state machines, accessibility helpers, and Lucide/custom icon registry for NoStyle UIKit.",
   "type": "module",
   "sideEffects": false,

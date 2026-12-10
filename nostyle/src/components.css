@@ -801,11 +801,30 @@
 
   /* Progress */
   .progress {
+    appearance: none;
+    border: 0 solid;
+    display: block;
     inline-size: 100%;
     block-size: 0.5rem;
     border-radius: var(--ns-radius-pill);
     background: var(--ns-surface-alt);
-    overflow: hidden;
+    overflow: clip;
+  }
+
+  .progress::-webkit-progress-bar {
+    background: transparent;
+  }
+
+  .progress::-webkit-progress-value {
+    background: var(--ns-primary);
+    border-radius: var(--ns-radius-pill);
+    transition: inline-size var(--ns-duration-normal) var(--ns-ease);
+  }
+
+  .progress::-moz-progress-bar {
+    background: var(--ns-primary);
+    border-radius: var(--ns-radius-pill);
+    transition: inline-size var(--ns-duration-normal) var(--ns-ease);
   }
 
   .progress-bar {

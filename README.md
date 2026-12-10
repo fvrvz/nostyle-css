@@ -200,11 +200,31 @@ pnpm run build:css
 
 ## Package Releases
 
-Release tags use the CSS package version (for example, `v2.1.2`) and must point to a commit on `master`. The workflow verifies and builds the workspace, then publishes `@fayso/nostyle-css` and the `@nostyle/*` UIKit packages.
+Release tags use the CSS package version (for example, `v2.1.3`) and must point to a commit on `master`. The workflow verifies and builds the workspace, then publishes `@fayso/nostyle-css` and the `@nostyle/*` UIKit packages.
 
-Configure npm Trusted Publishing for each package to use the `fvrvz/nostyle-css` repository and `.github/workflows/publish-package.yml` workflow, and allow direct `npm publish`. OIDC is the default and publishes with provenance.
+Configure npm Trusted Publishing for each package to use the `fvrvz/nostyle-css` repository and `publish-package.yml` workflow, with direct publishing allowed. The workflow publishes through OIDC with provenance and does not fall back to npm tokens.
 
-For initial package bootstrap only, set the repository variable `NPM_PUBLISH_AUTH` to `token` and use the `NPM_TOKEN` secret with a short-lived granular token scoped to the packages being published and configured to bypass 2FA. Token publishing does not attach OIDC provenance. Switch back to OIDC and remove the temporary token after Trusted Publishing is configured for every package. Legacy npm tokens are no longer supported.
+Use npm CLI 11.15.0 or later to configure trust for every package:
+
+```sh
+for package in \
+  @fayso/nostyle-css \
+  @nostyle/core \
+  @nostyle/react \
+  @nostyle/vue \
+  @nostyle/svelte \
+  @nostyle/solid \
+  @nostyle/angular \
+  @nostyle/elements
+do
+  npx --yes npm@latest trust github "$package" \
+    --repository fvrvz/nostyle-css \
+    --file publish-package.yml \
+    --allow-publish
+done
+```
+
+Each new configuration must complete a successful OIDC publish within two days or it expires; a dry run does not count. Configure trust shortly before a release that publishes new package versions.
 
 ## Author
 

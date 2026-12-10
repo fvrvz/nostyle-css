@@ -7,6 +7,7 @@ import {
   Icon,
   Input,
   Pagination,
+  Progress,
   Select,
   Switch,
   Tabs,
@@ -35,6 +36,18 @@ describe("@nostyle/vue", () => {
     const label = wrapper.find("label");
     expect(label.attributes("for")).toBe(input.attributes("id"));
     expect(input.attributes("aria-invalid")).toBe("true");
+  });
+
+  it("renders Progress with native progress semantics", () => {
+    const wrapper = mount(Progress, {
+      props: { value: 40, max: 80, label: "Upload" }
+    });
+    const progress = wrapper.find("progress");
+
+    expect(progress.exists()).toBe(true);
+    expect(progress.attributes("aria-label")).toBe("Upload");
+    expect(progress.attributes("max")).toBe("80");
+    expect(progress.attributes("value")).toBe("40");
   });
 
   it("renders Icon, Switch, Tabs, Select, and Pagination", async () => {

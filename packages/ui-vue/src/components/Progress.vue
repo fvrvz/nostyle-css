@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { computed } from "vue";
-
 const props = withDefaults(
   defineProps<{
     value: number;
@@ -12,18 +10,13 @@ const props = withDefaults(
   }
 );
 
-const pct = computed(() => Math.max(0, Math.min(100, (props.value / props.max) * 100)));
 </script>
 
 <template>
-  <div
-    role="progressbar"
+  <progress
     class="progress"
     :aria-label="label"
-    :aria-valuenow="value"
-    :aria-valuemin="0"
-    :aria-valuemax="max"
-  >
-    <div class="progress-bar" :style="{ inlineSize: `${pct}%` }" />
-  </div>
+    :max="max"
+    :value="value"
+  />
 </template>

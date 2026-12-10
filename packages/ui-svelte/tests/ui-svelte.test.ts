@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
+import { mount, unmount } from "svelte";
 import { Check } from "lucide";
+import Progress from "../src/components/Progress.svelte";
 import { createSwitchController } from "@nostyle/core/machines/controls";
 import {
   dialogAction,
@@ -31,5 +33,21 @@ describe("@nostyle/svelte", () => {
     const svg = renderSvelteIcon(Check, { size: 20, ariaLabel: "Done" });
     expect(svg).toContain('aria-label="Done"');
     expect(svg).toContain('role="img"');
+  });
+
+  it("renders Progress with a native progress element", () => {
+    const target = document.createElement("div");
+    document.body.appendChild(target);
+    const component = mount(Progress, {
+      target,
+      props: { value: 40, max: 80, label: "Upload" }
+    });
+    const progress = target.querySelector("progress");
+
+    expect(progress?.getAttribute("aria-label")).toBe("Upload");
+    expect(progress?.getAttribute("max")).toBe("80");
+    expect(progress?.getAttribute("value")).toBe("40");
+    unmount(component);
+    target.remove();
   });
 });

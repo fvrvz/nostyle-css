@@ -6,6 +6,7 @@ import {
   NsButtonElement,
   NsDialogElement,
   NsIconElement,
+  NsProgressElement,
   NsSwitchElement,
   NsTabsElement
 } from "../src/index.js";
@@ -35,6 +36,21 @@ describe("@nostyle/elements", () => {
     await el.updateComplete;
     const btn = el.shadowRoot?.querySelector("button");
     expect(btn?.getAttribute("type")).toBe("button");
+    el.remove();
+  });
+
+  it("renders <ns-progress> with a native progress element", async () => {
+    const el = document.createElement("ns-progress") as NsProgressElement;
+    el.value = 40;
+    el.max = 80;
+    el.label = "Upload";
+    document.body.appendChild(el);
+    await el.updateComplete;
+
+    const progress = el.querySelector("progress");
+    expect(progress?.getAttribute("aria-label")).toBe("Upload");
+    expect(progress?.max).toBe(80);
+    expect(progress?.value).toBe(40);
     el.remove();
   });
 
