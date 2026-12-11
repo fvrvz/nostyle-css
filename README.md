@@ -226,6 +226,8 @@ done
 
 Each new configuration must complete a successful OIDC publish within two days or it expires; a dry run does not count. Configure trust shortly before a release that publishes new package versions.
 
+If a release run fails after publishing only some packages, dispatch this workflow from `master` with the existing tag as `release_tag` (for example, `v2.1.3`). The workflow skips package versions already present on npm and publishes the remaining versions.
+
 ## Author
 
 **Faraaz Khan** — [@fvrvz](https://github.com/fvrvz)
