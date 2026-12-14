@@ -382,7 +382,7 @@ const landingCodeTabs = [
           <div class="inline-flex items-center gap-2 text-xs text-muted">
             <span>Powered by</span>
             <a
-              href="https://github.com/fvrvz"
+              href="https://fayso.org"
               target="_blank"
               rel="noreferrer"
               class="inline-flex items-center gap-1 transition"
