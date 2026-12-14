@@ -1,0 +1,21 @@
+{
+  "name": "NoStyle CSS",
+  "short_name": "NoStyle",
+  "description": "Lightweight utility-first CSS framework & multi-framework UIKit",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#3b82f6",
+  "icons": [
+    {
+      "src": "/brand-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/favicon.ico",
+      "sizes": "any",
+      "type": "image/x-icon"
+    }
+  ]
+}

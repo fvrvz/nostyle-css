@@ -12,6 +12,15 @@ useHead({
       type: "image/svg+xml",
       href: assetPath("/brand-logo.svg"),
     },
+    {
+      rel: "icon",
+      sizes: "any",
+      href: assetPath("/favicon.ico"),
+    },
+    {
+      rel: "manifest",
+      href: assetPath("/site.webmanifest"),
+    },
     { rel: "preconnect", href: "https://fonts.googleapis.com" },
     { rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: "" },
     {

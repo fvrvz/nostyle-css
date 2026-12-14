@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import { clientBrands } from "~/config/client-brands";
+import { useAssetPath } from "~/composables/useAssetPath";
+
+const assetPath = useAssetPath();
 </script>
 
 <template>
@@ -46,8 +49,10 @@ import { clientBrands } from "~/config/client-brands";
                 >
                   <img
                     class="client-brand__logo"
-                    :src="brand.logoSrc"
+                    :src="assetPath(brand.logoSrc)"
                     :alt="brand.name"
+                    width="175"
+                    height="40"
                     loading="lazy"
                     decoding="async"
                   />
@@ -55,8 +60,10 @@ import { clientBrands } from "~/config/client-brands";
                 <span v-else class="client-brand">
                   <img
                     class="client-brand__logo"
-                    :src="brand.logoSrc"
+                    :src="assetPath(brand.logoSrc)"
                     :alt="brand.name"
+                    width="175"
+                    height="40"
                     loading="lazy"
                     decoding="async"
                   />
@@ -161,7 +168,7 @@ import { clientBrands } from "~/config/client-brands";
 }
 
 :global(:root[data-theme="dark"]) {
-  --client-brand-logo-filter: grayscale(1) brightness(2.2);
+  --client-brand-logo-filter: brightness(0) invert(1);
 }
 
 .client-brand:hover .client-brand__logo,
@@ -169,6 +176,11 @@ import { clientBrands } from "~/config/client-brands";
   filter: grayscale(0);
   opacity: 1;
   transform: scale(1.06);
+}
+
+:global(:root[data-theme="dark"]) .client-brand:hover .client-brand__logo,
+:global(:root[data-theme="dark"]) .client-brand:focus-visible .client-brand__logo {
+  filter: brightness(0) invert(1) drop-shadow(0 0 8px color-mix(in srgb, var(--brand-color) 65%, transparent));
 }
 
 @media (prefers-reduced-motion: no-preference) {

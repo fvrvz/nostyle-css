@@ -86,6 +86,21 @@
   margin-top: 3rem;
 }
 
+.fayso-logo-light {
+  display: inline-block;
+  vertical-align: middle;
+}
+.fayso-logo-dark {
+  display: none;
+  vertical-align: middle;
+}
+:root[data-theme="dark"] .fayso-logo-light {
+  display: none;
+}
+:root[data-theme="dark"] .fayso-logo-dark {
+  display: inline-block;
+}
+
 /* Animations */
 @keyframes fade-in-up {
   from {

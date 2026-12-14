@@ -18,19 +18,25 @@ const reportBugTo = computed(() => ({
       <div class="inline-flex items-center gap-2">
         <span>Powered by</span>
         <a
-          href="https://github.com/fvrvz"
+          href="https://fayso.org"
           target="_blank"
           rel="noreferrer"
           class="inline-flex items-center gap-1 transition"
           style="color: #a855f7"
         >
           <img
-            :src="assetPath('/fayso-logo.svg')"
+            :src="assetPath('/fayso-logo-light.svg')"
             alt="FaySo"
-            width="72"
+            width="81"
             height="24"
-            class="inline-block dark:invert"
-            style="display: inline; vertical-align: middle"
+            class="fayso-logo-light"
+          />
+          <img
+            :src="assetPath('/fayso-logo-dark.svg')"
+            alt="FaySo"
+            width="81"
+            height="24"
+            class="fayso-logo-dark"
           />
         </a>
       </div>
