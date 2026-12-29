@@ -1,21 +1,24 @@
 <script lang="ts">
-  interface Props {
+  import type { HTMLButtonAttributes } from "svelte/elements";
+
+  interface Props extends Omit<HTMLButtonAttributes, "type"> {
     checked?: boolean;
     label?: string;
-    disabled?: boolean;
   }
-  let { checked = $bindable(false), label, disabled = false }: Props = $props();
+  let { checked = $bindable(false), label, disabled = false, class: className, onclick, ...rest }: Props = $props();
 </script>
 
 <div class="ns-control-row">
   <button
+    {...rest}
     type="button"
     role="checkbox"
-    class="checkbox"
+    class={`checkbox${className ? ` ${className}` : ""}`}
     aria-checked={checked}
+    aria-label={rest["aria-label"] ?? label}
     data-state={checked ? "checked" : "unchecked"}
     {disabled}
-    onclick={() => { if (!disabled) checked = !checked; }}
+    onclick={(e) => { if (!disabled) { checked = !checked; onclick?.(e); } }}
   >
     {#if checked}<span>✓</span>{/if}
   </button>

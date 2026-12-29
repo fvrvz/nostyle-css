@@ -1,20 +1,19 @@
 <script lang="ts">
-  interface Props {
+  import type { HTMLInputAttributes } from "svelte/elements";
+
+  interface Props extends Omit<HTMLInputAttributes, "value"> {
     value?: string;
     label?: string;
-    placeholder?: string;
     hint?: string;
-    disabled?: boolean;
-    id?: string;
   }
 
   let {
     value = $bindable(""),
     label,
-    placeholder = "",
     hint,
-    disabled = false,
     id = `ns-input-${Math.random().toString(36).slice(2, 8)}`,
+    class: className,
+    ...rest
   }: Props = $props();
 </script>
 
@@ -22,7 +21,7 @@
   {#if label}
     <label for={id} class="text-sm font-medium">{label}</label>
   {/if}
-  <input {id} class="input" bind:value {placeholder} {disabled} />
+  <input {...rest} {id} class={`input${className ? ` ${className}` : ""}`} bind:value />
   {#if hint}
     <span class="text-xs text-muted">{hint}</span>
   {/if}
